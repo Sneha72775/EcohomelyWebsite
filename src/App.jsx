@@ -10,6 +10,8 @@ import TrustAndSafetyPage from "./pages/TrustAndSafety.jsx";
 import BlogPage from "./pages/Blog.jsx";
 import BlogDetailsPage from "./pages/BlogDetails.jsx";
 import SupportAndFaqPage from "./pages/SupportAndFaq.jsx";
+import ComingSoonPage from "./pages/ComingSoon.jsx";
+import LegalPage from "./pages/LegalPage.jsx";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -63,6 +65,17 @@ function App() {
         <Route path="/blog/:slug" element={<BlogDetailsPage />} />
         <Route path="/support" element={<SupportAndFaqPage />} />
         <Route path="/faq" element={<Navigate to="/support" replace />} />
+        <Route path="/coming-soon" element={<ComingSoonPage />} />
+                <Route path="/legalpage" element={<LegalPage />} />
+                <Route path="/legal" element={<Navigate to="/legalpage" replace />} />
+                <Route path="/privacy-policy" element={<Navigate to="/legalpage" replace />} />
+                <Route path="/terms-of-service" element={<Navigate to="/legalpage" replace />} />
+
+        
+        <Route
+          path="/comingsoon"
+          element={<Navigate to="/coming-soon" replace />}
+        />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar.jsx";
+import SectionFrame from "../components/SectionFrame.jsx";
 import Hero from "../components/Hero.jsx";
 import HowItWorks from "../components/HowItWorks.jsx";
 import PopularServices from "../components/PopularServices.jsx";
@@ -14,24 +15,52 @@ import Footer from "../components/Footer.jsx";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <Navbar activeHref="/" downloadHref="#download-app" />
 
       <main>
-        <Hero />
-        <HowItWorks />
-        <PopularServices />
-        <WhyEcohomely />
-        <TheEcohomelyApp />
-        <ForProfessionals />
-        <LaunchingSoon />
-        <WhatOurCustomersSay />
-        <GotSomeQuestions />
-        <YourNeedsYourChoiceBanner />
-        <ContactUs />
+        <SectionFrame>
+          <Hero />
+        </SectionFrame>
+        <SectionFrame>
+          <HowItWorks />
+        </SectionFrame>
+        <SectionFrame>
+          <PopularServices />
+        </SectionFrame>
+        <SectionFrame>
+          <WhyEcohomely />
+        </SectionFrame>
+        <SectionFrame>
+          <TheEcohomelyApp />
+        </SectionFrame>
+        <SectionFrame>
+          <ForProfessionals />
+        </SectionFrame>
+        <SectionFrame innerClassName="bg-[#F7F8F7]">
+          <LaunchingSoon />
+        </SectionFrame>
+        <SectionFrame>
+          <WhatOurCustomersSay />
+        </SectionFrame>
+        <SectionFrame>
+          <GotSomeQuestions />
+        </SectionFrame>
+        <SectionFrame>
+          <YourNeedsYourChoiceBanner />
+        </SectionFrame>
+        <SectionFrame>
+          <ContactUs />
+        </SectionFrame>
       </main>
 
-      <Footer />
+      <SectionFrame
+        className="border-b-0"
+        innerClassName="bg-[#036246]"
+        showInnerBorder={false}
+      >
+        <Footer />
+      </SectionFrame>
     </div>
   );
 }

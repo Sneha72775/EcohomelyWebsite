@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Navbar from "../components/Navbar.jsx";
+import SectionFrame from "../components/SectionFrame.jsx";
 import ServicesHero from "../components/services/ServicesHero.jsx";
 import ServicesComingSoon from "../components/services/ServicesComingSoon.jsx";
 import YourNeedsYourChoiceBanner from "../components/YourNeedsYourChoiceBanner.jsx";
@@ -337,19 +338,22 @@ export default function Services() {
   }, [searchQuery, activeFilter]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <Navbar activeHref="/services" downloadHref="#your-needs" />
 
       <main>
-        <ServicesHero
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          activeFilter={activeFilter}
-          onFilterChange={setActiveFilter}
-        />
+        <SectionFrame>
+          <ServicesHero
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            activeFilter={activeFilter}
+            onFilterChange={setActiveFilter}
+          />
+        </SectionFrame>
 
         {/* Service category grids */}
-        <div id="services-catalog" className="w-full bg-white py-12 lg:py-16">
+        <SectionFrame>
+          <div id="services-catalog" className="w-full bg-white py-12 lg:py-16">
           <div className="mx-auto flex max-w-[1440px] flex-col gap-14 px-4 sm:px-8 lg:px-14">
             {filteredGroups.length === 0 ? (
               <div className="mx-auto flex w-full max-w-[540px] flex-col items-center rounded-[20px] border border-[#E5E7EB] bg-[#F9FAFB] px-6 py-12 text-center">
@@ -415,13 +419,24 @@ export default function Services() {
               ))
             )}
           </div>
-        </div>
+          </div>
+        </SectionFrame>
 
-        <ServicesComingSoon />
-        <YourNeedsYourChoiceBanner />
+        <SectionFrame>
+          <ServicesComingSoon />
+        </SectionFrame>
+        <SectionFrame>
+          <YourNeedsYourChoiceBanner />
+        </SectionFrame>
       </main>
 
-      <Footer showTopBadge={false} />
+      <SectionFrame
+        className="border-b-0"
+        innerClassName="bg-[#036246]"
+        showInnerBorder={false}
+      >
+        <Footer showTopBadge={false} />
+      </SectionFrame>
     </div>
   );
 }

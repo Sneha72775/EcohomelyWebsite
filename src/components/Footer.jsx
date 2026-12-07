@@ -98,6 +98,7 @@ const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Coming Soon", href: "/coming-soon" },
   { label: "Customers", href: "/#reviews" },
   { label: "Professionals", href: "/#for-professionals" },
   { label: "Contact", href: "/#contact" },
@@ -113,7 +114,7 @@ const serviceLinks = [
 ];
 
 const legalLinks = [
-  { label: "Privacy Policy", href: "#" },
+  { label: "Privacy Policy", href: "legalpage" },
   { label: "Terms Of Service", href: "#" },
   { label: "Disclaimer", href: "#" },
 ];

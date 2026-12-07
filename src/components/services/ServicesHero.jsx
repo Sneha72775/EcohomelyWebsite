@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
+import HeroPatternOverlay from "../HeroPatternOverlay.jsx";
 
 const filterCategories = [
   "All services",
@@ -11,38 +12,6 @@ const filterCategories = [
   "Learning",
   "Lifestyle",
 ];
-
-function PatternOverlay() {
-  return (
-    <svg
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]"
-      aria-hidden="true"
-    >
-      <defs>
-        <pattern
-          id="services-hero-diagonal-grid"
-          width="56"
-          height="56"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(35)"
-        >
-          <path
-            d="M0 0H56M0 0V56"
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="1"
-            strokeDasharray="3 7"
-          />
-        </pattern>
-      </defs>
-      <rect
-        width="100%"
-        height="100%"
-        fill="url(#services-hero-diagonal-grid)"
-      />
-    </svg>
-  );
-}
 
 export default function ServicesHero({
   searchQuery,
@@ -61,11 +30,11 @@ export default function ServicesHero({
   return (
     <section
       aria-labelledby="services-hero-heading"
-      className="w-full bg-white pt-6 md:pt-8"
+      className="w-full bg-white py-6 md:py-8"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#064e36] via-[#036246] to-[#138a4b] px-6 py-12 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:rounded-[28px] lg:py-16">
-          <PatternOverlay />
+          <HeroPatternOverlay />
 
           {/* Subtle top-left depth */}
           <div

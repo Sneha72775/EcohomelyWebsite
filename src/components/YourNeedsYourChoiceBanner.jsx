@@ -198,32 +198,20 @@ export default function YourNeedsYourChoiceBanner({
   partnerQr = partnerQrImg,
   splashSrc = splashScreenImg,
   homeSrc = homeScreenImg,
+  framed = false,
+  flush = false,
 }) {
-  return (
-    <section id="your-needs" className="w-full bg-white pb-6 pt-6 lg:pb-8 lg:pt-12">
-      <div className="mx-auto flex w-full max-w-[1440px] justify-center px-4 sm:px-8 lg:px-14">
-        <div className="relative flex w-full max-w-[1192px] flex-col items-center justify-between gap-8 overflow-hidden rounded-[10px] bg-[#036246] px-6 pb-0 pt-10 sm:px-10 lg:h-[443px] lg:flex-row lg:gap-6 lg:px-12 lg:py-0 xl:gap-10 xl:px-16">
-          {/* Subtle curved wave ribbons */}
-          <svg
-            className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-15"
-            viewBox="0 0 1192 443"
-            preserveAspectRatio="none"
-            fill="none"
+  const banner = (
+    <div
+      className={`relative flex w-full ${
+        flush ? "max-w-none" : "max-w-[1192px]"
+      } flex-col items-center justify-between gap-8 overflow-hidden rounded-[10px] bg-[#036246] px-6 pb-0 pt-10 sm:px-10 lg:h-[443px] lg:flex-row lg:gap-6 lg:px-12 lg:py-0 xl:gap-10 xl:px-16`}
+    >
+          {/* Bottom-left warm yellow glow */}
+          <span
             aria-hidden="true"
-          >
-            <g stroke="#FFFFFF" strokeWidth="1.4">
-              <path d="M-120 360C120 250 280 410 470 300S780 120 980 190s250 10 380-70" />
-              <path d="M-120 410C130 300 300 455 500 345S810 165 1010 235s250 10 380-70" />
-              <path d="M-120 455C140 345 320 500 530 390S840 210 1040 280s250 10 380-70" />
-            </g>
-            <g stroke="#F6D343" strokeWidth="1">
-              <path d="M-140 300C100 200 260 350 430 250S720 80 920 140s240 0 420-90" />
-              <path d="M-140 250C110 150 250 290 420 195S710 30 910 90s240 0 420-90" />
-            </g>
-          </svg>
-
-          {/* Bottom-left warm yellow-green ambient glow */}
-          <span className="pointer-events-none absolute -bottom-24 -left-20 z-0 h-[300px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(245,197,24,0.42)_0%,rgba(132,204,22,0.18)_42%,transparent_72%)] blur-2xl" />
+            className="pointer-events-none absolute -bottom-28 -left-24 z-0 h-[360px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(250,204,21,0.68)_0%,rgba(217,232,68,0.34)_38%,rgba(132,204,22,0.14)_62%,transparent_78%)] blur-2xl"
+          />
 
           {/* Left: copy, QR cards, store buttons */}
           <div className="relative z-10 flex min-w-0 max-w-[560px] flex-col items-start">
@@ -332,7 +320,40 @@ export default function YourNeedsYourChoiceBanner({
               </div>
             </div>
           </div>
-        </div>
+    </div>
+  );
+
+  const content = framed ? (
+    <div className="w-full max-w-[1192px] rounded-[26px] border border-[#E4E7E1] bg-white p-2.5 shadow-[0_6px_30px_rgba(3,98,70,0.05)] sm:p-3">
+      {banner}
+    </div>
+  ) : (
+    banner
+  );
+
+  if (flush) {
+    return (
+      <section id="your-needs" className="w-full">
+        {content}
+      </section>
+    );
+  }
+
+  return (
+    <section
+      id="your-needs"
+      className={`w-full ${
+        framed
+          ? "bg-[#F5F6F3] pb-8 pt-7 lg:pb-10 lg:pt-8"
+          : "bg-white pb-6 pt-6 lg:pb-8 lg:pt-12"
+      }`}
+    >
+      <div
+        className={`mx-auto flex w-full max-w-[1440px] justify-center ${
+          framed ? "px-4 sm:px-6" : "px-4 sm:px-8 lg:px-14"
+        }`}
+      >
+        {content}
       </div>
     </section>
   );

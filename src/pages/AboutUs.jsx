@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar.jsx";
+import SectionFrame from "../components/SectionFrame.jsx";
 import AboutHero from "../components/about/AboutHero.jsx";
 import AboutStorySection from "../components/about/AboutStorySection.jsx";
 import AboutImpactSection from "../components/about/AboutImpactSection.jsx";
@@ -9,19 +10,37 @@ import Footer from "../components/Footer.jsx";
 
 export default function AboutUs() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <Navbar activeHref="/about" downloadHref="#your-needs" />
 
       <main>
-        <AboutHero />
-        <AboutStorySection />
-        <AboutImpactSection />
-        <AboutValuesSection />
-        <GotSomeQuestions />
-        <YourNeedsYourChoiceBanner />
+        <SectionFrame>
+          <AboutHero />
+        </SectionFrame>
+        <SectionFrame>
+          <AboutStorySection />
+        </SectionFrame>
+        <SectionFrame>
+          <AboutImpactSection />
+        </SectionFrame>
+        <SectionFrame>
+          <AboutValuesSection />
+        </SectionFrame>
+        <SectionFrame>
+          <GotSomeQuestions />
+        </SectionFrame>
+        <SectionFrame>
+          <YourNeedsYourChoiceBanner />
+        </SectionFrame>
       </main>
 
-   <Footer showTopBadge={false} />
-       </div>
+      <SectionFrame
+        className="border-b-0"
+        innerClassName="bg-[#036246]"
+        showInnerBorder={false}
+      >
+        <Footer showTopBadge={false} />
+      </SectionFrame>
+    </div>
   );
 }

@@ -6,6 +6,9 @@ import {
   Star,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import SectionFrame from '../components/SectionFrame';
+import HeroPatternOverlay from '../components/HeroPatternOverlay';
+import GreenSpiralOverlay from '../components/GreenSpiralOverlay';
 import YourNeedsYourChoiceBanner from '../components/YourNeedsYourChoiceBanner';
 import Footer from '../components/Footer';
 import professionalAvatarImg from '../assets/ecoprofessional.png';
@@ -100,13 +103,14 @@ function SafetyTipCard({ title, tips }) {
 
 export default function TrustAndSafetyPage() {
   return (
-    <div className="min-h-screen bg-white text-[#111827] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#036246] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111827] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#036246] selection:text-white">
       <Navbar activeHref="/trust-safety" downloadHref="#your-needs" />
 
       {/* ================= HERO BANNER ================= */}
-      <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-3">
+      <SectionFrame>
+        <section className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:px-14">
         <div
-          className="relative overflow-hidden rounded-[22px] px-6 sm:px-10 py-14 sm:py-20 flex flex-col items-center justify-center text-center text-white shadow-sm"
+          className="relative overflow-hidden rounded-[22px] lg:rounded-[28px] px-6 sm:px-10 py-14 sm:py-20 flex flex-col items-center justify-center text-center text-white shadow-sm"
           style={{
             backgroundColor: '#045D43',
             backgroundImage: `
@@ -115,19 +119,7 @@ export default function TrustAndSafetyPage() {
             `,
           }}
         >
-          <div
-            className="absolute inset-0 pointer-events-none opacity-30"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px)
-              `,
-              backgroundSize: '46px 46px',
-              transform:
-                'perspective(520px) rotateX(20deg) skewY(-10deg) scale(1.3)',
-              transformOrigin: 'center center',
-            }}
-          />
+          <HeroPatternOverlay />
 
           <div
             className="absolute inset-0 pointer-events-none"
@@ -155,19 +147,22 @@ export default function TrustAndSafetyPage() {
             </p>
           </div>
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
       {/* ================= WHAT WE CHECK / WHAT WE CANNOT GUARANTEE ================= */}
-      <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10">
+      <SectionFrame>
+        <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Left: Dark Green Verification Card */}
           <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#046B4C] via-[#036246] to-[#024A34] p-7 sm:p-9 text-white shadow-sm flex flex-col justify-between">
+            <GreenSpiralOverlay />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full bg-white/10 blur-2xl"
             />
 
-            <div>
+            <div className="relative z-10">
               <div className="flex items-start justify-between gap-4 mb-6">
                 <h2 className="text-xl sm:text-[26px] font-bold tracking-tight leading-snug">
                   What We Check Before Listing
@@ -233,10 +228,12 @@ export default function TrustAndSafetyPage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
       {/* ================= STAGGERED 4 TRUST PILLARS WITH DASHED ARCS ================= */}
-      <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-14">
+      <SectionFrame>
+        <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-14">
         <div className="relative mx-auto max-w-[820px]">
           {/* Curved dashed connectors on md+ */}
           <svg
@@ -299,10 +296,12 @@ export default function TrustAndSafetyPage() {
             })}
           </div>
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
       {/* ================= SAFETY TIPS FOR CUSTOMERS & PROFESSIONALS ================= */}
-      <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-4 pb-14">
+      <SectionFrame>
+        <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-14">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <SafetyTipCard
             title="Safety Tips For Customers"
@@ -313,10 +312,19 @@ export default function TrustAndSafetyPage() {
             tips={professionalSafetyTips}
           />
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
-      <YourNeedsYourChoiceBanner />
-      <Footer showTopBadge={false} />
+      <SectionFrame>
+        <YourNeedsYourChoiceBanner />
+      </SectionFrame>
+      <SectionFrame
+        className="border-b-0"
+        innerClassName="bg-[#036246]"
+        showInnerBorder={false}
+      >
+        <Footer showTopBadge={false} />
+      </SectionFrame>
     </div>
   );
 }

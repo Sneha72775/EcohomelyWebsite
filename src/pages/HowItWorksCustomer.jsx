@@ -6,6 +6,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import SectionFrame from '../components/SectionFrame';
 import fourStepsTeamImg from '../assets/forcustomer.png';
 import openAppStepIcon from '../assets/openapp.png';
 import chooseServiceStepIcon from '../assets/chooseservice.png';
@@ -156,20 +157,23 @@ export default function HowItWorksCustomerPage({
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#036246] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111827] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#036246] selection:text-white">
       <Navbar />
 
-      <HowItWorksHero
-        headingLines={['BOOK A PROFESSIONAL YOU', 'CAN TRUST.']}
-        audience={audience}
-        onSelectAudience={handleAudienceToggle}
-      />
+      <SectionFrame>
+        <HowItWorksHero
+          headingLines={['BOOK A PROFESSIONAL YOU', 'CAN TRUST.']}
+          audience={audience}
+          onSelectAudience={handleAudienceToggle}
+        />
+      </SectionFrame>
 
       {/* ================= FOUR STEPS IN THE APP ================= */}
-      <section
-        id="how-it-works"
-        className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10 bg-white"
-      >
+      <SectionFrame>
+        <section
+          id="how-it-works"
+          className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10 bg-white"
+        >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <SectionTag label="How it Works" />
@@ -237,10 +241,12 @@ export default function HowItWorksCustomerPage({
             />
           </div>
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
       {/* ================= YOUR JOURNEY, STEP BY STEP ================= */}
-      <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-14 bg-white">
+      <SectionFrame>
+        <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-14 bg-white">
         <div className="mb-8">
           <SectionTag label="For Customers" />
           <h2 className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#111827] leading-tight">
@@ -305,13 +311,15 @@ export default function HowItWorksCustomerPage({
             })}
           </div>
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
       {/* ================= POPULAR SERVICES ================= */}
-      <section
-        id="services"
-        className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-12 bg-white"
-      >
+      <SectionFrame>
+        <section
+          id="services"
+          className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-12 bg-white"
+        >
         <div className="mb-6">
           <SectionTag label="Popular Services" />
           <h2 className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#111827] leading-tight">
@@ -351,13 +359,15 @@ export default function HowItWorksCustomerPage({
             </div>
           ))}
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
       {/* ================= DOWNLOAD APP BANNER ================= */}
-      <section
-        id="download"
-        className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-10"
-      >
+      <SectionFrame>
+        <section
+          id="download"
+          className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-10"
+        >
         <div className="relative rounded-[24px] overflow-hidden bg-[#DCE8EB] pt-10 sm:pt-12 pb-5 sm:pb-6 px-6 sm:px-10 border border-[#036246]/10">
           <img
             src={downloadBannerBgImg}
@@ -441,11 +451,22 @@ export default function HowItWorksCustomerPage({
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
-      <HowItWorksFaqSection />
-      <YourNeedsYourChoiceBanner />
-      <Footer showTopBadge={false} />
+      <SectionFrame>
+        <HowItWorksFaqSection />
+      </SectionFrame>
+      <SectionFrame>
+        <YourNeedsYourChoiceBanner />
+      </SectionFrame>
+      <SectionFrame
+        className="border-b-0"
+        innerClassName="bg-[#036246]"
+        showInnerBorder={false}
+      >
+        <Footer showTopBadge={false} />
+      </SectionFrame>
     </div>
   );
 }

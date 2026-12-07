@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import HeroPatternOverlay from "../HeroPatternOverlay.jsx";
 import electricianImg from "../../assets/IMG1.png";
 import plumberImg from "../../assets/IMG2.png";
 import cleaningImg from "../../assets/IMG3.png";
@@ -62,7 +63,7 @@ function ArrowCircle() {
 
 export default function AboutHero() {
   return (
-    <section aria-labelledby="about-hero-heading" className="w-full bg-white pt-6 md:pt-8">
+    <section aria-labelledby="about-hero-heading" className="w-full bg-white py-6 md:py-8">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         {/* Green Hero Banner */}
         <div
@@ -75,20 +76,8 @@ export default function AboutHero() {
             `,
           }}
         >
-          {/* Subtle Perspective Grid Lines Across Banner */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-30"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px)
-              `,
-              backgroundSize: "46px 46px",
-              transform:
-                "perspective(520px) rotateX(20deg) skewY(-10deg) scale(1.3)",
-              transformOrigin: "center center",
-            }}
-          />
+          {/* White Dashed Check Pattern */}
+          <HeroPatternOverlay />
 
           {/* Soft Center Glow Vignette */}
           <div

@@ -94,11 +94,12 @@ function Navbar({
   };
 
   return (
-    <header id="top" className="w-full border-b border-gray-100 bg-white">
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:h-24 sm:px-8 lg:px-14"
-      >
+    <header id="top" className="w-full border-b border-[#E5E7EB] bg-[#FAFAFA]">
+      <div className="mx-auto w-full max-w-[1440px] border-x border-[#E5E7EB] bg-white">
+        <nav
+          aria-label="Main navigation"
+          className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:h-24 sm:px-8 lg:px-14"
+        >
         {/* Left: brand logo */}
         <Link
           to={homeHref}
@@ -219,9 +220,9 @@ function Navbar({
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-gray-100 bg-white px-4 py-4 sm:px-8 lg:hidden lg:px-14"
+          className="border-t border-[#E5E7EB] bg-white px-4 py-4 sm:px-8 lg:hidden lg:px-14"
         >
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-1">
+          <div className="flex flex-col gap-1">
             {links.map((link) => {
               const active = isLinkActive(link);
               const mobileLinkClassName = `flex items-center justify-between rounded-md px-3 py-2.5 text-sm transition-colors ${
@@ -270,6 +271,7 @@ function Navbar({
           </div>
         </div>
       )}
+      </div>
     </header>
   );
 }

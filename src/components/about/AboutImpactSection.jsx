@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ecohomelyIcon from "../../assets/Eco.png";
+import GreenSpiralOverlay from "../GreenSpiralOverlay.jsx";
 
 const impactStats = [
   {
@@ -80,9 +81,10 @@ export default function AboutImpactSection({ iconSrc = ecohomelyIcon }) {
               item.featured ? (
                 <article
                   key={item.label}
-                  className="flex min-h-[184px] flex-col justify-between rounded-[14px] bg-[#036246] p-6 text-white shadow-[0_14px_30px_rgba(3,98,70,0.18)]"
+                  className="relative flex min-h-[184px] flex-col justify-between overflow-hidden rounded-[14px] bg-[#036246] p-6 text-white shadow-[0_14px_30px_rgba(3,98,70,0.18)]"
                 >
-                  <div>
+                  <GreenSpiralOverlay />
+                  <div className="relative z-10">
                     <p className="font-jakarta text-3xl font-bold leading-none tracking-tight text-white sm:text-[36px]">
                       {item.value}
                     </p>
@@ -93,7 +95,7 @@ export default function AboutImpactSection({ iconSrc = ecohomelyIcon }) {
 
                   <a
                     href={item.ctaHref}
-                    className="mt-6 inline-flex w-full items-center justify-between gap-2 rounded-full bg-[linear-gradient(180deg,#FDD835_0%,#FBC02D_100%)] py-2 pl-4 pr-2 text-xs font-semibold text-[#111827] shadow-sm transition hover:brightness-105"
+                    className="relative z-10 mt-6 inline-flex w-full items-center justify-between gap-2 rounded-full bg-[linear-gradient(180deg,#FDD835_0%,#FBC02D_100%)] py-2 pl-4 pr-2 text-xs font-semibold text-[#111827] shadow-sm transition hover:brightness-105"
                   >
                     <span>{item.ctaLabel}</span>
                     <ArrowCircle />

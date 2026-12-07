@@ -3,7 +3,9 @@ import cleaningImg from "../assets/IMG3.png";
 import acRepairImg from "../assets/IMG6.png";
 import carpenterImg from "../assets/IMG4.png";
 import ecohomelyIcon from "../assets/Eco.png";
-import qrCode from "../assets/QrScan.png";
+import handPhoneImg from "../assets/hand.png";
+import qrCodeImg from "../assets/QrScan.png";
+import HeroPatternOverlay from "./HeroPatternOverlay.jsx";
 
 const serviceCards = [
   {
@@ -45,35 +47,7 @@ function ArrowIcon({ className = "h-4 w-4" }) {
   );
 }
 
-function PatternOverlay() {
-  return (
-    <svg
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]"
-      aria-hidden="true"
-    >
-      <defs>
-        <pattern
-          id="hero-diagonal-grid"
-          width="56"
-          height="56"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(35)"
-        >
-          <path
-            d="M0 0H56M0 0V56"
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="1"
-            strokeDasharray="3 7"
-          />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#hero-diagonal-grid)" />
-    </svg>
-  );
-}
-
-function AppStoreIcon({ className = "h-4 w-4" }) {
+function AppStoreIcon({ className = "h-3 w-3" }) {
   return (
     <svg
       className={`shrink-0 ${className}`}
@@ -86,7 +60,7 @@ function AppStoreIcon({ className = "h-4 w-4" }) {
   );
 }
 
-function GooglePlayIcon({ className = "h-4 w-4" }) {
+function GooglePlayIcon({ className = "h-3 w-3" }) {
   return (
     <svg
       className={`shrink-0 ${className}`}
@@ -132,7 +106,7 @@ export default function Hero({
   return (
     <section
       aria-labelledby="hero-heading"
-      className="w-full pt-6 md:pt-10"
+      className="w-full py-6 md:py-8"
     >
       <h1 id="hero-heading" className="sr-only">
         Ecohomely — your needs, your choice
@@ -142,7 +116,7 @@ export default function Hero({
         <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
           {/* Left: main green hero banner */}
           <div className="relative flex min-h-[460px] flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0c6832] via-[#15803d] to-[#1aa34a] p-5 text-white sm:p-8 lg:col-span-8 lg:min-h-[500px] lg:rounded-[28px] lg:p-10 xl:col-span-9 xl:px-[42px]">
-            <PatternOverlay />
+            <HeroPatternOverlay />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-32 -left-28 h-80 w-80 rounded-full bg-white/10 blur-3xl"
@@ -235,50 +209,55 @@ export default function Hero({
           </div>
 
           {/* Right: yellow download-the-app card */}
-          <div className="relative flex flex-col overflow-hidden rounded-[24px] bg-gradient-to-b from-[#FDE047] via-[#FACC15] to-[#F59E0B] p-5 text-center text-[#111827] shadow-sm sm:p-6 lg:col-span-4 lg:rounded-[28px] xl:col-span-3">
-            <h2 className="mb-3 text-center text-xl font-bold text-[#111827] sm:text-2xl">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-b from-[#FDE047] via-[#FACC15] to-[#F59E0B] px-4 pt-6 pb-0 text-center text-[#111827] shadow-sm sm:px-5 sm:pt-7 lg:col-span-4 lg:rounded-[28px] xl:col-span-3">
+            <h2 className="relative z-10 mb-2 text-center text-lg font-bold leading-snug text-[#111827] sm:text-xl">
               Download the App
             </h2>
 
-            <div className="flex flex-1 items-center justify-center">
-              <div className="mx-auto w-full max-w-[230px] rounded-[28px] border-[4px] border-[#111827] bg-[#FEF9C3] p-3.5 shadow-xl">
-                <div className="mx-auto mb-2 flex h-4 w-16 items-center justify-end rounded-full bg-[#111827] px-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2e364f]" />
-                </div>
+            <div className="relative mx-auto flex w-full max-w-[250px] flex-1 items-end justify-center">
+              {/* Hand + phone image from ../assets */}
+              <img
+                src={handPhoneImg}
+                alt="Hand holding mobile phone"
+                className="pointer-events-none relative z-0 block h-auto max-h-[400px] w-full object-contain object-bottom drop-shadow-[0_14px_26px_rgba(120,53,15,0.25)]"
+              />
 
-                <p className="text-center text-sm font-bold leading-tight text-[#111827]">
+              {/* Centered inside the phone screen */}
+              <div className="absolute top-[25%] left-[47%] z-10 flex w-[110px] -translate-x-1/2 flex-col items-center">
+                <p className="w-full text-center text-[8.5px] font-bold leading-tight text-[#111827]">
                   Download the App Now!
                 </p>
-                <p className="mt-1 mb-2.5 text-center text-[10px] leading-tight text-[#374151]">
+                <p className="mt-0.5 mb-1.5 w-full text-center text-[6.3px] leading-[1.2] text-[#374151]">
                   Scan the QR code with your phone camera free to download.
                 </p>
 
-                <p className="mx-auto mb-2.5 w-fit rounded-md bg-[#FACC15] px-3 py-1 text-center text-xs font-bold text-[#111827]">
+                <span className="mb-1.5 inline-block rounded bg-[#FACC15] px-1.5 py-0.5 text-[7.5px] font-bold leading-tight text-[#111827]">
                   Customer App
-                </p>
+                </span>
 
-                <div className="mx-auto mb-3 h-[96px] w-[96px] [&_img]:h-full [&_img]:w-full [&_svg]:h-full [&_svg]:w-full">
+                {/* QR code from ../assets */}
+                <div className="mb-1.5 h-[56px] w-[56px] overflow-hidden rounded bg-white p-0.5 [&_img]:h-full [&_img]:w-full [&_svg]:h-full [&_svg]:w-full">
                   {qrCodeElement ?? (
                     <img
-                      src={qrCode}
+                      src={qrCodeImg}
                       alt="Ecohomely app download QR code"
                       className="h-full w-full object-contain"
                     />
                   )}
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex w-full flex-col gap-1">
                   <a
                     href={appStoreUrl}
                     aria-label="Download on the App Store"
-                    className="flex w-full items-center gap-2 rounded-lg bg-[#090D16] px-3 py-1.5 text-left text-white transition-colors hover:bg-[#181E2C]"
+                    className="flex w-full items-center gap-1 rounded bg-[#090D16] px-1.5 py-1 text-left text-white transition-colors hover:bg-[#181E2C]"
                   >
-                    <AppStoreIcon className="h-4 w-4" />
+                    <AppStoreIcon className="h-2.5 w-2.5" />
                     <span className="leading-none">
-                      <span className="block text-[7px] text-gray-300">
+                      <span className="block text-[5px] text-gray-300">
                         Download on the
                       </span>
-                      <span className="block text-[11px] font-semibold tracking-tight">
+                      <span className="block text-[7.5px] font-semibold tracking-tight">
                         App Store
                       </span>
                     </span>
@@ -287,14 +266,14 @@ export default function Hero({
                   <a
                     href={playStoreUrl}
                     aria-label="Get it on Google Play"
-                    className="flex w-full items-center gap-2 rounded-lg bg-[#090D16] px-3 py-1.5 text-left text-white transition-colors hover:bg-[#181E2C]"
+                    className="flex w-full items-center gap-1 rounded bg-[#090D16] px-1.5 py-1 text-left text-white transition-colors hover:bg-[#181E2C]"
                   >
-                    <GooglePlayIcon className="h-4 w-4" />
+                    <GooglePlayIcon className="h-2.5 w-2.5" />
                     <span className="leading-none">
-                      <span className="block text-[7px] uppercase text-gray-300">
+                      <span className="block text-[5px] uppercase text-gray-300">
                         GET IT ON
                       </span>
-                      <span className="block text-[11px] font-semibold tracking-tight">
+                      <span className="block text-[7.5px] font-semibold tracking-tight">
                         Google Play
                       </span>
                     </span>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import ecohomelyIcon from "../assets/Eco.png";
 import professionalPortrait from "../assets/ecoprofessional.png";
+import GreenSpiralOverlay from "./GreenSpiralOverlay.jsx";
 
 const professionalBenefits = [
   "Your own profile skills, experience and photos",
@@ -113,6 +114,7 @@ export default function ForProfessionals({
               </div>
 
               <div className="relative z-10 mt-4 w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#036246] to-[#004D36] px-6 py-7 text-center text-white shadow-[0_20px_40px_rgba(0,77,54,0.22)] sm:absolute sm:-bottom-8 sm:-left-12 sm:mt-0 sm:w-[235px]">
+                <GreenSpiralOverlay />
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,#34D399,transparent_70%)] opacity-15" />
                 <div className="relative">
                   <p className="mb-2 text-[36px] font-extrabold leading-none tracking-tight text-white sm:text-[40px]">

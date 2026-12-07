@@ -13,6 +13,7 @@ import {
   Star,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import SectionFrame from '../components/SectionFrame';
 import Footer from '../components/Footer';
 import YourNeedsYourChoiceBanner from '../components/YourNeedsYourChoiceBanner';
 import downloadBannerBgImg from '../assets/Ecoapp.png';
@@ -314,17 +315,20 @@ export default function HowItWorksProfessionalsPage({
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#036246] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111827] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#036246] selection:text-white">
       <Navbar activeHref="/how-it-works-customer" />
 
-      <HowItWorksHero
-        headingLines={['SIMPLE, FROM START TO DONE']}
-        audience={audience}
-        onSelectAudience={handleAudienceToggle}
-      />
+      <SectionFrame>
+        <HowItWorksHero
+          headingLines={['SIMPLE, FROM START TO DONE']}
+          audience={audience}
+          onSelectAudience={handleAudienceToggle}
+        />
+      </SectionFrame>
 
       {/* ================= BENEFITS: WHAT YOU GET AS A PROFESSIONAL ================= */}
-      <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10 bg-white">
+      <SectionFrame>
+        <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10 bg-white">
         <div className="mb-8">
           <SectionTag label="Benefits" />
           <h2 className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#111827] leading-tight">
@@ -357,10 +361,12 @@ export default function HowItWorksProfessionalsPage({
             </div>
           ))}
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
       {/* ================= HOW TO JOIN: FIVE STEPS TO YOUR FIRST CUSTOMER ================= */}
-      <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-10 bg-white">
+      <SectionFrame>
+        <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-10 bg-white">
         <div className="mb-8">
           <SectionTag label="How to Join" />
           <h2 className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#111827] leading-tight">
@@ -418,13 +424,15 @@ export default function HowItWorksProfessionalsPage({
             );
           })}
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
       {/* ================= THE PRO APP: DOCUMENTS NEEDED FOR VERIFICATION ================= */}
-      <section
-        id="download"
-        className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-10"
-      >
+      <SectionFrame>
+        <section
+          id="download"
+          className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-10"
+        >
         <div className="relative rounded-[24px] overflow-hidden bg-[#DCE8EB] pt-10 sm:pt-12 pb-5 sm:pb-6 px-6 sm:px-10 border border-[#036246]/10">
           <img
             src={downloadBannerBgImg}
@@ -522,11 +530,22 @@ export default function HowItWorksProfessionalsPage({
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </SectionFrame>
 
-      <HowItWorksFaqSection />
-      <YourNeedsYourChoiceBanner />
-      <Footer showTopBadge={false} />
+      <SectionFrame>
+        <HowItWorksFaqSection />
+      </SectionFrame>
+      <SectionFrame>
+        <YourNeedsYourChoiceBanner />
+      </SectionFrame>
+      <SectionFrame
+        className="border-b-0"
+        innerClassName="bg-[#036246]"
+        showInnerBorder={false}
+      >
+        <Footer showTopBadge={false} />
+      </SectionFrame>
     </div>
   );
 }

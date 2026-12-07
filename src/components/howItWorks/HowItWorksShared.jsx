@@ -4,6 +4,7 @@ import ecohomelyEIcon from '../../assets/Eco.png';
 import faqTechnicianImg from '../../assets/IMG1.png';
 import faqCleaningImg from '../../assets/IMG.png';
 import faqCarpentryImg from '../../assets/IMG4.png';
+import HeroPatternOverlay from '../HeroPatternOverlay.jsx';
 
 /** Brand "e" mark from local assets. */
 export function BrandMark({ className = 'w-4 h-4', alt = 'Ecohomely' }) {
@@ -35,9 +36,9 @@ export function HowItWorksHero({
   onSelectAudience,
 }) {
   return (
-    <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 pt-3">
+    <section className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:px-14">
       <div
-        className="relative overflow-hidden rounded-[22px] px-6 sm:px-10 py-14 sm:py-20 flex flex-col items-center justify-center text-center text-white shadow-sm"
+        className="relative overflow-hidden rounded-[22px] lg:rounded-[28px] px-6 sm:px-10 py-14 sm:py-20 flex flex-col items-center justify-center text-center text-white shadow-sm"
         style={{
           backgroundColor: '#045D43',
           backgroundImage: `
@@ -46,19 +47,7 @@ export function HowItWorksHero({
           `,
         }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none opacity-30"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px)
-            `,
-            backgroundSize: '46px 46px',
-            transform:
-              'perspective(520px) rotateX(20deg) skewY(-10deg) scale(1.3)',
-            transformOrigin: 'center center',
-          }}
-        />
+        <HeroPatternOverlay />
 
         <div
           className="absolute inset-0 pointer-events-none"
