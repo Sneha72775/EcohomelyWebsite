@@ -9,12 +9,13 @@ import ecohomelyIcon from "../assets/Eco.png";
 
 function EcoMark({ className = "" }) {
   const [failed, setFailed] = useState(false);
+  const markClassName = `site-logo object-contain ${className}`;
 
   if (failed) {
     return (
       <svg
         viewBox="0 0 100 100"
-        className={className}
+        className={markClassName}
         role="presentation"
         aria-hidden="true"
       >
@@ -40,7 +41,7 @@ function EcoMark({ className = "" }) {
       alt=""
       aria-hidden="true"
       onError={() => setFailed(true)}
-      className={`${className} object-contain brightness-0 invert`}
+      className={`${markClassName} brightness-0 invert`}
     />
   );
 }
@@ -97,26 +98,27 @@ function LinkedInIcon() {
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Coming Soon", href: "/coming-soon" },
-  { label: "Customers", href: "/#reviews" },
-  { label: "Professionals", href: "/#for-professionals" },
+  { label: "Services", href: "/how-it-works-customer" },
+  { label: "Customers", href: "/blog" },
+    { label: "Professionals", href: "/blog" },
+
   { label: "Contact", href: "/#contact" },
 ];
 
 const serviceLinks = [
   { label: "Electrician", href: "/services" },
   { label: "Tutors", href: "/services" },
-  { label: "Smart Home", href: "/services" },
+  { label: "Smart home", href: "/services" },
   { label: "Cleaning", href: "/services" },
-  { label: "Appliance Repair", href: "/services" },
+  { label: "Appliance Repaire", href: "/services" },
   { label: "View All", href: "/services" },
 ];
 
 const legalLinks = [
-  { label: "Privacy Policy", href: "legalpage" },
-  { label: "Terms Of Service", href: "#" },
-  { label: "Disclaimer", href: "#" },
+  { label: "Privacy Policy", href: "/legalpage" },
+    { label: "Terms Of Services", href: "/trust-safety" },
+
+  { label: "Disclaimer", href: "/disclaimer" },
 ];
 
 const socialLinks = [
@@ -126,7 +128,8 @@ const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com", Icon: LinkedInIcon },
 ];
 
-const linkClass = "text-[12.5px] text-white/80 transition hover:text-white";
+const linkClass =
+  "inline-block text-[12.5px] text-white/80 transition-all duration-300 hover:translate-x-0.5 hover:text-white";
 
 /* ------------------------------------------------------------------ */
 /* Footer                                                              */
@@ -146,9 +149,9 @@ export default function Footer({ showTopBadge }) {
           aria-label="Scroll to top"
           className="group absolute -top-6 right-8 z-20 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-[3px] border-white bg-[#036246] text-white shadow-lg transition hover:scale-105 sm:right-14 lg:right-20"
         >
-          <EcoMark className="h-5 w-5 transition group-hover:opacity-0" />
+          <EcoMark className="site-logo transition group-hover:hidden" />
           <ArrowUp
-            className="absolute h-5 w-5 opacity-0 transition group-hover:opacity-100"
+            className="absolute hidden h-5 w-5 group-hover:block"
             aria-hidden="true"
           />
         </button>
@@ -158,7 +161,7 @@ export default function Footer({ showTopBadge }) {
         {/* Top navigation + social grid */}
         <div className="mx-auto grid w-full max-w-[1128px] grid-cols-2 gap-5 sm:grid-cols-4 lg:gap-8">
           <div>
-            <p className="mb-2 text-[13px] font-bold text-white">Quick Link</p>
+            <p className="mb-2 text-[13px] font-bold text-white">Quick Links</p>
             <ul className="flex flex-col gap-1">
               {quickLinks.map((link) => (
                 <li key={link.label}>
@@ -188,16 +191,16 @@ export default function Footer({ showTopBadge }) {
             <ul className="flex flex-col gap-1">
               {legalLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className={linkClass}>
+                  <Link to={link.href} className={linkClass}>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <p className="mb-2 text-[13px] font-bold text-white">Links</p>
+            <p className="mb-2 text-[13px] font-bold text-white">Follow Us</p>
             <div className="flex items-center gap-2.5">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
@@ -206,7 +209,7 @@ export default function Footer({ showTopBadge }) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#036246] shadow-sm transition hover:bg-[#F5C518] hover:text-[#111827]"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#036246] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:scale-110 hover:bg-[#F5C518] hover:text-[#111827]"
                 >
                   <Icon />
                 </a>
@@ -228,7 +231,7 @@ export default function Footer({ showTopBadge }) {
 
         {/* Bottom bar */}
         <div className="mx-auto flex w-full max-w-[1128px] flex-col items-center justify-between gap-2 border-t border-white/10 pt-3 text-[11px] text-white/75 sm:flex-row">
-          <p>Copyright© 2026 Ecohomely. All rights reserved.</p>
+          <p>Copyrights© 2026 Ecohomely. All rights reserved.</p>
           <a
             href="#your-needs"
             className="text-white/85 underline underline-offset-4 transition hover:text-white"

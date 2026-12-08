@@ -263,7 +263,7 @@ export default function ContactUs({ iconSrc = ecohomelyIcon }) {
                     alt=""
                     aria-hidden="true"
                     onError={() => setIconFailed(true)}
-                    className="h-4 w-4 shrink-0 object-contain"
+                    className="site-logo object-contain"
                   />
                 ) : (
                   <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-[#006B4B] text-[10px] font-black text-white">
@@ -465,7 +465,7 @@ export default function ContactUs({ iconSrc = ecohomelyIcon }) {
                               alt=""
                               aria-hidden="true"
                               onError={() => setIconFailed(true)}
-                              className="h-4 w-4 object-contain brightness-0 invert"
+                              className="site-logo object-contain brightness-0 invert"
                             />
                           ) : (
                             <span className="text-[11px] font-black">e</span>

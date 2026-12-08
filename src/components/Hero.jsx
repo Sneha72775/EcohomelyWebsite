@@ -1,7 +1,7 @@
-import painterImg from "../assets/IMG5.png";
-import cleaningImg from "../assets/IMG3.png";
-import acRepairImg from "../assets/IMG6.png";
-import carpenterImg from "../assets/IMG4.png";
+import painterImg from "../assets/paiting.png";
+import cleaningImg from "../assets/cleaner.png";
+import acRepairImg from "../assets/accleaning.png";
+import carpenterImg from "../assets/carpenter.png";
 import ecohomelyIcon from "../assets/Eco.png";
 import handPhoneImg from "../assets/hand.png";
 import qrCodeImg from "../assets/QrScan.png";
@@ -155,7 +155,7 @@ export default function Hero({
                   <img
                     src={ecohomelyIcon}
                     alt="Ecohomely"
-                    className="h-[20px] w-auto object-contain sm:h-[26px] xl:h-[30px]"
+                    className="site-logo object-contain"
                   />
                 </span>
                 <span className={headline}>YOUR CHOICE</span>

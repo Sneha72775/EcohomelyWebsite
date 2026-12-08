@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import ecohomelyIcon from "../../assets/Eco.png";
-import valuesBannerImg from "../../assets/about-values-bg.jpg";
+import valuesBannerImg from "../../assets/about.png";
 
 const values = [
   {
@@ -63,7 +63,7 @@ export default function AboutValuesSection({
                   alt=""
                   aria-hidden="true"
                   onError={() => setIconFailed(true)}
-                  className="h-4 w-4 shrink-0 object-contain brightness-0 invert"
+                  className="site-logo object-contain brightness-0 invert"
                 />
               ) : (
                 <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-white text-[10px] font-black text-[#036246]">

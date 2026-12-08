@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import ecohomelyIcon from "../assets/Eco.png";
 import electricianPhoto from "../assets/IMG1.png";
-import cleaningPhoto from "../assets/IMG3.png";
+import cleaningPhoto from "../assets/IMG.png";
 import carpenterPhoto from "../assets/IMG4.png";
 
 const faqs = [
@@ -64,7 +64,7 @@ function Photo({ src, alt }) {
       src={src}
       alt={alt}
       onError={() => setFailed(true)}
-      className="h-full w-full object-cover object-center"
+      className="h-full w-full rounded-full object-cover object-center border-2 border-white"
     />
   );
 }
@@ -90,7 +90,7 @@ export default function GotSomeQuestions({
                     alt=""
                     aria-hidden="true"
                     onError={() => setIconFailed(true)}
-                    className="h-4 w-4 shrink-0 object-contain"
+                    className="site-logo object-contain"
                   />
                 ) : (
                   <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-[#006B4B] text-[10px] font-black text-white">
@@ -100,7 +100,10 @@ export default function GotSomeQuestions({
                 <p className="text-[13px] font-semibold text-[#111827]">FAQs</p>
               </div>
 
-              <h2 className="mb-3 text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#111827] sm:text-[42px] lg:text-[44px]">
+              <h2
+                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                className="mb-3 text-[34px] font-bold leading-[42px] tracking-normal text-[#111827] sm:text-[42px] sm:leading-[46px] lg:text-[44px] lg:leading-[48px]"
+              >
                 <span className="block">Got some</span>
                 <span className="block">Questions?</span>
               </h2>
@@ -112,33 +115,38 @@ export default function GotSomeQuestions({
             </div>
 
             {/* Decorative circular photo cluster */}
-            <div className="relative mx-auto h-[185px] w-full max-w-[310px] shrink-0 md:mx-0">
-              <div className="absolute left-4 top-1 z-10 h-24 w-24 overflow-hidden rounded-full border-2 border-white shadow-md">
+            <div className="relative mx-auto h-[205px] w-full max-w-[340px] shrink-0 md:mx-0">
+              <div className="absolute left-2 top-2 z-10 h-28 w-28 overflow-hidden rounded-full border-2 border-dashed border-[#036246] p-2 shadow-sm">
                 <Photo src={photos[0]} alt="Technician working with tools" />
               </div>
 
-              <div className="absolute right-3 top-2 z-10 h-14 w-14 overflow-hidden rounded-full border-2 border-white shadow-md">
+              <div className="absolute right-3 top-1 z-10 h-20 w-20 overflow-hidden rounded-full border-2 border-dashed border-[#036246] p-2 shadow-sm">
                 <Photo src={photos[1]} alt="Service professional at work" />
               </div>
 
-              <div className="absolute bottom-1 right-4 z-10 h-24 w-24 overflow-hidden rounded-full border-2 border-white shadow-md">
-                <Photo src={photos[2]} alt="Home repair and woodwork in progress" />
+              <div className="absolute bottom-1 right-2 z-10 h-24 w-24 overflow-hidden rounded-full border-2 border-dashed border-[#036246] p-2 shadow-sm">
+                <Photo
+                  src={photos[2]}
+                  alt="Home repair and woodwork in progress"
+                />
               </div>
 
-              <div className="absolute left-1/2 top-1/2 z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#006B4B] shadow-md">
-                {!iconFailed && iconSrc ? (
-                  <img
-                    src={iconSrc}
-                    alt=""
-                    aria-hidden="true"
-                    onError={() => setIconFailed(true)}
-                    className="h-7 w-7 object-contain brightness-0 invert"
-                  />
-                ) : (
-                  <span className="text-[26px] font-extrabold leading-none text-white">
-                    e
-                  </span>
-                )}
+              <div className="absolute left-[46%] top-[56%] z-20 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-dashed border-[#036246] p-2 shadow-sm">
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-[#036246] shadow-xs">
+                  {!iconFailed && iconSrc ? (
+                    <img
+                      src={iconSrc}
+                      alt=""
+                      aria-hidden="true"
+                      onError={() => setIconFailed(true)}
+                      className="site-logo h-8 w-8 object-contain brightness-0 invert"
+                    />
+                  ) : (
+                    <span className="text-[26px] font-extrabold leading-none text-white">
+                      e
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           </div>

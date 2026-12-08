@@ -6,6 +6,7 @@ import cleaningImg from "../assets/IMG3.png";
 import carpenterImg from "../assets/IMG4.png";
 import painterImg from "../assets/IMG5.png";
 import applianceRepairImg from "../assets/IMG.png";
+import greenCardBgSvg from "../assets/pattent1.svg"; // <-- Update with your actual SVG filename in assets
 
 const services = [
   {
@@ -108,7 +109,7 @@ export default function PopularServices({
                 src={ecohomelyIcon}
                 alt=""
                 aria-hidden="true"
-                className="h-[18px] w-auto shrink-0 object-contain"
+                className="site-logo object-contain"
               />
               <span className="text-sm font-medium text-[#111827]">
                 Popular Services
@@ -182,53 +183,24 @@ export default function PopularServices({
             </article>
           ))}
 
-          <article className="bg-gradient-to-br from-[#036246] via-[#0B7A53] to-[#139664] rounded-[16px] p-6 flex flex-col items-center justify-center text-center text-white relative overflow-hidden">
-            <svg
+          {/* 30+ Green Card with SVG Background from Assets */}
+          <article className="group bg-[#045A3C] rounded-[16px] p-6 flex flex-col items-center justify-center text-center text-white relative overflow-hidden shadow-[0px_6px_20px_-8px_rgba(0,0,0,0.14)] transition-all duration-500 ease-out hover:-translate-y-0.5">
+            <img
+              src={greenCardBgSvg}
+              alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
-            >
-              <defs>
-                <pattern
-                  id="services-diagonal-grid"
-                  width="24"
-                  height="24"
-                  patternUnits="userSpaceOnUse"
-                  patternTransform="rotate(45)"
-                >
-                  <path
-                    d="M0 0H24M0 0V24"
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="1"
-                    strokeOpacity="0.45"
-                  />
-                </pattern>
-              </defs>
-              <rect
-                width="100%"
-                height="100%"
-                fill="url(#services-diagonal-grid)"
-              />
-            </svg>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10 blur-2xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-[#FDD835]/20 blur-2xl"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
 
             <div className="relative z-10 flex flex-col items-center">
-              <p className="font-['Plus_Jakarta_Sans'] font-extrabold text-4xl sm:text-5xl leading-none mb-2">
+              <p className="font-['Plus_Jakarta_Sans'] font-extrabold text-4xl sm:text-5xl leading-none text-[#F7CA18] mb-2">
                 30+
               </p>
               <h3 className="font-semibold text-base sm:text-lg leading-snug mb-2">
                 Services in one App
               </h3>
               <p className="text-xs text-white/85 leading-relaxed max-w-[210px] mb-5">
-                From everyday fixes to deep cleaning, all verified and ready
-                when you are.
+                Tutors, drivers, beauty, smart home, water delivery &amp; more.
               </p>
 
               <button

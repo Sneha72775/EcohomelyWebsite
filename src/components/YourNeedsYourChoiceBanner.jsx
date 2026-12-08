@@ -4,6 +4,7 @@ import customerQrImg from "../assets/customerapp.jpg";
 import partnerQrImg from "../assets/partnerapp.png";
 import splashScreenImg from "../assets/your.png";
 import homeScreenImg from "../assets/cta.png";
+import maskGroupImg from "../assets/maskgroup.svg";
 
 /* ------------------------------------------------------------------ */
 /* Store icons                                                         */
@@ -116,7 +117,7 @@ function SplashFallback({ iconSrc }) {
           src={iconSrc}
           alt=""
           aria-hidden="true"
-          className="h-10 w-10 object-contain"
+          className="site-logo object-contain"
         />
       ) : (
         <span className="grid h-10 w-10 place-items-center rounded-full bg-[#036246] text-xl font-black text-white">
@@ -186,6 +187,45 @@ function PhoneScreen({ src, alt, fallback }) {
   );
 }
 
+function MaskCornerBackground({ maskSrc }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+    >
+      {/* Rich emerald & primary green depth glow */}
+      <div
+        style={{
+          background:
+            "radial-gradient(circle at 82% 22%, rgba(16, 185, 129, 0.24), transparent 52%), radial-gradient(circle at 18% 85%, rgba(3, 98, 70, 0.45), transparent 60%)",
+        }}
+        className="absolute inset-0"
+      />
+
+      {!maskSrc || failed ? (
+        <span className="absolute -bottom-28 -left-24 h-[360px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(250,204,21,0.68)_0%,rgba(217,232,68,0.34)_38%,rgba(132,204,22,0.14)_62%,transparent_78%)] blur-2xl" />
+      ) : (
+        <img
+          src={maskSrc}
+          alt=""
+          onError={() => setFailed(true)}
+          className="absolute bottom-0 left-0 h-full w-auto max-w-[65%] select-none object-cover object-left-bottom"
+        />
+      )}
+
+      {/* Primary-green tint wash over the background */}
+      <div
+        style={{
+          backgroundColor: "var(--Brand-Ecohomely-color-primary, #036246)",
+        }}
+        className="absolute inset-0 opacity-30"
+      />
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Banner                                                              */
 /* ------------------------------------------------------------------ */
@@ -198,133 +238,136 @@ export default function YourNeedsYourChoiceBanner({
   partnerQr = partnerQrImg,
   splashSrc = splashScreenImg,
   homeSrc = homeScreenImg,
+  maskGroupSrc = maskGroupImg,
   framed = false,
   flush = false,
 }) {
   const banner = (
     <div
+      style={{
+        backgroundColor: "var(--Brand-Ecohomely-color-primary, #036246)",
+        backgroundImage:
+          "linear-gradient(135deg, var(--Brand-Ecohomely-color-primary, #036246) 0%, #047857 55%, #024d37 100%)",
+      }}
       className={`relative flex w-full ${
         flush ? "max-w-none" : "max-w-[1192px]"
-      } flex-col items-center justify-between gap-8 overflow-hidden rounded-[10px] bg-[#036246] px-6 pb-0 pt-10 sm:px-10 lg:h-[443px] lg:flex-row lg:gap-6 lg:px-12 lg:py-0 xl:gap-10 xl:px-16`}
+      } flex-col items-center justify-between gap-8 overflow-hidden rounded-[10px] px-6 pb-0 pt-10 sm:px-10 lg:h-[443px] lg:flex-row lg:gap-6 lg:px-12 lg:py-0 xl:gap-10 xl:px-16`}
     >
-          {/* Bottom-left warm yellow glow */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-28 -left-24 z-0 h-[360px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(250,204,21,0.68)_0%,rgba(217,232,68,0.34)_38%,rgba(132,204,22,0.14)_62%,transparent_78%)] blur-2xl"
-          />
+      {/* Mask group background + green depth & primary tint */}
+      <MaskCornerBackground maskSrc={maskGroupSrc} />
 
-          {/* Left: copy, QR cards, store buttons */}
-          <div className="relative z-10 flex min-w-0 max-w-[560px] flex-col items-start">
-            <h2 className="mb-2.5 whitespace-nowrap text-[clamp(21px,6vw,36px)] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[34px] xl:text-[40px]">
-              Your Needs. Your Choice.
-            </h2>
+      {/* Left: copy, QR cards, store buttons */}
+      <div className="relative z-10 flex min-w-0 max-w-[560px] flex-col items-start">
+        <h2 className="mb-2.5 whitespace-nowrap text-[clamp(21px,6vw,36px)] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[34px] xl:text-[40px]">
+          Your Needs. Your Choice.
+        </h2>
 
-            <p className="mb-7 max-w-[400px] text-[13.5px] leading-[1.5] text-white/85 sm:text-[14.5px]">
-              Download the Ecohomely app and connect with a trusted local
-              professional today.
-            </p>
+        <p className="mb-7 max-w-[400px] text-[13.5px] leading-[1.5] text-[#ECFDF5]/90 sm:text-[14.5px]">
+          Download the Ecohomely app and connect with a trusted local
+          professional today.
+        </p>
 
-            <div className="flex flex-wrap items-stretch gap-3.5">
-              {/* Customer QR */}
-              <div className="flex w-[104px] flex-col items-center rounded-[10px] bg-white p-1.5 shadow-md">
-                <span className="mb-1.5 w-full rounded-[5px] bg-[#F5C518] py-0.5 text-center text-[9px] font-extrabold tracking-tight text-[#111827]">
-                  Customer App
-                </span>
-                <QrCode
-                  src={customerQr}
-                  alt="QR code to download the Ecohomely Customer App"
-                  seed={2}
-                />
-              </div>
-
-              {/* Worker QR */}
-              <div className="flex w-[104px] flex-col items-center rounded-[10px] bg-white p-1.5 shadow-md">
-                <span className="mb-1.5 w-full rounded-[5px] bg-[#F5C518] py-0.5 text-center text-[9px] font-extrabold tracking-tight text-[#111827]">
-                  Worker App
-                </span>
-                <QrCode
-                  src={partnerQr}
-                  alt="QR code to download the Ecohomely Worker App"
-                  seed={5}
-                />
-              </div>
-
-              {/* Store buttons */}
-              <div className="flex flex-col justify-between gap-2.5">
-                <a
-                  href={appStoreUrl}
-                  onClick={(event) => {
-                    if (!appStoreUrl || appStoreUrl === "#") event.preventDefault();
-                  }}
-                  target={appStoreUrl && appStoreUrl !== "#" ? "_blank" : undefined}
-                  rel={appStoreUrl && appStoreUrl !== "#" ? "noopener noreferrer" : undefined}
-                  aria-label="Download Ecohomely on the App Store"
-                  className="flex min-w-[156px] items-center gap-2.5 rounded-[8px] bg-white px-4 py-2.5 text-[#111827] shadow-md transition hover:bg-neutral-100"
-                >
-                  <AppleIcon className="h-5 w-5 fill-[#111827]" />
-                  <span className="flex flex-col leading-none">
-                    <span className="text-[9px] font-medium leading-none text-[#4B5563]">
-                      Download on the
-                    </span>
-                    <span className="text-[14px] font-bold leading-tight text-[#111827]">
-                      App Store
-                    </span>
-                  </span>
-                </a>
-
-                <a
-                  href={playStoreUrl}
-                  onClick={(event) => {
-                    if (!playStoreUrl || playStoreUrl === "#") event.preventDefault();
-                  }}
-                  target={playStoreUrl && playStoreUrl !== "#" ? "_blank" : undefined}
-                  rel={playStoreUrl && playStoreUrl !== "#" ? "noopener noreferrer" : undefined}
-                  aria-label="Get Ecohomely on Google Play"
-                  className="flex min-w-[156px] items-center gap-2.5 rounded-[8px] bg-white px-4 py-2.5 text-[#111827] shadow-md transition hover:bg-neutral-100"
-                >
-                  <PlayStoreIcon className="h-5 w-5" />
-                  <span className="flex flex-col leading-none">
-                    <span className="text-[9px] font-semibold leading-none text-[#4B5563]">
-                      GET IT ON
-                    </span>
-                    <span className="text-[14px] font-bold leading-tight text-[#111827]">
-                      Google Play
-                    </span>
-                  </span>
-                </a>
-              </div>
-            </div>
+        <div className="flex flex-wrap items-stretch gap-3.5">
+          {/* Customer QR */}
+          <div className="flex w-[104px] flex-col items-center rounded-[10px] border border-[#A7F3D0]/30 bg-white p-1.5 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:shadow-lg">
+            <span className="mb-1.5 w-full rounded-[5px] bg-[#F5C518] py-0.5 text-center text-[9px] font-extrabold tracking-tight text-[#111827]">
+              Customer App
+            </span>
+            <QrCode
+              src={customerQr}
+              alt="QR code to download the Ecohomely Customer App"
+              seed={2}
+            />
           </div>
 
-          {/* Right: overlapping phone mockups */}
-          <div className="relative z-10 flex w-full shrink-0 items-end justify-center self-center pt-2 sm:w-auto lg:justify-end lg:self-end lg:pt-8">
-            <div className="flex w-full translate-y-2 items-end justify-center sm:w-auto lg:translate-y-3">
-              {/* Splash phone (back / left) */}
-              <div className="relative z-10 aspect-[9/19] w-[160px] max-w-[calc((100%+1.5rem)/2)] shrink-0 overflow-hidden rounded-t-[26px] border-x-[5px] border-t-[5px] border-[#111827] bg-white shadow-[0_20px_45px_rgba(0,0,0,0.32)] sm:w-[192px] sm:max-w-none">
-                <PhoneScreen
-                  src={splashSrc}
-                  alt="Ecohomely splash screen with the green e logo and wordmark"
-                  fallback={<SplashFallback iconSrc={iconSrc} />}
-                />
-                <span className="absolute left-1/2 top-2.5 z-20 h-3 w-14 -translate-x-1/2 rounded-full bg-[#111827]" />
-              </div>
-
-              {/* Home phone (front / right, overlapping) */}
-              <div className="relative z-20 -ml-6 aspect-[9/16.6] w-[160px] max-w-[calc((100%+1.5rem)/2)] shrink-0 overflow-hidden rounded-t-[26px] border-x-[5px] border-t-[5px] border-[#111827] bg-white shadow-[-12px_18px_40px_rgba(0,0,0,0.42)] sm:-ml-8 sm:w-[192px] sm:max-w-none">
-                <PhoneScreen
-                  src={homeSrc}
-                  alt="Ecohomely home dashboard with greeting, offers and popular services"
-                  fallback={<HomeFallback />}
-                />
-                <span className="absolute left-1/2 top-2.5 z-20 h-3 w-14 -translate-x-1/2 rounded-full bg-[#111827]" />
-              </div>
-            </div>
+          {/* Worker QR */}
+          <div className="flex w-[104px] flex-col items-center rounded-[10px] border border-[#A7F3D0]/30 bg-white p-1.5 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:shadow-lg">
+            <span className="mb-1.5 w-full rounded-[5px] bg-[#F5C518] py-0.5 text-center text-[9px] font-extrabold tracking-tight text-[#111827]">
+              Worker App
+            </span>
+            <QrCode
+              src={partnerQr}
+              alt="QR code to download the Ecohomely Worker App"
+              seed={5}
+            />
           </div>
+
+          {/* Store buttons */}
+          <div className="flex flex-col justify-between gap-2.5">
+            <a
+              href={appStoreUrl}
+              onClick={(event) => {
+                if (!appStoreUrl || appStoreUrl === "#") event.preventDefault();
+              }}
+              target={appStoreUrl && appStoreUrl !== "#" ? "_blank" : undefined}
+              rel={appStoreUrl && appStoreUrl !== "#" ? "noopener noreferrer" : undefined}
+              aria-label="Download Ecohomely on the App Store"
+              className="flex min-w-[156px] items-center gap-2.5 rounded-[8px] border border-[#A7F3D0]/30 bg-white px-4 py-2.5 text-[#111827] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:bg-[#ECFDF5] hover:shadow-lg"
+            >
+              <AppleIcon className="h-5 w-5 fill-[#111827]" />
+              <span className="flex flex-col leading-none">
+                <span className="text-[9px] font-medium leading-none text-[#4B5563]">
+                  Download on the
+                </span>
+                <span className="text-[14px] font-bold leading-tight text-[#111827]">
+                  App Store
+                </span>
+              </span>
+            </a>
+
+            <a
+              href={playStoreUrl}
+              onClick={(event) => {
+                if (!playStoreUrl || playStoreUrl === "#") event.preventDefault();
+              }}
+              target={playStoreUrl && playStoreUrl !== "#" ? "_blank" : undefined}
+              rel={playStoreUrl && playStoreUrl !== "#" ? "noopener noreferrer" : undefined}
+              aria-label="Get Ecohomely on Google Play"
+              className="flex min-w-[156px] items-center gap-2.5 rounded-[8px] border border-[#A7F3D0]/30 bg-white px-4 py-2.5 text-[#111827] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#34D399] hover:bg-[#ECFDF5] hover:shadow-lg"
+            >
+              <PlayStoreIcon className="h-5 w-5" />
+              <span className="flex flex-col leading-none">
+                <span className="text-[9px] font-semibold leading-none text-[#4B5563]">
+                  GET IT ON
+                </span>
+                <span className="text-[14px] font-bold leading-tight text-[#111827]">
+                  Google Play
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Right: overlapping phone mockups */}
+      <div className="relative z-10 flex w-full shrink-0 items-end justify-center self-center pt-2 sm:w-auto lg:justify-end lg:self-end lg:pt-8">
+        <div className="flex w-full translate-y-2 items-end justify-center sm:w-auto lg:translate-y-3">
+          {/* Splash phone (back / left) */}
+          <div className="relative z-10 aspect-[9/19] w-[160px] max-w-[calc((100%+1.5rem)/2)] shrink-0 overflow-hidden rounded-t-[26px] border-x-[5px] border-t-[5px] border-[#111827] bg-white shadow-[0_20px_45px_rgba(0,0,0,0.32)] sm:w-[192px] sm:max-w-none">
+            <PhoneScreen
+              src={splashSrc}
+              alt="Ecohomely splash screen with the green e logo and wordmark"
+              fallback={<SplashFallback iconSrc={iconSrc} />}
+            />
+            <span className="absolute left-1/2 top-2.5 z-20 h-3 w-14 -translate-x-1/2 rounded-full bg-[#111827]" />
+          </div>
+
+          {/* Home phone (front / right, overlapping) */}
+          <div className="relative z-20 -ml-6 aspect-[9/16.6] w-[160px] max-w-[calc((100%+1.5rem)/2)] shrink-0 overflow-hidden rounded-t-[26px] border-x-[5px] border-t-[5px] border-[#111827] bg-white shadow-[-12px_18px_40px_rgba(0,0,0,0.42)] sm:-ml-8 sm:w-[192px] sm:max-w-none">
+            <PhoneScreen
+              src={homeSrc}
+              alt="Ecohomely home dashboard with greeting, offers and popular services"
+              fallback={<HomeFallback />}
+            />
+            <span className="absolute left-1/2 top-2.5 z-20 h-3 w-14 -translate-x-1/2 rounded-full bg-[#111827]" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 
   const content = framed ? (
-    <div className="w-full max-w-[1192px] rounded-[26px] border border-[#E4E7E1] bg-white p-2.5 shadow-[0_6px_30px_rgba(3,98,70,0.05)] sm:p-3">
+    <div className="w-full max-w-[1192px] rounded-[26px] border border-[#D1FAE5] bg-[#F0FDF4] p-2.5 shadow-[0_6px_30px_rgba(3,98,70,0.08)] sm:p-3">
       {banner}
     </div>
   ) : (
@@ -344,7 +387,7 @@ export default function YourNeedsYourChoiceBanner({
       id="your-needs"
       className={`w-full ${
         framed
-          ? "bg-[#F5F6F3] pb-8 pt-7 lg:pb-10 lg:pt-8"
+          ? "bg-[#ECFDF5] pb-8 pt-7 lg:pb-10 lg:pt-8"
           : "bg-white pb-6 pt-6 lg:pb-8 lg:pt-12"
       }`}
     >

@@ -12,6 +12,7 @@ import BlogDetailsPage from "./pages/BlogDetails.jsx";
 import SupportAndFaqPage from "./pages/SupportAndFaq.jsx";
 import ComingSoonPage from "./pages/ComingSoon.jsx";
 import LegalPage from "./pages/LegalPage.jsx";
+import DisclaimerPage from "./pages/Disclaimer.jsx";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -42,11 +43,12 @@ function ScrollManager() {
   return null;
 }
 
-function App() {
+function AnimatedRoutes() {
+  const location = useLocation();
+
   return (
-    <>
-      <ScrollManager />
-      <Routes>
+    <div key={location.pathname} className="page-transition">
+      <Routes location={location}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/services" element={<Services />} />
@@ -66,19 +68,26 @@ function App() {
         <Route path="/support" element={<SupportAndFaqPage />} />
         <Route path="/faq" element={<Navigate to="/support" replace />} />
         <Route path="/coming-soon" element={<ComingSoonPage />} />
-                <Route path="/legalpage" element={<LegalPage />} />
-                <Route path="/legal" element={<Navigate to="/legalpage" replace />} />
-                <Route path="/privacy-policy" element={<Navigate to="/legalpage" replace />} />
-                <Route path="/terms-of-service" element={<Navigate to="/legalpage" replace />} />
-
-        
+        <Route path="/legalpage" element={<LegalPage />} />
+        <Route path="/disclaimer" element={<DisclaimerPage />} />
+        <Route path="/legal" element={<Navigate to="/legalpage" replace />} />
+        <Route path="/privacy-policy" element={<Navigate to="/legalpage" replace />} />
+        <Route path="/terms-of-service" element={<Navigate to="/legalpage" replace />} />
         <Route
           path="/comingsoon"
           element={<Navigate to="/coming-soon" replace />}
         />
-
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <ScrollManager />
+      <AnimatedRoutes />
     </>
   );
 }

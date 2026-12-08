@@ -3,6 +3,7 @@
 
 @theme {
   --font-jakarta: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -11,20 +12,178 @@
     padding: 0;
     box-sizing: border-box;
   }
-}
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #ffffff;
-  color: #333333;
-  min-width: 320px;
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #333333;
+    min-width: 320px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Smooth, consistent transitions for every interactive element. */
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea,
+  summary {
+    transition-property: color, background-color, border-color, box-shadow,
+      opacity, transform, filter;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-smooth);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid #036246;
+    outline-offset: 3px;
+  }
+
+  img,
+  svg {
+    vertical-align: middle;
+  }
+
+  ::selection {
+    background-color: #036246;
+    color: #ffffff;
+  }
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+/* Shared brand logo sizing used across every page and component. */
+.site-logo {
+  width: 30px !important;
+  height: 31px !important;
+  border-radius: 94.5px !important;
+  opacity: 1 !important;
+  transform: rotate(0deg) !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Page + menu transitions                                             */
+/* ------------------------------------------------------------------ */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-transition {
+  animation: page-enter 420ms var(--ease-smooth) backwards;
+}
+
+@keyframes menu-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.menu-panel {
+  animation: menu-slide 240ms var(--ease-smooth) backwards;
+  transform-origin: top;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 600ms var(--ease-smooth) backwards;
+}
+
+/* Sections reveal gently as they enter the viewport (via SectionFrame). */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 700ms var(--ease-smooth),
+    transform 700ms var(--ease-smooth);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Soft custom scrollbar to match the brand palette. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9fb8ad #f4f7f5;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f7f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9fb8ad;
+  border: 2px solid #f4f7f5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #036246;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

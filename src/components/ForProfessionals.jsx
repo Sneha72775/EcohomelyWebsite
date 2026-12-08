@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import ecohomelyIcon from "../assets/Eco.png";
 import professionalPortrait from "../assets/ecoprofessional.png";
-import GreenSpiralOverlay from "./GreenSpiralOverlay.jsx";
+import patternSvg from "../assets/pattent3.svg"; // <-- Update filename if needed (e.g., pattern2.svg)
 
 const professionalBenefits = [
   "Your own profile skills, experience and photos",
@@ -57,7 +57,7 @@ export default function ForProfessionals({
                   alt=""
                   aria-hidden="true"
                   onError={() => setIconFailed(true)}
-                  className="h-4 w-4 shrink-0 object-contain"
+                  className="site-logo object-contain"
                 />
               ) : (
                 <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-[#006B4B] text-[10px] font-black text-white">
@@ -113,10 +113,15 @@ export default function ForProfessionals({
                 />
               </div>
 
-              <div className="relative z-10 mt-4 w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#036246] to-[#004D36] px-6 py-7 text-center text-white shadow-[0_20px_40px_rgba(0,77,54,0.22)] sm:absolute sm:-bottom-8 sm:-left-12 sm:mt-0 sm:w-[235px]">
-                <GreenSpiralOverlay />
+              <div className="group relative z-10 mt-4 w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#036246] to-[#004D36] px-6 py-7 text-center text-white shadow-[0_20px_40px_rgba(0,77,54,0.22)] transition-transform duration-300 hover:-translate-y-0.5 sm:absolute sm:-bottom-8 sm:-left-12 sm:mt-0 sm:w-[235px]">
+                <img
+                  src={patternSvg}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,#34D399,transparent_70%)] opacity-15" />
-                <div className="relative">
+                <div className="relative z-10">
                   <p className="mb-2 text-[36px] font-extrabold leading-none tracking-tight text-white sm:text-[40px]">
                     30+
                   </p>

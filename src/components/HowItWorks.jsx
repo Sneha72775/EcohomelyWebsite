@@ -1,6 +1,6 @@
 import ecohomelyIcon from "../assets/Eco.png";
 import howItWorksTeamImg from "../assets/HowItworks.png";
-import GreenSpiralOverlay from "./GreenSpiralOverlay.jsx";
+import pattern2Svg from "../assets/pattent2.svg";
 
 const stepsData = [
   {
@@ -43,10 +43,7 @@ const stepsData = [
 
 export default function HowItWorks() {
   return (
-    <section
-      id="how-it-works"
-      className="w-full bg-white py-14 lg:py-20"
-    >
+    <section id="how-it-works" className="w-full bg-white py-14 lg:py-20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           {/* Left: eyebrow, title, supporting copy and team photo */}
@@ -55,7 +52,7 @@ export default function HowItWorks() {
               <img
                 src={ecohomelyIcon}
                 alt=""
-                className="h-[18px] w-auto shrink-0 object-contain"
+                className="site-logo object-contain"
                 aria-hidden="true"
               />
               <span className="text-sm font-medium text-[#111827]">
@@ -91,9 +88,16 @@ export default function HowItWorks() {
                 {stepsData.slice(0, 2).map((step) => (
                   <article
                     key={step.number}
-                    className={`relative flex min-h-[180px] w-full max-w-full flex-col justify-between overflow-hidden p-[24px] opacity-100 transition-all duration-200 sm:h-[202px] sm:w-1/2 xl:w-[320px] ${step.cardClassName}`}
+                    className={`group relative flex min-h-[180px] w-full max-w-full flex-col justify-between overflow-hidden p-[24px] opacity-100 transition-all duration-300 sm:h-[202px] sm:w-1/2 xl:w-[320px] ${step.cardClassName}`}
                   >
-                    {step.number === "01" && <GreenSpiralOverlay />}
+                    {step.number === "01" && (
+                      <img
+                        src={pattern2Svg}
+                        alt=""
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    )}
                     <div className="relative z-10 flex items-start justify-between gap-3">
                       <h3 className="text-base font-semibold leading-snug sm:text-lg">
                         {step.title}
@@ -120,7 +124,6 @@ export default function HowItWorks() {
                     key={step.number}
                     className={`relative flex min-h-[180px] w-full max-w-full flex-col justify-between overflow-hidden p-[24px] opacity-100 transition-all duration-200 sm:h-[202px] sm:w-1/2 xl:w-[320px] ${step.cardClassName}`}
                   >
-                    {step.number === "01" && <GreenSpiralOverlay />}
                     <div className="relative z-10 flex items-start justify-between gap-3">
                       <h3 className="text-base font-semibold leading-snug sm:text-lg">
                         {step.title}

@@ -257,7 +257,7 @@ export default function TheEcohomelyApp({
                     alt=""
                     aria-hidden="true"
                     onError={() => setIconFailed(true)}
-                    className="h-4 w-4 shrink-0 object-contain"
+                    className="site-logo object-contain"
                   />
                 ) : (
                   <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-[#006B4B] text-[10px] font-black text-white">

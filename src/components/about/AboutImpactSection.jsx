@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ecohomelyIcon from "../../assets/Eco.png";
-import GreenSpiralOverlay from "../GreenSpiralOverlay.jsx";
+import patternSvg from "../../assets/pattent.svg"; // <-- Update filename if needed (e.g., pattern2.svg)
 
 const impactStats = [
   {
@@ -9,8 +9,8 @@ const impactStats = [
     featured: false,
   },
   {
-    value: "500+",
-    label: "Service Providers",
+    value: "1000+",
+    label: "Professional Experts",
     featured: false,
   },
   {
@@ -26,6 +26,41 @@ const impactStats = [
     featured: false,
   },
 ];
+
+const logoStyle = {
+  width: "30px",
+  height: "31px",
+  borderRadius: "94.5px",
+  transform: "rotate(0deg)",
+  opacity: 1,
+};
+
+const eyebrowFontStyle = {
+  fontFamily: "var(--Font-Family-Body, 'Plus Jakarta Sans', sans-serif)",
+  fontWeight: "var(--Weight-Medium, 500)",
+  fontStyle: "normal",
+  fontSize: "var(--Size-Body-2xl, 24px)",
+  lineHeight: "var(--Line-Height-Body-2xl, 1.35)",
+  letterSpacing: "var(--Letter-Spacing-None, 0em)",
+};
+
+const valueFontStyle = {
+  fontFamily: "var(--Font-Family-Heading, 'Plus Jakarta Sans', sans-serif)",
+  fontWeight: 700,
+  fontStyle: "normal",
+  fontSize: "var(--Size-Heading-One, 36px)",
+  lineHeight: "var(--Line-Height-Heading-One, 1.08)",
+  letterSpacing: "var(--Letter-Spacing-Mini, -0.025em)",
+};
+
+const labelFontStyle = {
+  fontFamily: "var(--Font-Family-Body, 'Plus Jakarta Sans', sans-serif)",
+  fontWeight: "var(--Weight-Medium, 500)",
+  fontStyle: "normal",
+  fontSize: "12.5px",
+  lineHeight: "1.4",
+  letterSpacing: "var(--Letter-Spacing-None, 0em)",
+};
 
 function ArrowCircle() {
   return (
@@ -55,21 +90,27 @@ export default function AboutImpactSection({ iconSrc = ecohomelyIcon }) {
     <section className="w-full bg-white py-10 lg:py-14">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <div className="mx-auto max-w-[1160px]">
-          <div className="mb-3 flex items-center gap-2">
+          <div className="mb-3 flex items-center gap-2.5">
             {!iconFailed && iconSrc ? (
               <img
                 src={iconSrc}
                 alt=""
                 aria-hidden="true"
                 onError={() => setIconFailed(true)}
-                className="h-4 w-4 shrink-0 object-contain"
+                style={logoStyle}
+                className="site-logo object-contain"
               />
             ) : (
-              <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-[#036246] text-[10px] font-black text-white">
+              <span
+                style={logoStyle}
+                className="grid shrink-0 place-items-center bg-[#036246] text-xs font-black text-white"
+              >
                 e
               </span>
             )}
-            <p className="text-[13px] font-semibold text-[#111827]">Our Impact</p>
+            <p style={eyebrowFontStyle} className="text-[#111827]">
+              Our Impact
+            </p>
           </div>
 
           <h2 className="font-jakarta text-3xl font-bold leading-tight tracking-[-0.02em] text-[#111827] sm:text-4xl lg:text-[42px]">
@@ -81,14 +122,19 @@ export default function AboutImpactSection({ iconSrc = ecohomelyIcon }) {
               item.featured ? (
                 <article
                   key={item.label}
-                  className="relative flex min-h-[184px] flex-col justify-between overflow-hidden rounded-[14px] bg-[#036246] p-6 text-white shadow-[0_14px_30px_rgba(3,98,70,0.18)]"
+                  className="group relative flex min-h-[184px] flex-col justify-between overflow-hidden rounded-[14px] bg-[#036246] p-6 text-white shadow-[0_14px_30px_rgba(3,98,70,0.18)] transition-transform duration-300 hover:-translate-y-0.5"
                 >
-                  <GreenSpiralOverlay />
+                  <img
+                    src={patternSvg}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
                   <div className="relative z-10">
-                    <p className="font-jakarta text-3xl font-bold leading-none tracking-tight text-white sm:text-[36px]">
+                    <p style={valueFontStyle} className="text-white">
                       {item.value}
                     </p>
-                    <p className="mt-2.5 text-[12.5px] font-medium text-white/85">
+                    <p style={labelFontStyle} className="mt-2 text-white/85">
                       {item.label}
                     </p>
                   </div>
@@ -106,10 +152,10 @@ export default function AboutImpactSection({ iconSrc = ecohomelyIcon }) {
                   key={item.label}
                   className="flex min-h-[118px] flex-col justify-center rounded-[14px] border border-[#E2ECE7] bg-[#EDF3F0] p-6"
                 >
-                  <p className="font-jakarta text-3xl font-bold leading-none tracking-tight text-[#111827] sm:text-[36px]">
+                  <p style={valueFontStyle} className="text-[#111827]">
                     {item.value}
                   </p>
-                  <p className="mt-2.5 text-[12.5px] font-medium text-[#4B5563]">
+                  <p style={labelFontStyle} className="mt-2 text-[#4B5563]">
                     {item.label}
                   </p>
                 </article>

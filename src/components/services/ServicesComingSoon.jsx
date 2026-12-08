@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ecohomelyIcon from "../../assets/Eco.png";
+import patternSvg from "../../assets/pattent.svg"; // <-- Update filename if needed (e.g., pattern2.svg)
 
 const instantPills = ["ASAP only", "50% advance, 50% after arrival"];
 
@@ -20,7 +21,7 @@ export default function ServicesComingSoon({ iconSrc = ecohomelyIcon }) {
                     alt=""
                     aria-hidden="true"
                     onError={() => setIconFailed(true)}
-                    className="h-4 w-4 shrink-0 object-contain"
+                    className="site-logo object-contain"
                   />
                 ) : (
                   <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-[#036246] text-[10px] font-black text-white">
@@ -45,23 +46,14 @@ export default function ServicesComingSoon({ iconSrc = ecohomelyIcon }) {
           </div>
 
           {/* Centered Yellow Instant Services Banner */}
-          <div className="relative mt-8 overflow-hidden rounded-[24px] bg-gradient-to-r from-[#F9DC5C] via-[#F7CE38] to-[#F3C11A] px-6 py-12 text-center shadow-sm sm:px-12 lg:py-14">
-            {/* Soft concentric arc lines */}
-            <svg
-              className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-35"
-              viewBox="0 0 1160 360"
-              preserveAspectRatio="xMidYMid slice"
-              fill="none"
+          <div className="group relative mt-8 overflow-hidden rounded-[24px] bg-gradient-to-r from-[#F9DC5C] via-[#F7CE38] to-[#F3C11A] px-6 py-12 text-center shadow-sm transition-shadow duration-300 hover:shadow-md sm:px-12 lg:py-14">
+            {/* Pattern background from assets */}
+            <img
+              src={patternSvg}
+              alt=""
               aria-hidden="true"
-            >
-              <g stroke="#D9A600" strokeWidth="1.2">
-                <circle cx="980" cy="40" r="140" />
-                <circle cx="980" cy="40" r="200" />
-                <circle cx="980" cy="40" r="265" />
-                <circle cx="160" cy="340" r="140" />
-                <circle cx="160" cy="340" r="205" />
-              </g>
-            </svg>
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-35 transition-transform duration-700 ease-out group-hover:scale-105"
+            />
 
             <div className="relative z-10 mx-auto flex max-w-[520px] flex-col items-center">
               <p className="text-[11px] font-semibold tracking-wide text-[#4A3B00]">

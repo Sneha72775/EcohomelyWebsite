@@ -450,7 +450,7 @@ export default function EcohomelyApp({
                   src={iconSrc}
                   alt=""
                   aria-hidden="true"
-                  className="h-4 w-4 shrink-0 object-contain"
+                  className="site-logo object-contain"
                 />
                 <p className="text-[13px] font-semibold text-[#111827]">
                   The Ecohomely App

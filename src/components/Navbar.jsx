@@ -32,7 +32,7 @@ function ArrowIcon({ className = "h-4 w-4" }) {
 function LogoFallback() {
   return (
     <span className="flex items-center gap-2">
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#036246] text-white sm:h-10 sm:w-10">
+      <span className="site-logo flex items-center justify-center bg-[#036246] text-white">
         <svg
           className="h-5 w-5"
           viewBox="0 0 24 24"
@@ -112,7 +112,7 @@ function Navbar({
             <img
               src={logoSrc}
               alt="Ecohomely"
-              className="h-9 w-auto object-contain sm:h-10"
+              className="site-logo"
               onError={() => setFailedLogoSrc(logoSrc)}
             />
           )}
@@ -171,7 +171,7 @@ function Navbar({
           <a
             href={downloadHref}
             onClick={handleDownloadClick}
-            className="hidden min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-colors hover:bg-[#024e38] sm:inline-flex"
+            className="hidden min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024e38] hover:shadow-lg active:translate-y-0 active:shadow-md sm:inline-flex"
           >
             <span>{downloadLabel}</span>
             <ArrowIcon className="h-4 w-4" />
@@ -183,7 +183,7 @@ function Navbar({
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="flex h-10 w-10 items-center justify-center rounded-md text-[#036246] transition-colors hover:bg-green-50 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md text-[#036246] transition-all duration-300 hover:bg-green-50 active:scale-95 lg:hidden"
           >
             {menuOpen ? (
               <svg
@@ -220,7 +220,7 @@ function Navbar({
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-[#E5E7EB] bg-white px-4 py-4 sm:px-8 lg:hidden lg:px-14"
+          className="menu-panel border-t border-[#E5E7EB] bg-white px-4 py-4 sm:px-8 lg:hidden lg:px-14"
         >
           <div className="flex flex-col gap-1">
             {links.map((link) => {
@@ -263,7 +263,7 @@ function Navbar({
             <a
               href={downloadHref}
               onClick={handleDownloadClick}
-              className="mt-3 inline-flex min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-colors hover:bg-[#024e38]"
+              className="mt-3 inline-flex min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024e38] hover:shadow-lg active:translate-y-0 active:shadow-md"
             >
               <span>{downloadLabel}</span>
               <ArrowIcon className="h-4 w-4" />

@@ -12,7 +12,7 @@ export function BrandMark({ className = 'w-4 h-4', alt = 'Ecohomely' }) {
     <img
       src={ecohomelyEIcon}
       alt={alt}
-      className={`object-contain shrink-0 ${className}`}
+      className={`site-logo object-contain ${className}`}
     />
   );
 }
@@ -223,7 +223,7 @@ export function HowItWorksFaqSection({ faqs = DEFAULT_FAQS }) {
       id="faq"
       className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-16"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-10">
         <div>
           <SectionTag label="Questions" />
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
@@ -235,26 +235,41 @@ export function HowItWorksFaqSection({ faqs = DEFAULT_FAQS }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <img
-            src={faqTechnicianImg}
-            alt="Technician"
-            className="w-16 h-16 rounded-full object-cover border-2 border-white shadow"
-          />
-          <div className="w-11 h-11 rounded-full bg-[#036246] text-white flex items-center justify-center shadow p-2.5">
-            <BrandMark className="w-6 h-6 brightness-0 invert" />
+        {/* Figma collage group: technician (186px), "e" badge (132px), top-right (129px), bottom-right (142px) */}
+        <div className="relative w-full max-w-[621px] min-h-[260px] sm:min-h-[300px] flex items-center justify-between gap-2 sm:gap-4 self-center lg:self-auto">
+          {/* Main left circle (186px on desktop) */}
+          <div className="w-32 h-32 sm:w-44 sm:h-44 lg:w-[186px] lg:h-[186px] rounded-full p-2 border-2 border-dashed border-[#036246] flex items-center justify-center shrink-0">
+            <img
+              src={faqTechnicianImg}
+              alt="Technician"
+              className="w-full h-full rounded-full object-cover border-2 border-white shadow-xs"
+            />
           </div>
-          <div className="flex flex-col gap-2">
-            <img
-              src={faqCleaningImg}
-              alt="Home cleaning"
-              className="w-11 h-11 rounded-full object-cover border-2 border-white shadow"
-            />
-            <img
-              src={faqCarpentryImg}
-              alt="Carpentry"
-              className="w-14 h-14 rounded-full object-cover border-2 border-white shadow"
-            />
+
+          {/* Center "e" circle (132px on desktop, offset slightly down like Figma) */}
+          <div className="w-24 h-24 sm:w-32 sm:h-32 lg:w-[132px] lg:h-[132px] rounded-full p-2 border-2 border-dashed border-[#036246] flex items-center justify-center shrink-0 mt-10 sm:mt-16 lg:mt-[84px]">
+            <div className="w-full h-full rounded-full bg-[#036246] text-white flex items-center justify-center shadow-xs p-3">
+              <BrandMark className="w-10 h-10 sm:w-12 sm:h-12 brightness-0 invert" />
+            </div>
+          </div>
+
+          {/* Right column: top circle (129px on desktop) & bottom circle (142px on desktop) */}
+          <div className="flex flex-col items-center sm:items-end gap-3 sm:gap-4 shrink-0">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-[129px] lg:h-[129px] rounded-full p-2 border-2 border-dashed border-[#036246] flex items-center justify-center lg:mt-5">
+              <img
+                src={faqCleaningImg}
+                alt="Home cleaning"
+                className="w-full h-full rounded-full object-cover border-2 border-white shadow-xs"
+              />
+            </div>
+
+            <div className="w-28 h-28 sm:w-32 sm:h-32 lg:w-[142px] lg:h-[142px] rounded-full p-2 border-2 border-dashed border-[#036246] flex items-center justify-center">
+              <img
+                src={faqCarpentryImg}
+                alt="Carpentry"
+                className="w-full h-full rounded-full object-cover border-2 border-white shadow-xs"
+              />
+            </div>
           </div>
         </div>
       </div>
