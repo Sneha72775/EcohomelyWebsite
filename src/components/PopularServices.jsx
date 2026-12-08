@@ -6,7 +6,7 @@ import cleaningImg from "../assets/IMG3.png";
 import carpenterImg from "../assets/IMG4.png";
 import painterImg from "../assets/IMG5.png";
 import applianceRepairImg from "../assets/IMG.png";
-import greenCardBgSvg from "../assets/pattent1.svg"; // <-- Update with your actual SVG filename in assets
+import greenCardBgSvg from "../assets/Pattent1.svg"; // <-- Update with your actual SVG filename in assets
 
 const services = [
   {

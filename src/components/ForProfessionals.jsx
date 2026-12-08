@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import ecohomelyIcon from "../assets/Eco.png";
 import professionalPortrait from "../assets/ecoprofessional.png";
-import patternSvg from "../assets/pattent3.svg"; // <-- Update filename if needed (e.g., pattern2.svg)
+import patternSvg from "../assets/Pattent3.svg"; // <-- Update filename if needed (e.g., pattern2.svg)
 
 const professionalBenefits = [
   "Your own profile skills, experience and photos",

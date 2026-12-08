@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import launchImage from "../assets/launch.png";
-import looperAsset from "../assets/looper.svg"; // <-- Update extension/filename if needed (e.g., looper.png or Looper.svg)
+import looperAsset from "../assets/Looper.svg"; // <-- Update extension/filename if needed (e.g., looper.png or Looper.svg)
 
 const instantFeatures = [
   "ASAP only",

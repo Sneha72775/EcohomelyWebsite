@@ -1,6 +1,6 @@
 import ecohomelyIcon from "../assets/Eco.png";
 import howItWorksTeamImg from "../assets/HowItworks.png";
-import pattern2Svg from "../assets/pattent2.svg";
+import pattern2Svg from "../assets/Pattent2.svg";
 
 const stepsData = [
   {

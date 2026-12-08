@@ -10,9 +10,9 @@ import SectionFrame from '../components/SectionFrame';
 import HeroPatternOverlay from '../components/HeroPatternOverlay';
 import YourNeedsYourChoiceBanner from '../components/YourNeedsYourChoiceBanner';
 import Footer from '../components/Footer';
-import greenPatternSvg from '../assets/pattent5.svg';
-import yellowPatternSvg from '../assets/pattent4.svg';
-import safetyPatternSvg from '../assets/pattent2.svg';
+import greenPatternSvg from '../assets/Pattent5.svg';
+import yellowPatternSvg from '../assets/Pattent4.svg';
+import safetyPatternSvg from '../assets/Pattent2.svg';
 
 const heroBreadcrumbFontStyle = {
   fontFamily: "var(--Font-Family-Body, 'Plus Jakarta Sans', sans-serif)",
