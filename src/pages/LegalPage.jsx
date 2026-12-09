@@ -190,8 +190,22 @@ export default function LegalPage() {
                 <span>Legal</span>
               </p>
 
-              <h1 className="mt-5 text-3xl font-extrabold uppercase tracking-[0.01em] text-white sm:text-4xl lg:text-[52px] lg:leading-[1.1]">
-                <span className="inline-block border-b-2 border-[#D9E85C]/70 pb-3">
+              <h1
+                className="mt-5 uppercase text-white text-[28px] sm:text-[36px] lg:text-[52px] leading-[34px] sm:leading-[44px] lg:leading-[62px]"
+                style={{
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  fontWeight: 700,
+                  letterSpacing: "0%",
+                  textAlign: "center",
+                  textTransform: "uppercase",
+                  textDecoration: "underline",
+                  textDecorationStyle: "solid",
+                  textDecorationOffset: "0%",
+                  textDecorationThickness: "0%",
+                  textDecorationSkipInk: "auto",
+                }}
+              >
+                <span className="inline-block border-b-2 border-white/90 pb-2">
                   Privacy Policy &amp; Terms
                 </span>
               </h1>

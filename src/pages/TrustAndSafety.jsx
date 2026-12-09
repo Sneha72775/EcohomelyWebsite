@@ -32,17 +32,16 @@ const heroBreadcrumbFontStyle = {
 const heroHeadingFontStyle = {
   fontFamily: "'Plus Jakarta Sans', sans-serif",
   fontWeight: 700,
-  fontStyle: 'normal',
-  fontSize: '52px',
-  lineHeight: '62px',
-  letterSpacing: '0%',
-  textAlign: 'center',
-  textTransform: 'uppercase',
-  textDecoration: 'underline',
-  textDecorationStyle: 'solid',
-  textDecorationOffset: '0%',
-  textDecorationThickness: '0%',
-  textDecorationSkipInk: 'auto',
+  fontSize: "52px",
+  lineHeight: "62px",
+  letterSpacing: "0%",
+  textAlign: "center",
+  textTransform: "uppercase",
+  textDecoration: "underline",
+  textDecorationStyle: "solid",
+  textDecorationOffset: "0%",
+  textDecorationThickness: "0%",
+  textDecorationSkipInk: "auto",
 };
 
 const cardHeadingFontStyle = {
@@ -214,9 +213,13 @@ export default function TrustAndSafetyPage() {
               </p>
 
               <h1 style={heroHeadingFontStyle} className="text-white">
-                YOUR TRUST MATTERS.
+                <span className="inline-block border-b-2 border-white/90 pb-2">
+                  YOUR TRUST MATTERS.
+                </span>
                 <br />
-                YOUR HOME MATTERS MORE.
+                <span className="mt-2 inline-block border-b-2 border-white/90 pb-2">
+                  YOUR HOME MATTERS MORE.
+                </span>
               </h1>
 
               <p className="mt-3.5 text-xs sm:text-[13px] text-white/90 max-w-md mx-auto leading-relaxed font-normal">

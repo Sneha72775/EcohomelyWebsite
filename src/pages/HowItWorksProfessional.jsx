@@ -16,7 +16,7 @@ import Navbar from '../components/Navbar';
 import SectionFrame from '../components/SectionFrame';
 import Footer from '../components/Footer';
 import YourNeedsYourChoiceBanner from '../components/YourNeedsYourChoiceBanner';
-import downloadBannerBgImg from '../assets/Ecoapp.png';
+import downloadBannerBgImg from '../assets/pro-bg.png';
 import splashPhoneImg from '../assets/iPhone 14 Pro.png';
 import professionalAvatarImg from '../assets/ecoprofessional.png';
 import partnerGreetingImg from '../assets/IMG1.png';
@@ -459,14 +459,8 @@ export default function HowItWorksProfessionalsPage({
             </div>
 
             <div className="hidden lg:inline-flex items-center gap-2 rounded-full bg-white/85 backdrop-blur-xs p-1.5 shadow-sm border border-white self-center">
-              <div className="w-10 h-10 rounded-full bg-[#036246] flex items-center justify-center p-2">
-                <BrandMark className="w-5 h-5 brightness-0 invert" />
-              </div>
-              <img
-                src={professionalAvatarImg}
-                alt="Verified Ecohomely professional"
-                className="w-10 h-10 rounded-full object-cover object-top"
-              />
+           
+            
             </div>
 
             <div className="max-w-[300px]">

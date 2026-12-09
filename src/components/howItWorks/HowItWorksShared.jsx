@@ -67,7 +67,9 @@ export function HowItWorksHero({
             {headingLines.map((line, idx) => (
               <span key={line}>
                 {idx > 0 && <br />}
-                {line}
+                <span className="inline-block border-b-2 border-white/90 pb-1.5">
+                  {line}
+                </span>
               </span>
             ))}
           </h1>

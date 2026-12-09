@@ -23,17 +23,16 @@ const heroBreadcrumbFontStyle = {
 const heroHeadingFontStyle = {
   fontFamily: "'Plus Jakarta Sans', sans-serif",
   fontWeight: 700,
-  fontStyle: 'normal',
-  fontSize: '52px',
-  lineHeight: '62px',
-  letterSpacing: '0%',
-  textAlign: 'center',
-  textTransform: 'uppercase',
-  textDecoration: 'underline',
-  textDecorationStyle: 'solid',
-  textDecorationOffset: '0%',
-  textDecorationThickness: '0%',
-  textDecorationSkipInk: 'auto',
+  fontSize: "52px",
+  lineHeight: "62px",
+  letterSpacing: "0%",
+  textAlign: "center",
+  textTransform: "uppercase",
+  textDecoration: "underline",
+  textDecorationStyle: "solid",
+  textDecorationOffset: "0%",
+  textDecorationThickness: "0%",
+  textDecorationSkipInk: "auto",
 };
 
 const heroSubtitleFontStyle = {
@@ -176,7 +175,9 @@ export default function SupportAndFaqPage() {
               </p>
 
               <h1 style={heroHeadingFontStyle} className="text-white">
-                WE ARE HERE TO HELP
+                <span className="inline-block border-b-2 border-white/90 pb-2">
+                  WE ARE HERE TO HELP
+                </span>
               </h1>
 
               <p style={heroSubtitleFontStyle} className="mt-3.5 text-white/90 max-w-[660px] mx-auto">

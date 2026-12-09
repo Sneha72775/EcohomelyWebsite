@@ -112,8 +112,26 @@ export default function ComingSoonPage() {
                     </span>
                   </nav>
 
-                  <h1 className="text-3xl font-extrabold uppercase leading-[1.14] tracking-tight text-white sm:text-[42px] md:text-[46px]">
-                    Something exciting is on its way
+                  <h1
+                    className="text-white"
+                    style={{
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontWeight: 700,
+                      fontSize: "52px",
+                      lineHeight: "62px",
+                      letterSpacing: "0%",
+                      textAlign: "center",
+                      textTransform: "uppercase",
+                      textDecoration: "underline",
+                      textDecorationStyle: "solid",
+                      textDecorationOffset: "0%",
+                      textDecorationThickness: "0%",
+                      textDecorationSkipInk: "auto",
+                    }}
+                  >
+                    <span className="inline-block border-b-2 border-white/90 pb-2">
+                      Something exciting is on its way
+                    </span>
                   </h1>
 
                   <p className="mx-auto mt-3.5 max-w-[540px] text-xs font-normal leading-relaxed text-white/90 sm:text-[13px]">

@@ -104,8 +104,24 @@ export default function BlogPage() {
               Blog
             </p>
 
-            <h1 className="text-3xl sm:text-[42px] md:text-[46px] font-extrabold uppercase tracking-tight leading-[1.14] text-white">
-              BLOG &amp; INSIGHTS, ONE APP
+            <h1
+              className="uppercase text-white text-[28px] sm:text-[36px] lg:text-[52px] leading-[34px] sm:leading-[44px] lg:leading-[62px]"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontWeight: 700,
+                letterSpacing: "0%",
+                textAlign: "center",
+                textTransform: "uppercase",
+                textDecoration: "underline",
+                textDecorationStyle: "solid",
+                textDecorationOffset: "0%",
+                textDecorationThickness: "0%",
+                textDecorationSkipInk: "auto",
+              }}
+            >
+              <span className="inline-block border-b-2 border-white/90 pb-2">
+                BLOG &amp; INSIGHTS, ONE APP
+              </span>
             </h1>
 
             <p className="mt-3 text-xs sm:text-[13px] text-white/90 max-w-lg mx-auto leading-relaxed font-normal">

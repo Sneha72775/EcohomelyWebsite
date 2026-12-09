@@ -107,12 +107,19 @@ export default function AboutHero() {
 
             <h1
               id="about-hero-heading"
-              className="font-jakarta text-2xl font-extrabold uppercase leading-[1.16] tracking-[-0.02em] text-white sm:text-4xl lg:text-[44px] lg:leading-[1.15]"
+              className="font-jakarta uppercase text-white text-[28px] sm:text-[36px] lg:text-[52px] leading-[34px] sm:leading-[44px] lg:leading-[62px]"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontWeight: 700,
+                letterSpacing: "0%",
+                textAlign: "center",
+                textTransform: "uppercase",
+              }}
             >
-              <span className="inline-block border-b border-white/25 pb-1.5">
+              <span className="inline-block border-b-2 border-white/90 pb-2">
                 MAKING HOME SERVICES MORE
               </span>
-              <span className="mt-1.5 block">
+              <span className="mt-2 block border-b-2 border-white/90 pb-2 inline-block">
                 ACCESSIBLE AND CONVENIENT
               </span>
             </h1>

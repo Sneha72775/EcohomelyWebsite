@@ -257,8 +257,26 @@ export default function InstantServicesPage({
               <span className="font-semibold text-[#FACC15]">Instant Services</span>
             </nav>
 
-            <h1 className="font-jakarta inline-block border-b border-white/25 pb-2 text-2xl font-extrabold uppercase leading-[1.15] tracking-[-0.02em] text-white sm:text-4xl lg:text-[44px]">
-              NEED IT NOW?
+            <h1
+              className="font-jakarta inline-block text-white"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontWeight: 700,
+                fontSize: "52px",
+                lineHeight: "62px",
+                letterSpacing: "0%",
+                textAlign: "center",
+                textTransform: "uppercase",
+                textDecoration: "underline",
+                textDecorationStyle: "solid",
+                textDecorationOffset: "0%",
+                textDecorationThickness: "0%",
+                textDecorationSkipInk: "auto",
+              }}
+            >
+              <span className="inline-block border-b-2 border-white/90 pb-2">
+                NEED IT NOW?
+              </span>
             </h1>
             <p className="mt-3.5 max-w-[640px] text-xs leading-relaxed text-white/85 sm:text-sm">
               Instant Services connects you with a verified professional fast for

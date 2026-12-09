@@ -102,8 +102,24 @@ export default function BlogDetailsPage() {
               </span>
             </nav>
 
-            <h1 className="text-2xl sm:text-[38px] md:text-[42px] font-extrabold uppercase tracking-tight leading-[1.15] text-white">
-              {article.title}
+            <h1
+              className="uppercase text-white text-[22px] sm:text-[32px] lg:text-[52px] leading-[28px] sm:leading-[40px] lg:leading-[62px]"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontWeight: 700,
+                letterSpacing: "0%",
+                textAlign: "center",
+                textTransform: "uppercase",
+                textDecoration: "underline",
+                textDecorationStyle: "solid",
+                textDecorationOffset: "0%",
+                textDecorationThickness: "0%",
+                textDecorationSkipInk: "auto",
+              }}
+            >
+              <span className="inline-block border-b-2 border-white/90 pb-2">
+                {article.title}
+              </span>
             </h1>
 
             <p className="mt-3 text-[11px] sm:text-xs text-white/85 font-normal">
