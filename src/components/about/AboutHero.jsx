@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import HeroPatternOverlay from "../HeroPatternOverlay.jsx";
-import electricianImg from "../../assets/IMG1.png";
+import electricianImg from "../../assets/IMG5.png";
 import plumberImg from "../../assets/IMG2.png";
-import cleaningImg from "../../assets/IMG3.png";
-import carpenterImg from "../../assets/IMG4.png";
-import painterImg from "../../assets/IMG5.png";
-import acRepairImg from "../../assets/IMG6.png";
+import cleaningImg from "../../assets/cleaner.png";
+import carpenterImg from "../../assets/carpenter.png";
+import painterImg from "../../assets/paiting.png";
+import acRepairImg from "../../assets/accleaning.png";
 
 const galleryCards = [
   {

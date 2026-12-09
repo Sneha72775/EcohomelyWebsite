@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Play, Star } from "lucide-react";
+import { Pause, Play, Star } from "lucide-react";
 import ecohomelyIcon from "../assets/Eco.png";
 import reviewsCover from "../assets/customrsays.png";
 
@@ -66,7 +66,7 @@ function VideoCover({ src }) {
       alt="An Ecohomely electrician working on a wall electrical panel"
       loading="lazy"
       onError={() => setImageFailed(true)}
-      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
     />
   );
 }
@@ -76,14 +76,15 @@ export default function WhatOurCustomersSay({
   iconSrc = ecohomelyIcon,
 }) {
   const [iconFailed, setIconFailed] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   return (
     <section id="reviews" className="w-full bg-white pb-6 pt-6 lg:pb-8 lg:pt-12">
       <div className="mx-auto flex min-h-[865px] w-full max-w-[1440px] items-center px-6 sm:px-12 lg:min-h-0 lg:px-24">
         <div className="mx-auto grid w-full max-w-[1160px] grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: header, rating summary, video review */}
+          {/* Left: header, rating summary, and video review */}
           <div className="flex flex-col lg:col-span-5">
-            <div className="mb-3 flex items-center gap-2">
+            <div className="mb-2.5 flex items-center gap-2">
               {!iconFailed && iconSrc ? (
                 <img
                   src={iconSrc}
@@ -102,72 +103,97 @@ export default function WhatOurCustomersSay({
               </p>
             </div>
 
-            <h2 className="mb-3 text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#111827] sm:text-[42px] lg:text-[44px]">
+            <h2 className="mb-2.5 text-[34px] font-bold leading-[1.14] tracking-[-0.02em] text-[#111827] sm:text-[42px] lg:text-[44px]">
               <span className="block">What Our</span>
               <span className="block">Customers Say</span>
             </h2>
 
-            <p className="mb-3 text-[14px] text-[#4B5563]">
+            <p className="mb-2.5 text-[14px] text-[#4B5563]">
               Trusted by thousands of Vizag residents.
             </p>
 
-            <div className="mb-8 flex flex-wrap items-center gap-2">
+            <div className="mb-5 flex flex-wrap items-center gap-2">
               <span className="text-[15px] font-bold text-[#111827]">4.9</span>
               <StarRow className="gap-0.5" />
               <span className="text-[12px] text-[#6B7280]">
-                • 2K+ happy customers in Visakhapatnam
+                - 2K+ happy customers in Visakhapatnam
               </span>
             </div>
 
-            <button
-              type="button"
-              aria-label="Play Priya Reddy's video review"
-              className="group relative aspect-[4/4.3] w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#1F2937] text-left shadow-[0_18px_40px_rgba(0,0,0,0.14)]"
-            >
-              <VideoCover src={coverSrc} />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15" />
+            <div className="group relative aspect-[4/4.35] w-full overflow-hidden rounded-[16px] bg-[#1F2937] text-left shadow-[0_14px_32px_rgba(17,24,39,0.12)]">
+              <button
+                type="button"
+                onClick={() => setIsPlaying((prev) => !prev)}
+                aria-label={
+                  isPlaying
+                    ? "Pause Priya Reddy's video review"
+                    : "Play Priya Reddy's video review"
+                }
+                className="relative block h-full w-full cursor-pointer text-left"
+              >
+                <VideoCover src={coverSrc} />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/15" />
 
-              <span className="absolute left-4 right-4 top-4 z-10 flex items-center justify-between">
-                <span className="flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#111827] shadow-sm">
+                <span className="absolute left-3.5 top-3.5 z-10 flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] shadow-sm">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#EF4444]" />
-                  Video Review
+                  {isPlaying ? "Playing" : "Video Review"}
                 </span>
-                <span className="rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
-                  0:45
-                </span>
-              </span>
 
-              <span className="absolute inset-0 z-10 flex items-center justify-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#111827] shadow-lg transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ml-0.5 h-5 w-5 fill-[#111827]" />
+                <span className="absolute inset-0 z-10 flex items-center justify-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#111827] shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    {isPlaying ? (
+                      <Pause className="h-4 w-4 fill-[#111827]" />
+                    ) : (
+                      <Play className="ml-0.5 h-4 w-4 fill-[#111827]" />
+                    )}
+                  </span>
                 </span>
-              </span>
+              </button>
 
-              <span className="absolute bottom-5 left-5 right-5 z-10 text-white">
-                <span className="mb-4 block text-[13px] leading-[1.48] text-white/95 sm:text-[14px]">
+              <div className="absolute bottom-4 left-4 right-4 z-10 text-white">
+                {/* 5-star row above the review description */}
+                <StarRow className="mb-2 gap-1" starClassName="h-3.5 w-3.5" />
+
+                <p className="mb-3.5 text-[12.5px] leading-[1.48] text-white sm:text-[13px]">
                   “Found an excellent electrician through Ecohomely who fixed my
                   wiring issues quickly and professionally. Highly recommend!”
-                </span>
-                <span className="flex items-center justify-between gap-2 border-t border-white/15 pt-3.5">
-                  <span className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/20 text-[11px] font-bold text-white backdrop-blur-sm">
+                </p>
+
+                {/* Reviewer name & category row */}
+                <div className="flex items-center justify-between gap-2 border-t border-white/25 pt-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-jakarta flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/35 bg-white/20 text-[18px] font-semibold leading-[1.3] tracking-[0] text-white backdrop-blur-sm">
                       PR
                     </span>
-                    <span className="flex flex-col text-left">
+                    <div className="flex flex-col text-left">
                       <span className="text-[13px] font-semibold leading-tight text-white">
                         Priya Reddy
                       </span>
-                      <span className="text-[11px] text-white/70">
+                      <span className="text-[11px] text-white">
                         MVP Colony, Vizag
                       </span>
-                    </span>
-                  </span>
-                  <span className="rounded-full border border-white/15 bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                    </div>
+                  </div>
+                  <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
                     Electrical
                   </span>
-                </span>
-              </span>
-            </button>
+                </div>
+
+                {/* White video progress line below name */}
+                <div className="mt-3 flex items-center gap-2">
+                  <div className="h-[2.5px] flex-1 overflow-hidden rounded-full bg-white/35">
+                    <div
+                      className={`h-full rounded-full bg-white transition-all duration-500 ${
+                        isPlaying ? "w-2/3" : "w-1/3"
+                      }`}
+                    />
+                  </div>
+                  <span className="text-[10px] font-medium text-white">
+                    {isPlaying ? "0:28 / 0:45" : "0:45"}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Right: stacked testimonial cards */}

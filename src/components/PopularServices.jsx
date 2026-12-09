@@ -15,7 +15,7 @@ const services = [
     description: "Wiring, fans, switches & MCB repairs",
     image: electricianImg,
     alt: "Electrician repairing a ceiling fan motor",
-    popular: false,
+    popular: true,
   },
   {
     id: "plumber",
@@ -165,7 +165,7 @@ export default function PopularServices({
                   )}
                 </div>
 
-                <p className="text-xs text-[#6B7280] leading-relaxed mb-4">
+                <p className="font-['Plus_Jakarta_Sans'] text-[18px] font-normal leading-[19px] tracking-[0] text-[#4A4E5A] mb-4">
                   {service.description}
                 </p>
               </div>
@@ -173,10 +173,10 @@ export default function PopularServices({
               <button
                 type="button"
                 onClick={handleAction(onServiceClick, service)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111827] hover:text-[#036246] transition-colors cursor-pointer"
+                className="font-['Plus_Jakarta_Sans'] inline-flex h-[20px] w-[100px] items-center justify-between whitespace-nowrap text-[14px] font-semibold leading-[1.4] tracking-[0] text-[#036246] opacity-100 transition-opacity hover:opacity-80 cursor-pointer"
               >
                 <span>Open in app</span>
-                <span aria-hidden="true" className="text-sm leading-none">
+                <span aria-hidden="true" className="leading-none">
                   →
                 </span>
               </button>

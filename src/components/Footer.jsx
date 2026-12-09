@@ -7,14 +7,15 @@ import ecohomelyIcon from "../assets/Eco.png";
 /* Ecohomely "e" mark with a crisp inline SVG fallback                 */
 /* ------------------------------------------------------------------ */
 
-function EcoMark({ className = "" }) {
+function EcoMark({ className = "", style }) {
   const [failed, setFailed] = useState(false);
-  const markClassName = `site-logo object-contain ${className}`;
+  const markClassName = `shrink-0 rotate-0 object-contain opacity-100 ${className}`;
 
   if (failed) {
     return (
       <svg
         viewBox="0 0 100 100"
+        style={style}
         className={markClassName}
         role="presentation"
         aria-hidden="true"
@@ -25,9 +26,9 @@ function EcoMark({ className = "" }) {
           textAnchor="middle"
           dominantBaseline="middle"
           fill="currentColor"
-          fontFamily="'Plus Jakarta Sans', sans-serif"
+          fontFamily="'Inter', sans-serif"
           fontSize="92"
-          fontWeight="800"
+          fontWeight="700"
         >
           e
         </text>
@@ -40,6 +41,7 @@ function EcoMark({ className = "" }) {
       src={ecohomelyIcon}
       alt=""
       aria-hidden="true"
+      style={style}
       onError={() => setFailed(true)}
       className={`${markClassName} brightness-0 invert`}
     />
@@ -100,8 +102,7 @@ const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/how-it-works-customer" },
   { label: "Customers", href: "/blog" },
-    { label: "Professionals", href: "/blog" },
-
+  { label: "Professionals", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -116,8 +117,7 @@ const serviceLinks = [
 
 const legalLinks = [
   { label: "Privacy Policy", href: "/legalpage" },
-    { label: "Terms Of Services", href: "/trust-safety" },
-
+  { label: "Terms Of Services", href: "/trust-safety" },
   { label: "Disclaimer", href: "/disclaimer" },
 ];
 
@@ -140,7 +140,7 @@ export default function Footer({ showTopBadge }) {
   const shouldShowTopBadge = showTopBadge ?? pathname === "/";
 
   return (
-    <footer className="relative w-full bg-[#036246] pb-4 pt-7 text-white lg:pb-5 lg:pt-8">
+    <footer className="relative w-full overflow-hidden bg-[#036246] pb-5 pt-8 text-white lg:pb-6 lg:pt-10">
       {/* Overlapping scroll-to-top badge */}
       {shouldShowTopBadge && (
         <button
@@ -149,7 +149,7 @@ export default function Footer({ showTopBadge }) {
           aria-label="Scroll to top"
           className="group absolute -top-6 right-8 z-20 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-[3px] border-white bg-[#036246] text-white shadow-lg transition hover:scale-105 sm:right-14 lg:right-20"
         >
-          <EcoMark className="site-logo transition group-hover:hidden" />
+          <EcoMark style={{ width: "24px", height: "24px" }} className="transition group-hover:hidden" />
           <ArrowUp
             className="absolute hidden h-5 w-5 group-hover:block"
             aria-hidden="true"
@@ -157,9 +157,9 @@ export default function Footer({ showTopBadge }) {
         </button>
       )}
 
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 sm:px-12 lg:px-28">
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 sm:px-12 lg:px-20 xl:px-28">
         {/* Top navigation + social grid */}
-        <div className="mx-auto grid w-full max-w-[1128px] grid-cols-2 gap-5 sm:grid-cols-4 lg:gap-8">
+        <div className="mx-auto grid w-full max-w-[1160px] grid-cols-2 gap-5 sm:grid-cols-4 lg:gap-8">
           <div>
             <p className="mb-2 text-[13px] font-bold text-white">Quick Links</p>
             <ul className="flex flex-col gap-1">
@@ -218,23 +218,35 @@ export default function Footer({ showTopBadge }) {
           </div>
         </div>
 
-        {/* Compact center brand lockup */}
-        <div className="mx-auto my-4 flex w-full max-w-[1128px] select-none flex-col items-center justify-center gap-2.5 sm:gap-3 lg:my-5 lg:flex-row">
-          <EcoMark className="h-8 w-8 shrink-0 text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.24)] sm:h-11 sm:w-11 lg:h-14 lg:w-14" />
+        {/* Center brand lockup with soft white glow */}
+        <div className="relative mx-auto my-6 flex w-full max-w-[1240px] select-none flex-col items-center justify-center gap-4 sm:gap-5 lg:my-8 lg:flex-row lg:gap-7">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-1/2 h-24 -translate-y-1/2 rounded-full bg-white/30 blur-3xl sm:h-32"
+          />
+          <EcoMark
+            style={{
+              width: "146.4568634033203px",
+              height: "164.7639617919922px",
+              opacity: 1,
+              transform: "rotate(0deg)",
+            }}
+            className="relative z-10 text-white drop-shadow-[0_0_28px_rgba(255,255,255,0.45)]"
+          />
           <span
             style={{ fontFamily: "'Inter', sans-serif" }}
-            className="flex items-center justify-center whitespace-nowrap text-[36px] font-bold capitalize leading-none tracking-[0em] text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.2)] sm:text-[52px] md:text-[64px] lg:h-[78px] lg:shrink-0 lg:text-[74px]"
+            className="relative z-10 flex items-center justify-center whitespace-nowrap text-[48px] font-bold capitalize leading-none tracking-[0em] text-white drop-shadow-[0_0_32px_rgba(255,255,255,0.45)] sm:text-[84px] md:text-[116px] lg:text-[152px] xl:text-[187.68px]"
           >
             ecohomely
           </span>
         </div>
 
         {/* Bottom bar */}
-        <div className="mx-auto flex w-full max-w-[1128px] flex-col items-center justify-between gap-2 border-t border-white/10 pt-3 text-[11px] text-white/75 sm:flex-row">
+        <div className="mx-auto flex w-full max-w-[1160px] flex-col items-center justify-between gap-2 border-t border-white/15 pt-3 text-[11px] text-white/85 sm:flex-row">
           <p>Copyrights© 2026 Ecohomely. All rights reserved.</p>
           <a
             href="#your-needs"
-            className="text-white/85 underline underline-offset-4 transition hover:text-white"
+            className="text-white underline underline-offset-4 transition hover:opacity-80"
           >
             Review Our Apps
           </a>

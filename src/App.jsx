@@ -4,6 +4,7 @@ import "./App.css";
 import Home from "./pages/Home.jsx";
 import AboutUs from "./pages/AboutUs.jsx";
 import Services from "./pages/Services.jsx";
+import InstantServices from "./pages/InstantServices.jsx";
 import HowItWorksCustomerPage from "./pages/HowItWorksCustomer.jsx";
 import HowItWorksProfessionalsPage from "./pages/HowItWorksProfessional.jsx";
 import TrustAndSafetyPage from "./pages/TrustAndSafety.jsx";
@@ -52,6 +53,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/instant-services" element={<InstantServices />} />
         <Route path="/how-it-works-customer" element={<HowItWorksCustomerPage />} />
         <Route path="/professionals" element={<HowItWorksProfessionalsPage />} />
         <Route

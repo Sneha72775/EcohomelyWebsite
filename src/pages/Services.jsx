@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar.jsx";
 import SectionFrame from "../components/SectionFrame.jsx";
 import ServicesHero from "../components/services/ServicesHero.jsx";
@@ -311,6 +312,7 @@ function ServiceCard({ service }) {
 }
 
 export default function Services() {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("All services");
   const [iconFailed, setIconFailed] = useState(false);
@@ -423,7 +425,7 @@ export default function Services() {
         </SectionFrame>
 
         <SectionFrame>
-          <ServicesComingSoon />
+          <ServicesComingSoon onViewInstantServices={() => navigate("/instant-services")} />
         </SectionFrame>
         <SectionFrame>
           <YourNeedsYourChoiceBanner />

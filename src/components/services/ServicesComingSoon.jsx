@@ -4,7 +4,10 @@ import patternSvg from "../../assets/Pattent.svg"; // <-- Update filename if nee
 
 const instantPills = ["ASAP only", "50% advance, 50% after arrival"];
 
-export default function ServicesComingSoon({ iconSrc = ecohomelyIcon }) {
+export default function ServicesComingSoon({
+  iconSrc = ecohomelyIcon,
+  onViewInstantServices,
+}) {
   const [iconFailed, setIconFailed] = useState(false);
 
   return (
@@ -80,12 +83,22 @@ export default function ServicesComingSoon({ iconSrc = ecohomelyIcon }) {
                 ))}
               </div>
 
-              <a
-                href="#your-needs"
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-[#111827] px-6 py-3 text-xs font-semibold text-white shadow-md transition hover:bg-black active:scale-[0.98] sm:text-[13px]"
-              >
-                Explore Instant Services
-              </a>
+              {onViewInstantServices ? (
+                <button
+                  type="button"
+                  onClick={onViewInstantServices}
+                  className="mt-6 inline-flex cursor-pointer items-center justify-center rounded-full bg-[#111827] px-6 py-3 text-xs font-semibold text-white shadow-md transition hover:bg-black active:scale-[0.98] sm:text-[13px]"
+                >
+                  Explore Instant Services
+                </button>
+              ) : (
+                <a
+                  href="/instant-services"
+                  className="mt-6 inline-flex items-center justify-center rounded-full bg-[#111827] px-6 py-3 text-xs font-semibold text-white shadow-md transition hover:bg-black active:scale-[0.98] sm:text-[13px]"
+                >
+                  Explore Instant Services
+                </a>
+              )}
             </div>
           </div>
         </div>

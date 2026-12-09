@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ecohomelyIcon from "../../assets/Eco.png";
-import patternSvg from "../../assets/Pattent.svg"; // <-- Update filename if needed (e.g., pattern2.svg)
+import patternSvg from "../../assets/Pattent1.svg"; // <-- Update filename if needed (e.g., pattern2.svg)
 
 const impactStats = [
   {

@@ -47,7 +47,7 @@ function ArrowIcon({ className = "h-4 w-4" }) {
   );
 }
 
-function AppStoreIcon({ className = "h-3 w-3" }) {
+function AppStoreIcon({ className = "h-5 w-5" }) {
   return (
     <svg
       className={`shrink-0 ${className}`}
@@ -60,7 +60,7 @@ function AppStoreIcon({ className = "h-3 w-3" }) {
   );
 }
 
-function GooglePlayIcon({ className = "h-3 w-3" }) {
+function GooglePlayIcon({ className = "h-5 w-5" }) {
   return (
     <svg
       className={`shrink-0 ${className}`}
@@ -209,34 +209,35 @@ export default function Hero({
           </div>
 
           {/* Right: yellow download-the-app card */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-b from-[#FDE047] via-[#FACC15] to-[#F59E0B] px-4 pt-6 pb-0 text-center text-[#111827] shadow-sm sm:px-5 sm:pt-7 lg:col-span-4 lg:rounded-[28px] xl:col-span-3">
-            <h2 className="relative z-10 mb-2 text-center text-lg font-bold leading-snug text-[#111827] sm:text-xl">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-b from-[#FDE047] via-[#FACC15] to-[#F59E0B] px-3 pt-5 pb-0 text-center text-[#111827] shadow-sm sm:px-4 sm:pt-6 lg:col-span-4 lg:rounded-[28px] xl:col-span-3">
+            <h2 className="relative z-20 mb-2 text-center text-lg font-bold leading-snug text-[#111827] sm:text-xl">
               Download the App
             </h2>
 
-            <div className="relative mx-auto flex w-full max-w-[250px] flex-1 items-end justify-center">
-              {/* Hand + phone image from ../assets */}
+            {/* Self-sizing phone wrapper so overlay percentages track the actual image bounds */}
+            <div className="relative mx-auto mt-auto w-full max-w-[360px]">
               <img
                 src={handPhoneImg}
                 alt="Hand holding mobile phone"
-                className="pointer-events-none relative z-0 block h-auto max-h-[400px] w-full object-contain object-bottom drop-shadow-[0_14px_26px_rgba(120,53,15,0.25)]"
+                className="pointer-events-none block h-auto w-full select-none drop-shadow-[0_14px_26px_rgba(120,53,15,0.25)]"
               />
 
-              {/* Centered inside the phone screen */}
-              <div className="absolute top-[25%] left-[47%] z-10 flex w-[110px] -translate-x-1/2 flex-col items-center">
-                <p className="w-full text-center text-[8.5px] font-bold leading-tight text-[#111827]">
+              {/* Screen-locked overlay positioned relative to hand.png */}
+              <div className="absolute top-[11.5%] left-[47.5%] z-10 flex w-[47%] -translate-x-1/2 flex-col items-center">
+                <p className="w-full text-center text-[10px] font-bold leading-tight text-[#111827] sm:text-[10.5px]">
                   Download the App Now!
                 </p>
-                <p className="mt-0.5 mb-1.5 w-full text-center text-[6.3px] leading-[1.2] text-[#374151]">
+                <p className="mt-0.5 mb-1.5 w-full text-center text-[7px] leading-[1.2] text-[#374151]">
                   Scan the QR code with your phone camera free to download.
                 </p>
 
-                <span className="mb-1.5 inline-block rounded bg-[#FACC15] px-1.5 py-0.5 text-[7.5px] font-bold leading-tight text-[#111827]">
+                {/* Customer App Badge */}
+                <span className="font-jakarta mb-1.5 inline-block rounded bg-[#FACC15] px-2.5 py-0.5 text-center text-[13.5px] font-semibold leading-none text-[#111827]">
                   Customer App
                 </span>
 
-                {/* QR code from ../assets */}
-                <div className="mb-1.5 h-[56px] w-[56px] overflow-hidden rounded bg-white p-0.5 [&_img]:h-full [&_img]:w-full [&_svg]:h-full [&_svg]:w-full">
+                {/* QR Scanner Container */}
+                <div className="mb-2 aspect-square w-[92%] max-w-[146px] overflow-hidden rounded-[12px] bg-white p-1 [&_img]:h-full [&_img]:w-full [&_svg]:h-full [&_svg]:w-full">
                   {qrCodeElement ?? (
                     <img
                       src={qrCodeImg}
@@ -246,18 +247,19 @@ export default function Hero({
                   )}
                 </div>
 
-                <div className="flex w-full flex-col gap-1">
+                {/* App Store & Google Play Buttons */}
+                <div className="flex w-[92%] max-w-[146px] flex-col gap-1.5">
                   <a
                     href={appStoreUrl}
                     aria-label="Download on the App Store"
-                    className="flex w-full items-center gap-1 rounded bg-[#090D16] px-1.5 py-1 text-left text-white transition-colors hover:bg-[#181E2C]"
+                    className="flex h-[42px] w-full items-center gap-2 rounded-[7.71px] border-[0.58px] border-white/20 bg-[#090D16] px-2.5 text-left text-white transition-colors hover:bg-[#181E2C]"
                   >
-                    <AppStoreIcon className="h-2.5 w-2.5" />
+                    <AppStoreIcon className="h-5 w-5" />
                     <span className="leading-none">
-                      <span className="block text-[5px] text-gray-300">
+                      <span className="block text-[8px] text-gray-300">
                         Download on the
                       </span>
-                      <span className="block text-[7.5px] font-semibold tracking-tight">
+                      <span className="mt-0.5 block text-[12.5px] font-semibold tracking-tight">
                         App Store
                       </span>
                     </span>
@@ -266,14 +268,14 @@ export default function Hero({
                   <a
                     href={playStoreUrl}
                     aria-label="Get it on Google Play"
-                    className="flex w-full items-center gap-1 rounded bg-[#090D16] px-1.5 py-1 text-left text-white transition-colors hover:bg-[#181E2C]"
+                    className="flex h-[40px] w-full items-center gap-2 rounded-[7.71px] border-[0.58px] border-white/20 bg-[#090D16] px-2.5 text-left text-white transition-colors hover:bg-[#181E2C]"
                   >
-                    <GooglePlayIcon className="h-2.5 w-2.5" />
+                    <GooglePlayIcon className="h-5 w-5" />
                     <span className="leading-none">
-                      <span className="block text-[5px] uppercase text-gray-300">
+                      <span className="block text-[8px] uppercase text-gray-300">
                         GET IT ON
                       </span>
-                      <span className="block text-[7.5px] font-semibold tracking-tight">
+                      <span className="mt-0.5 block text-[12.5px] font-semibold tracking-tight">
                         Google Play
                       </span>
                     </span>
