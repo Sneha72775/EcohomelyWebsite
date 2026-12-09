@@ -76,6 +76,22 @@
   flex-shrink: 0;
 }
 
+/* The navbar logo is larger than the rest of the site and keeps the
+   full square badge (no circular clipping). */
+.site-logo.navbar-logo {
+  width: 46px !important;
+  height: 48px !important;
+  border-radius: 0 !important;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .site-logo.navbar-logo {
+    width: 54px !important;
+    height: 56px !important;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Page + menu transitions                                             */
 /* ------------------------------------------------------------------ */

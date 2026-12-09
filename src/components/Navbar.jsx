@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import defaultLogo from "../assets/ecohomely-logo.png";
+import defaultLogo from "../assets/logo2.svg";
 
 const defaultLinks = [
   { name: "Home", href: "/" },
@@ -31,25 +31,21 @@ function ArrowIcon({ className = "h-4 w-4" }) {
 
 function LogoFallback() {
   return (
-    <span className="flex items-center gap-2">
-      <span className="site-logo flex items-center justify-center bg-[#036246] text-white">
-        <svg
-          className="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-        </svg>
-      </span>
-      <span className="text-lg font-bold tracking-tight text-[#036246]">
-        ecohomely
-      </span>
+    <span className="flex items-center gap-2 text-[#036246]">
+      <svg
+        className="site-logo navbar-logo h-7 w-7 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      </svg>
+      <span className="text-lg font-bold tracking-tight">ecohomely</span>
     </span>
   );
 }
@@ -100,177 +96,177 @@ function Navbar({
           aria-label="Main navigation"
           className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:h-24 sm:px-8 lg:px-14"
         >
-        {/* Left: brand logo */}
-        <Link
-          to={homeHref}
-          aria-label="Ecohomely Home"
-          className="flex shrink-0 items-center"
-        >
-          {logoFailed ? (
-            <LogoFallback />
-          ) : (
-            <img
-              src={logoSrc}
-              alt="Ecohomely"
-              className="site-logo"
-              onError={() => setFailedLogoSrc(logoSrc)}
-            />
-          )}
-        </Link>
-
-        {/* Center: desktop navigation links */}
-        <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
-          {links.map((link) => {
-            const active = isLinkActive(link);
-            const linkClassName = `relative inline-block whitespace-nowrap py-1.5 text-sm transition-colors ${
-              active
-                ? "font-semibold text-[#111827]"
-                : "font-medium text-[#1F2937] hover:text-[#036246]"
-            }`;
-
-            return (
-              <li key={link.name}>
-                {link.href.startsWith("/") ? (
-                  <Link
-                    to={link.href}
-                    aria-current={active ? "page" : undefined}
-                    className={linkClassName}
-                  >
-                    {link.name}
-
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#036246]"
-                      />
-                    )}
-                  </Link>
-                ) : (
-                  <a
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    className={linkClassName}
-                  >
-                    {link.name}
-
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#036246]"
-                      />
-                    )}
-                  </a>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-
-        {/* Right: download CTA + mobile menu toggle */}
-        <div className="flex shrink-0 items-center gap-3">
-          <a
-            href={downloadHref}
-            onClick={handleDownloadClick}
-            className="hidden min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024e38] hover:shadow-lg active:translate-y-0 active:shadow-md sm:inline-flex"
+          {/* Left: brand logo */}
+          <Link
+            to={homeHref}
+            aria-label="Ecohomely Home"
+            className="flex shrink-0 items-center"
           >
-            <span>{downloadLabel}</span>
-            <ArrowIcon className="h-4 w-4" />
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            className="flex h-10 w-10 items-center justify-center rounded-md text-[#036246] transition-all duration-300 hover:bg-green-50 active:scale-95 lg:hidden"
-          >
-            {menuOpen ? (
-              <svg
-                className="h-6 w-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 18 18 6M6 6l12 12" />
-              </svg>
+            {logoFailed ? (
+              <LogoFallback />
             ) : (
-              <svg
-                className="h-6 w-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+              <img
+                src={logoSrc}
+                alt="Ecohomely"
+                className="site-logo navbar-logo"
+                onError={() => setFailedLogoSrc(logoSrc)}
+              />
             )}
-          </button>
-        </div>
-      </nav>
+          </Link>
 
-      {/* Mobile navigation drawer */}
-      {menuOpen && (
-        <div
-          id="mobile-menu"
-          className="menu-panel border-t border-[#E5E7EB] bg-white px-4 py-4 sm:px-8 lg:hidden lg:px-14"
-        >
-          <div className="flex flex-col gap-1">
+          {/* Center: desktop navigation links */}
+          <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
             {links.map((link) => {
               const active = isLinkActive(link);
-              const mobileLinkClassName = `flex items-center justify-between rounded-md px-3 py-2.5 text-sm transition-colors ${
+              const linkClassName = `relative inline-block whitespace-nowrap py-1.5 text-sm transition-colors ${
                 active
-                  ? "bg-green-50/70 font-semibold text-[#036246]"
-                  : "font-medium text-[#1F2937] hover:bg-green-50 hover:text-[#036246]"
+                  ? "font-semibold text-[#111827]"
+                  : "font-medium text-[#1F2937] hover:text-[#036246]"
               }`;
 
-              return link.href.startsWith("/") ? (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={mobileLinkClassName}
-                >
-                  <span>{link.name}</span>
-                  {active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#036246]" />
+              return (
+                <li key={link.name}>
+                  {link.href.startsWith("/") ? (
+                    <Link
+                      to={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={linkClassName}
+                    >
+                      {link.name}
+
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#036246]"
+                        />
+                      )}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={linkClassName}
+                    >
+                      {link.name}
+
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#036246]"
+                        />
+                      )}
+                    </a>
                   )}
-                </Link>
-              ) : (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={mobileLinkClassName}
-                >
-                  <span>{link.name}</span>
-                  {active && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#036246]" />
-                  )}
-                </a>
+                </li>
               );
             })}
+          </ul>
 
+          {/* Right: download CTA + mobile menu toggle */}
+          <div className="flex shrink-0 items-center gap-3">
             <a
               href={downloadHref}
               onClick={handleDownloadClick}
-              className="mt-3 inline-flex min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024e38] hover:shadow-lg active:translate-y-0 active:shadow-md"
+              className="hidden min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024e38] hover:shadow-lg active:translate-y-0 active:shadow-md sm:inline-flex"
             >
               <span>{downloadLabel}</span>
               <ArrowIcon className="h-4 w-4" />
             </a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="flex h-10 w-10 items-center justify-center rounded-md text-[#036246] transition-all duration-300 hover:bg-green-50 active:scale-95 lg:hidden"
+            >
+              {menuOpen ? (
+                <svg
+                  className="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 18 18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg
+                  className="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
+            </button>
           </div>
-        </div>
-      )}
+        </nav>
+
+        {/* Mobile navigation drawer */}
+        {menuOpen && (
+          <div
+            id="mobile-menu"
+            className="menu-panel border-t border-[#E5E7EB] bg-white px-4 py-4 sm:px-8 lg:hidden lg:px-14"
+          >
+            <div className="flex flex-col gap-1">
+              {links.map((link) => {
+                const active = isLinkActive(link);
+                const mobileLinkClassName = `flex items-center justify-between rounded-md px-3 py-2.5 text-sm transition-colors ${
+                  active
+                    ? "bg-green-50/70 font-semibold text-[#036246]"
+                    : "font-medium text-[#1F2937] hover:bg-green-50 hover:text-[#036246]"
+                }`;
+
+                return link.href.startsWith("/") ? (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={mobileLinkClassName}
+                  >
+                    <span>{link.name}</span>
+                    {active && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#036246]" />
+                    )}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={mobileLinkClassName}
+                  >
+                    <span>{link.name}</span>
+                    {active && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#036246]" />
+                    )}
+                  </a>
+                );
+              })}
+
+              <a
+                href={downloadHref}
+                onClick={handleDownloadClick}
+                className="mt-3 inline-flex min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024e38] hover:shadow-lg active:translate-y-0 active:shadow-md"
+              >
+                <span>{downloadLabel}</span>
+                <ArrowIcon className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );

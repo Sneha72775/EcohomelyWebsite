@@ -38,7 +38,7 @@ const professionalBenefits = [
   },
   {
     title: 'Choose your availability',
-    desc: 'Set when you are available you stay in control of your day.',
+    desc: 'Set when you are available you stay in control of your time.',
   },
   {
     title: 'Talk directly',
@@ -186,11 +186,11 @@ export default function HowItWorksProfessionalsPage({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="rounded-2xl border border-[#E5E7EB] bg-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:[&>*:nth-child(n+3)]:border-t lg:[&>*:nth-child(n+3)]:border-t-0 lg:[&>*:nth-child(n+4)]:border-t sm:[&>*:nth-child(2n)]:border-l lg:[&>*:nth-child(2n)]:border-l-0 lg:[&>*:nth-child(3n+2)]:border-l lg:[&>*:nth-child(3n)]:border-l border-[#E5E7EB]">
             {professionalBenefits.map((benefit) => (
               <div
                 key={benefit.title}
-                className="rounded-2xl border border-[#E5E7EB] bg-white p-6 flex flex-col justify-between min-h-[144px] transition-colors hover:border-[#036246]/35"
+                className="bg-white p-6 sm:p-7 flex flex-col justify-between min-h-[168px] border-[#E5E7EB] transition-colors hover:bg-[#F9FBFA]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-[15px] font-bold text-[#111827] leading-snug">
@@ -198,12 +198,12 @@ export default function HowItWorksProfessionalsPage({
                   </h3>
                   <span
                     aria-hidden="true"
-                    className="w-5 h-5 rounded-full bg-[#036246] text-white flex items-center justify-center shrink-0"
+                    className="w-5 h-5 rounded-full bg-[#036246] text-white flex items-center justify-center shrink-0 mt-0.5"
                   >
                     <Check className="w-3 h-3 stroke-[3]" />
                   </span>
                 </div>
-                <p className="mt-6 text-xs text-[#6B7280] leading-relaxed">
+                <p className="mt-7 text-xs text-[#6B7280] leading-relaxed">
                   {benefit.desc}
                 </p>
               </div>
