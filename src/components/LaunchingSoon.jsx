@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import launchImage from "../assets/launch.png";
 import looperAsset from "../assets/Looper.svg"; // <-- Update extension/filename if needed (e.g., looper.png or Looper.svg)
@@ -106,8 +107,8 @@ export default function LaunchingSoon({
               </div>
 
               {/* CTA Button -> Navigates to Coming Soon page */}
-              <a
-                href={comingSoonHref}
+              <Link
+                to={comingSoonHref}
                 onClick={handleNavigate}
                 className="group/btn inline-flex items-center gap-3 rounded-full bg-[#191919] py-2.5 pl-5 pr-2.5 text-[13.5px] font-semibold text-white shadow-[0_6px_14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:bg-black hover:shadow-[0_10px_20px_rgba(0,0,0,0.2)] active:scale-[0.98] sm:text-[14px]"
               >
@@ -115,7 +116,7 @@ export default function LaunchingSoon({
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#141414] transition-transform duration-300 group-hover/btn:translate-x-0.5">
                   <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
                 </span>
-              </a>
+              </Link>
             </div>
 
             {/* Right Image Card (sits cleanly in front of the looper) */}
