@@ -2,12 +2,13 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import ecohomelyIcon from "../assets/Eco.png";
+import logo1 from "../assets/logo1.svg";
 
 /* ------------------------------------------------------------------ */
 /* Ecohomely "e" mark with a crisp inline SVG fallback                 */
 /* ------------------------------------------------------------------ */
 
-function EcoMark({ className = "", style }) {
+function EcoMark({ src = ecohomelyIcon, className = "", style }) {
   const [failed, setFailed] = useState(false);
   const markClassName = `shrink-0 rotate-0 object-contain opacity-100 ${className}`;
 
@@ -38,7 +39,7 @@ function EcoMark({ className = "", style }) {
 
   return (
     <img
-      src={ecohomelyIcon}
+      src={src}
       alt=""
       aria-hidden="true"
       style={style}
@@ -140,7 +141,7 @@ export default function Footer({ showTopBadge }) {
   const shouldShowTopBadge = showTopBadge ?? pathname === "/";
 
   return (
-    <footer className="relative w-full overflow-hidden bg-[#036246] pb-5 pt-8 text-white lg:pb-6 lg:pt-10">
+    <footer className="relative w-full overflow-x-clip bg-[#036246] pb-5 pt-8 text-white lg:pb-6 lg:pt-10">
       {/* Overlapping scroll-to-top badge */}
       {shouldShowTopBadge && (
         <button
@@ -218,26 +219,29 @@ export default function Footer({ showTopBadge }) {
           </div>
         </div>
 
-        {/* Center brand lockup with soft white glow */}
-        <div className="relative mx-auto my-6 flex w-full max-w-[1240px] select-none flex-col items-center justify-center gap-4 sm:gap-5 lg:my-8 lg:flex-row lg:gap-7">
+        {/* Center brand lockup with soft white glow & shadow */}
+        <div className="relative mx-auto my-6 flex w-full max-w-[1240px] select-none flex-col items-center justify-center gap-3 sm:gap-4 lg:my-8 lg:flex-row lg:gap-5">
+          {/* Ambient radial blur behind the lockup */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-1/2 h-24 -translate-y-1/2 rounded-full bg-white/30 blur-3xl sm:h-32"
+            className="pointer-events-none absolute inset-x-6 top-1/2 z-0 h-28 -translate-y-1/2 rounded-full bg-white/40 blur-[64px] sm:h-36 sm:blur-[80px]"
           />
+
           <EcoMark
+            src={logo1}
             style={{
               width: "146.4568634033203px",
               height: "164.7639617919922px",
               opacity: 1,
               transform: "rotate(0deg)",
             }}
-            className="relative z-10 text-white drop-shadow-[0_0_28px_rgba(255,255,255,0.45)]"
+            className="relative z-10 text-white [filter:drop-shadow(0_10px_28px_rgba(0,0,0,0.28))_drop-shadow(0_0_24px_rgba(255,255,255,0.55))]"
           />
           <span
             style={{ fontFamily: "'Inter', sans-serif" }}
-            className="relative z-10 flex items-center justify-center whitespace-nowrap text-[48px] font-bold capitalize leading-none tracking-[0em] text-white drop-shadow-[0_0_32px_rgba(255,255,255,0.45)] sm:text-[84px] md:text-[116px] lg:text-[152px] xl:text-[187.68px]"
+            className="relative z-10 flex items-center justify-center whitespace-nowrap text-[48px] font-bold leading-none tracking-[-0.02em] text-white [filter:drop-shadow(0_10px_28px_rgba(0,0,0,0.28))_drop-shadow(0_0_26px_rgba(255,255,255,0.55))] sm:text-[84px] md:text-[116px] lg:text-[152px] xl:text-[187.68px]"
           >
-            ecohomely
+            Ecohomely
           </span>
         </div>
 

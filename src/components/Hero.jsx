@@ -223,7 +223,7 @@ export default function Hero({
               />
 
               {/* Screen-locked overlay positioned relative to hand.png */}
-              <div className="absolute top-[11.5%] left-[47.5%] z-10 flex w-[47%] -translate-x-1/2 flex-col items-center">
+              <div className="absolute top-[11.5%] left-[44.7%] z-10 flex w-[47%] -translate-x-1/2 flex-col items-center">
                 <p className="w-full text-center text-[10px] font-bold leading-tight text-[#111827] sm:text-[10.5px]">
                   Download the App Now!
                 </p>

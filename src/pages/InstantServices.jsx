@@ -80,21 +80,21 @@ const SAFETY_FEATURES = [
     description:
       "Follow the professional on the map while they travel to you.",
     iconSrc: liveTrackingIcon,
-    stepClass: "md:col-start-1 md:row-start-1 md:self-start",
+    stepClass: "md:col-start-1",
   },
   {
     title: "Start code on arrival",
     description:
       "Only the code you share starts the job—no code, no start.",
     iconSrc: startCodeIcon,
-    stepClass: "md:col-start-2 md:row-start-2 md:self-center",
+    stepClass: "md:col-start-2 md:mt-[90px]",
   },
   {
     title: "Completion code at the end",
     description:
       "Only the code you share closes the job and releases the final payment step.",
     iconSrc: completionCodeIcon,
-    stepClass: "md:col-start-3 md:row-start-3 md:self-end",
+    stepClass: "md:col-start-3 md:mt-[180px]",
   },
 ];
 
@@ -428,7 +428,8 @@ export default function InstantServicesPage({
         </div>
       </section>
 
-      {/* 3. Safety Section + 50% Half Upfront Banner */}
+    {/* 3. Safety Section + 50% Half Upfront Banner */}
+    {/* 3. Safety Section + 50% Half Upfront Banner */}
       <section
         id="safety"
         className="mx-auto max-w-[1192px] px-4 py-12 sm:px-6 lg:px-0"
@@ -444,11 +445,21 @@ export default function InstantServicesPage({
           </p>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-4 md:min-h-[423px] md:grid-cols-3 md:grid-rows-3">
+        <div className="mt-7 grid grid-cols-1 gap-2 md:grid-cols-3 md:items-start">
           {SAFETY_FEATURES.map((feat) => (
             <div
               key={feat.title}
-              className={`flex min-h-[146px] flex-col justify-between rounded-[16px] bg-[#036246]/10 p-5 transition hover:bg-[#036246]/[0.14] ${feat.stepClass}`}
+              style={{
+                width: "100%",
+                maxWidth: "100%",
+                minHeight: "180px",
+                borderRadius: "var(--border-radius-lg, 16px)",
+                paddingTop: "34.18px",
+                paddingRight: "27.35px",
+                paddingBottom: "34.18px",
+                paddingLeft: "27.35px",
+              }}
+              className={`flex flex-col justify-between bg-[#036246]/10 opacity-100 transition hover:bg-[#036246]/[0.14] ${feat.stepClass}`}
             >
               <div className="mb-3">
                 <img
@@ -459,10 +470,28 @@ export default function InstantServicesPage({
                 />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[#111827] sm:text-base">
+                <h3
+                  style={{
+                    fontFamily:
+                      'var(--Font-Family-Heading, "Plus Jakarta Sans", sans-serif)',
+                    fontSize: "var(--Size-Heading-Four, 18px)",
+                    lineHeight: "var(--Line-Height-Heading-Four, 26px)",
+                    letterSpacing: "var(--Letter-Spacing-Mini, -0.01em)",
+                  }}
+                  className="font-semibold text-[#111827]"
+                >
                   {feat.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
+                <p
+                  style={{
+                    fontFamily:
+                      'var(--Font-Family-Body, "Plus Jakarta Sans", sans-serif)',
+                    fontSize: "var(--Size-Text-lg, 16px)",
+                    lineHeight: "var(--Line-Height-Body-lg, 24px)",
+                    letterSpacing: "var(--Letter-Spacing-None, 0em)",
+                  }}
+                  className="mt-1.5 font-normal text-[#4B5563]"
+                >
                   {feat.description}
                 </p>
               </div>
@@ -506,7 +535,6 @@ export default function InstantServicesPage({
           </div>
         </div>
       </section>
-
       {/* 4. What Can Be Instant? */}
       <section
         id="services"

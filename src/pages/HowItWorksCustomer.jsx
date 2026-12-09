@@ -244,73 +244,87 @@ export default function HowItWorksCustomerPage({
         </section>
       </SectionFrame>
 
-      {/* ================= YOUR JOURNEY, STEP BY STEP ================= */}
+     {/* ================= YOUR JOURNEY, STEP BY STEP ================= */}
       <SectionFrame>
         <section className="max-w-[1128px] mx-auto px-5 sm:px-8 lg:px-10 py-14 bg-white">
-        <div className="mb-8">
-          <SectionTag label="For Customers" />
-          <h2 className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#111827] leading-tight">
-            Your journey, step by step
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <div className="lg:col-span-5 flex justify-center">
-            <img
-              src={customerJourneyMobileImg}
-              alt="Ecohomely customer mobile app screen"
-              className="w-full max-w-[300px] sm:max-w-[320px] h-auto object-contain select-none"
-            />
+          <div className="mb-8">
+            <SectionTag label="For Customers" />
+            <h2 className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#111827] leading-tight">
+              Your journey, step by step
+            </h2>
           </div>
 
-          <div className="lg:col-span-7">
-            {steps.map((step, index) => {
-              const isActive = activeStep === index;
-              const isLast = index === steps.length - 1;
-              return (
-                <div
-                  key={step.num}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setActiveStep(index)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveStep(index);
-                    }
-                  }}
-                  className={`pl-5 pr-2 border-l-[3px] cursor-pointer transition-colors flex items-start justify-between gap-4 ${
-                    isLast ? 'pb-1' : 'pb-5'
-                  } ${
-                    isActive
-                      ? 'border-[#036246]'
-                      : 'border-[#E5E7EB] hover:border-[#036246]/45'
-                  }`}
-                >
-                  <div>
-                    <h3
-                      className={`text-[15px] font-bold leading-snug transition-colors ${
-                        isActive ? 'text-[#036246]' : 'text-[#111827]'
-                      }`}
-                    >
-                      {step.title}
-                    </h3>
-                    <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
-                      {step.desc}
-                    </p>
-                  </div>
-                  <span
-                    className={`text-[11px] font-medium shrink-0 pt-0.5 ${
-                      isActive ? 'text-[#036246]' : 'text-[#9CA3AF]'
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-5 flex justify-center">
+              <img
+                src={customerJourneyMobileImg}
+                alt="Ecohomely customer mobile app screen"
+                className="w-full max-w-[300px] sm:max-w-[320px] h-auto object-contain select-none"
+              />
+            </div>
+
+            <div className="lg:col-span-7">
+              {steps.map((step, index) => {
+                const isActive = activeStep === index;
+                const isLast = index === steps.length - 1;
+                return (
+                  <div
+                    key={step.num}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveStep(index)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveStep(index);
+                      }
+                    }}
+                    className={`pl-5 pr-2 border-l-[3px] cursor-pointer transition-colors flex items-start justify-between gap-4 ${
+                      isLast ? 'pb-1' : 'pb-6'
+                    } ${
+                      isActive
+                        ? 'border-[#036246]'
+                        : 'border-[#E5E7EB] hover:border-[#036246]/45'
                     }`}
                   >
-                    {step.num}
-                  </span>
-                </div>
-              );
-            })}
+                    <div>
+                      <h3
+                        style={{
+                          fontFamily: 'var(--Font-Family-Heading, "Plus Jakarta Sans", sans-serif)',
+                          fontSize: 'var(--Size-Heading-Three, 20px)',
+                          lineHeight: 'var(--Line-Height-Heading-Three, 28px)',
+                          letterSpacing: 'var(--Letter-Spacing-Mini, -0.01em)',
+                        }}
+                        className={`font-bold transition-colors ${
+                          isActive ? 'text-[#036246]' : 'text-[#111827]'
+                        }`}
+                      >
+                        {step.title}
+                      </h3>
+                      <p
+                        style={{
+                          fontFamily: 'var(--Font-Family-Body, "Plus Jakarta Sans", sans-serif)',
+                          fontSize: 'var(--Size-Body-xl, 18px)',
+                          lineHeight: 'var(--Line-Height-Body-xl, 26px)',
+                          letterSpacing: 'var(--Letter-Spacing-None, 0em)',
+                        }}
+                        className="font-medium text-[#6B7280] mt-1.5"
+                      >
+                        {step.desc}
+                      </p>
+                    </div>
+                    <span
+                      className={`text-xs font-medium shrink-0 pt-1 ${
+                        isActive ? 'text-[#036246]' : 'text-[#9CA3AF]'
+                      }`}
+                    >
+                      {step.num}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
         </section>
       </SectionFrame>
 

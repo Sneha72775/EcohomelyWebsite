@@ -257,12 +257,29 @@ export default function YourNeedsYourChoiceBanner({
       <MaskCornerBackground maskSrc={maskGroupSrc} />
 
       {/* Left: copy, QR cards, store buttons */}
+    {/* Left: copy, QR cards, store buttons */}
       <div className="relative z-10 flex min-w-0 max-w-[560px] flex-col items-start">
-        <h2 className="mb-2.5 whitespace-nowrap text-[clamp(21px,6vw,36px)] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[34px] xl:text-[40px]">
+        <h2
+          style={{
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            lineHeight: "100%",
+            letterSpacing: "0%",
+          }}
+          className="mb-3 font-extrabold tracking-normal text-white text-[clamp(24px,6vw,42px)] sm:whitespace-nowrap lg:text-[42px]"
+        >
           Your Needs. Your Choice.
         </h2>
 
-        <p className="mb-7 max-w-[400px] text-[13.5px] leading-[1.5] text-[#ECFDF5]/90 sm:text-[14.5px]">
+        <p
+          style={{
+            fontFamily:
+              'var(--Font-Family-Body, "Plus Jakarta Sans", sans-serif)',
+            fontSize: "var(--Size-Text-lg, 16px)",
+            lineHeight: "var(--Line-Height-Body-lg, 24px)",
+            letterSpacing: "var(--Letter-Spacing-None, 0em)",
+          }}
+          className="mb-7 max-w-[440px] font-normal text-[#ECFDF5]/90"
+        >
           Download the Ecohomely app and connect with a trusted local
           professional today.
         </p>
