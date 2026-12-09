@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import ecohomelyIcon from "../assets/Eco.png";
 import logo1 from "../assets/logo1.svg";
+import ecohomelyWordmark from "../assets/Heading.svg";
 
 /* ------------------------------------------------------------------ */
 /* Ecohomely "e" mark with a crisp inline SVG fallback                 */
@@ -46,6 +47,36 @@ function EcoMark({ src = ecohomelyIcon, className = "", style }) {
       onError={() => setFailed(true)}
       className={`${markClassName} brightness-0 invert`}
     />
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Ecohomely wordmark from assets with clean heading fallback          */
+/* ------------------------------------------------------------------ */
+
+function EcoWordmark({ className = "" }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <h2
+        style={{ fontFamily: "'Inter', sans-serif" }}
+        className={`m-0 flex items-center justify-center whitespace-nowrap text-[48px] font-bold leading-none tracking-[-0.02em] text-white sm:text-[84px] md:text-[116px] lg:text-[152px] xl:text-[187.68px] ${className}`}
+      >
+        Ecohomely
+      </h2>
+    );
+  }
+
+  return (
+    <h2 className={`m-0 flex items-center justify-center ${className}`}>
+      <img
+        src={ecohomelyWordmark}
+        alt="Ecohomely"
+        onError={() => setFailed(true)}
+        className="h-[46px] w-auto max-w-full object-contain brightness-0 invert sm:h-[78px] md:h-[108px] lg:h-[142px] xl:h-[168px]"
+      />
+    </h2>
   );
 }
 
@@ -219,30 +250,20 @@ export default function Footer({ showTopBadge }) {
           </div>
         </div>
 
-        {/* Center brand lockup with soft white glow & shadow */}
-        <div className="relative mx-auto my-6 flex w-full max-w-[1240px] select-none flex-col items-center justify-center gap-3 sm:gap-4 lg:my-8 lg:flex-row lg:gap-5">
-          {/* Ambient radial blur behind the lockup */}
+        {/* Center brand lockup: logo1 + ecohomely asset heading with bottom blur & shadow */}
+        <div className="relative mx-auto my-6 flex w-full max-w-[1240px] select-none flex-row items-center justify-center gap-2 sm:gap-3 lg:my-8 lg:gap-4">
+          {/* Bottom-aligned ambient blur */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-1/2 z-0 h-28 -translate-y-1/2 rounded-full bg-white/40 blur-[64px] sm:h-36 sm:blur-[80px]"
+            className="pointer-events-none absolute inset-x-10 -bottom-4 z-0 h-12 rounded-full bg-white/45 blur-[36px] sm:-bottom-5 sm:h-16 sm:blur-[48px]"
           />
 
           <EcoMark
             src={logo1}
-            style={{
-              width: "146.4568634033203px",
-              height: "164.7639617919922px",
-              opacity: 1,
-              transform: "rotate(0deg)",
-            }}
-            className="relative z-10 text-white [filter:drop-shadow(0_10px_28px_rgba(0,0,0,0.28))_drop-shadow(0_0_24px_rgba(255,255,255,0.55))]"
+            className="relative z-10 h-[46px] w-auto shrink-0 text-white sm:h-[78px] md:h-[108px] lg:h-[142px] xl:h-[168px]"
           />
-          <span
-            style={{ fontFamily: "'Inter', sans-serif" }}
-            className="relative z-10 flex items-center justify-center whitespace-nowrap text-[48px] font-bold leading-none tracking-[-0.02em] text-white [filter:drop-shadow(0_10px_28px_rgba(0,0,0,0.28))_drop-shadow(0_0_26px_rgba(255,255,255,0.55))] sm:text-[84px] md:text-[116px] lg:text-[152px] xl:text-[187.68px]"
-          >
-            Ecohomely
-          </span>
+
+          <EcoWordmark className="relative z-10 [filter:drop-shadow(0_14px_10px_rgba(0,0,0,0.55))_drop-shadow(0_20px_16px_rgba(255,255,255,0.28))]" />
         </div>
 
         {/* Bottom bar */}

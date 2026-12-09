@@ -29,102 +29,29 @@ function WhatsAppIcon({ className = "h-5 w-5" }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Coded street-map preview                                            */
+/* Direct Google Maps embed matching screenshot                        */
 /* ------------------------------------------------------------------ */
+
+const MAPS_EMBED_URL =
+  "https://www.google.com/maps?q=IT+Incubation+Centre,+Visakhapatnam,+Andhra+Pradesh+530045&output=embed";
+
+const MAPS_EXTERNAL_URL =
+  "https://www.google.com/maps/search/?api=1&query=IT+Incubation+Centre+Visakhapatnam+Andhra+Pradesh+530045";
 
 function MapPreview() {
   return (
     <div className="relative h-[270px] w-full overflow-hidden rounded-[14px] border border-[#E5E7EB] bg-[#E8EFEA] shadow-sm sm:h-[290px]">
-      <svg
-        className="absolute inset-0 h-full w-full"
-        viewBox="0 0 600 300"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        <rect width="600" height="300" fill="#E8EFEA" />
+      <iframe
+        title="IT Incubation Centre Visakhapatnam Map"
+        src={MAPS_EMBED_URL}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        className="h-full w-full border-0"
+        allowFullScreen
+      />
 
-        {/* Green park / land blocks */}
-        <g fill="#D3E9DD">
-          <rect x="44" y="128" width="110" height="66" rx="8" />
-          <rect x="470" y="36" width="104" height="74" rx="8" />
-          <rect x="252" y="214" width="126" height="78" rx="8" />
-          <rect x="28" y="22" width="96" height="54" rx="8" />
-          <rect x="330" y="126" width="86" height="58" rx="8" />
-        </g>
-
-        {/* Building footprints */}
-        <g fill="#DCE7E1">
-          <rect x="66" y="146" width="24" height="24" rx="3" />
-          <rect x="104" y="146" width="30" height="20" rx="3" />
-          <rect x="492" y="56" width="26" height="26" rx="3" />
-          <rect x="532" y="56" width="22" height="34" rx="3" />
-          <rect x="276" y="238" width="34" height="26" rx="3" />
-          <rect x="326" y="238" width="26" height="26" rx="3" />
-          <rect x="350" y="146" width="40" height="18" rx="3" />
-        </g>
-
-        {/* Water edge */}
-        <path d="M600 0 H560 C 548 70 570 140 600 190 Z" fill="#D6E7EE" />
-
-        {/* Primary roads */}
-        <g stroke="#FFFFFF" strokeLinecap="round" fill="none">
-          <path d="M-20 200 C 110 188 320 212 620 192" strokeWidth="18" />
-          <path d="M-20 96 C 150 84 380 112 620 88" strokeWidth="13" />
-          <path d="M182 -20 L152 320" strokeWidth="13" />
-          <path d="M430 -20 L458 320" strokeWidth="17" />
-          <path d="M-20 268 L620 58" strokeWidth="9" />
-        </g>
-
-        {/* Secondary roads */}
-        <g stroke="#F5FAF7" strokeLinecap="round" fill="none">
-          <path d="M-20 150 L620 140" strokeWidth="7" />
-          <path d="M300 -20 L296 320" strokeWidth="6" />
-          <path d="M-20 244 L620 236" strokeWidth="6" />
-          <path d="M60 -20 L86 320" strokeWidth="5" />
-        </g>
-
-        {/* Road centre dashes */}
-        <g
-          stroke="#E0EAE4"
-          strokeWidth="1.4"
-          strokeDasharray="7 7"
-          strokeLinecap="round"
-          fill="none"
-        >
-          <path d="M-20 200 C 110 188 320 212 620 192" />
-          <path d="M-20 96 C 150 84 380 112 620 88" />
-          <path d="M430 -20 L458 320" />
-          <path d="M182 -20 L152 320" />
-        </g>
-
-        {/* Road labels */}
-        <g
-          fill="#7C8F87"
-          fontSize="9"
-          fontWeight="600"
-          fontFamily="inherit"
-          letterSpacing="0.06em"
-        >
-          <text x="96" y="192" transform="rotate(-3 96 192)">
-            BEACH ROAD
-          </text>
-          <text x="360" y="84" transform="rotate(-4 360 84)">
-            SIRIPURAM MAIN RD
-          </text>
-          <text x="452" y="120" transform="rotate(88 452 120)">
-            MVP COLONY
-          </text>
-          <text x="168" y="70" transform="rotate(88 168 70)">
-            RESAPUVANIPALEM
-          </text>
-          <text x="200" y="246" transform="rotate(-14 200 246)">
-            IT SEZ ROAD
-          </text>
-        </g>
-      </svg>
-
-      {/* Floating location card */}
-      <div className="absolute left-3 top-3 w-[210px] max-w-[calc(100%-1.5rem)] rounded-[10px] border border-black/5 bg-white px-3 py-2.5 shadow-[0_8px_24px_rgba(17,24,39,0.12)]">
+      {/* Floating location card matching screenshot */}
+      <div className="pointer-events-auto absolute left-3 top-3 z-10 w-[215px] max-w-[calc(100%-1.5rem)] rounded-[10px] border border-black/5 bg-white px-3 py-2.5 shadow-[0_8px_24px_rgba(17,24,39,0.14)]">
         <div className="flex items-start gap-2">
           <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#E6F4EF] text-[#036246]">
             <MapPin className="h-3.5 w-3.5" />
@@ -133,13 +60,14 @@ function MapPreview() {
             <p className="truncate text-[11px] font-bold text-[#111827]">
               IT Incubation Centre
             </p>
-            <p className="mt-0.5 line-clamp-2 text-[9px] leading-[1.4] text-[#6B7280]">
+            <p className="mt-0.5 truncate text-[9px] leading-[1.4] text-[#6B7280]">
               IT Incubation Centre, Sunrise Start...
             </p>
           </div>
         </div>
+
         <a
-          href="https://maps.google.com/?q=IT+Incubation+Centre+Visakhapatnam"
+          href={MAPS_EXTERNAL_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#F5C518] py-1 pl-2.5 pr-1 text-[9px] font-bold text-[#111827] transition hover:bg-[#EFBB10]"
@@ -160,20 +88,6 @@ function MapPreview() {
             </svg>
           </span>
         </a>
-      </div>
-
-      {/* Red centre marker */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <span className="absolute inset-0 -m-4 animate-pulse rounded-full bg-[#E5484D]/20" />
-        <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[#E5484D] text-white shadow-[0_8px_20px_rgba(229,72,77,0.45)] ring-4 ring-white/70">
-          <MapPin className="h-4 w-4" />
-        </span>
-        <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#E5484D]" />
-      </div>
-
-      {/* City label */}
-      <div className="absolute bottom-3 left-3 rounded-[6px] bg-white/90 px-2 py-1 text-[9px] font-semibold text-[#4B5563] shadow-sm backdrop-blur">
-        Visakhapatnam, Andhra Pradesh
       </div>
     </div>
   );

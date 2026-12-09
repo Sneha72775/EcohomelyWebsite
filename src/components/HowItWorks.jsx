@@ -17,7 +17,7 @@ const stepsData = [
     title: "View Professionals",
     description: "Compare verified profiles, experience and reviews.",
     cardClassName:
-      "rounded-[16px] sm:rounded-tl-none sm:rounded-bl-none sm:rounded-br-none border-[1.5px] border-[#E6E6E6] bg-[#FAFAFA] text-[#111827]",
+      "rounded-[16px] sm:rounded-tl-none sm:rounded-bl-none sm:rounded-br-none border-[1.5px] border-[#E6E6E6] bg-white text-[#111827]",
     numberClassName: "font-semibold text-[#6B7280]",
     descriptionClassName: "text-[#6B7280]",
   },
@@ -26,7 +26,7 @@ const stepsData = [
     title: "Chat or Call",
     description: "Talk directly in the app your number stays private.",
     cardClassName:
-      "rounded-[16px] sm:rounded-tr-none sm:rounded-tl-none sm:rounded-br-none border-[1.5px] border-[#E6E6E6] bg-[#FAFAFA] text-[#111827]",
+      "rounded-[16px] sm:rounded-tr-none sm:rounded-tl-none sm:rounded-br-none border-[1.5px] border-[#E6E6E6] bg-white text-[#111827]",
     numberClassName: "font-semibold text-[#6B7280]",
     descriptionClassName: "text-[#6B7280]",
   },
@@ -35,7 +35,7 @@ const stepsData = [
     title: "Get it done & Rate",
     description: "The work gets done, and your rating helps the next family.",
     cardClassName:
-      "rounded-[16px] sm:rounded-tl-none sm:rounded-tr-none sm:rounded-bl-none border-[1.5px] border-[#E6E6E6] bg-[#FAFAFA] text-[#111827]",
+      "rounded-[16px] sm:rounded-tl-none sm:rounded-tr-none sm:rounded-bl-none border-[1.5px] border-[#E6E6E6] bg-white text-[#111827]",
     numberClassName: "font-semibold text-[#6B7280]",
     descriptionClassName: "text-[#6B7280]",
   },
@@ -43,9 +43,12 @@ const stepsData = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="w-full bg-white py-14 lg:py-20">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+    <section
+      id="how-it-works"
+      className="relative w-full bg-white py-14 lg:py-20"
+    >
+      <div className="relative z-10 mx-auto w-full max-w-[1192px] rounded-[10px] bg-[linear-gradient(180deg,#FFFFFF_0%,#F4F9F6_100%)] px-4 py-10 sm:px-8 lg:px-14 lg:py-14 min-[1440px]:h-[662px]">
+        <div className="flex h-full flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           {/* Left: eyebrow, title, supporting copy and team photo */}
           <div className="flex max-w-full flex-col">
             <div className="inline-flex h-[31px] w-[161px] items-center gap-[8px] opacity-100">

@@ -77,7 +77,7 @@ function NavPill({ active, onClick, children, subtle = false, className = "" }) 
 
 export default function LegalPage() {
   const [activeTab, setActiveTab] = useState("privacy");
-  const [activeSection, setActiveSection] = useState(privacySections[0].id);
+  const [activeSection, setActiveSection] = useState(null);
   const isScrollingRef = useRef(false);
   const scrollTimerRef = useRef(null);
 
@@ -94,14 +94,15 @@ export default function LegalPage() {
 
     scrollTimerRef.current = window.setTimeout(() => {
       isScrollingRef.current = false;
-      // Native smooth scrolling may finish slightly after the timer; settle
-      // the highlight on the section that was clicked.
       setActiveSection(id);
     }, 600);
   };
 
   useEffect(() => {
-    if (activeTab !== "privacy") return undefined;
+    if (activeTab !== "privacy") {
+      setActiveSection(null);
+      return undefined;
+    }
 
     const sections = privacySections
       .map((section) => document.getElementById(section.id))
@@ -109,13 +110,10 @@ export default function LegalPage() {
 
     if (sections.length === 0) return undefined;
 
-    // Update the active sub-anchor from the scroll position. This also covers
-    // short sections where an IntersectionObserver root margin would leave no
-    // row inside the observation band.
     const updateFromScroll = () => {
       if (isScrollingRef.current) return;
       const probe = window.innerHeight * 0.3;
-      let current = sections[0].id;
+      let current = null;
       for (const section of sections) {
         if (section.getBoundingClientRect().top <= probe) {
           current = section.id;
@@ -130,7 +128,6 @@ export default function LegalPage() {
       frame = window.requestAnimationFrame(updateFromScroll);
     };
 
-    updateFromScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -142,6 +139,9 @@ export default function LegalPage() {
 
   useEffect(() => () => window.clearTimeout(scrollTimerRef.current), []);
 
+  const isPrivacyActive = activeTab === "privacy" && activeSection === null;
+  const isTermsActive = activeTab === "terms" && activeSection === null;
+
   return (
     <div
       className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#111827]"
@@ -152,258 +152,262 @@ export default function LegalPage() {
       {/* Legal hero */}
       <SectionFrame>
         <section className="w-full bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:px-14">
-          <div
-            className="relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-[22px] px-6 py-14 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:min-h-[420px] lg:rounded-[28px] lg:px-16"
-            style={{
-              backgroundColor: "#045D43",
-              backgroundImage: `
-                radial-gradient(ellipse 56% 64% at 50% 52%, rgba(196, 214, 58, 0.44) 0%, rgba(105, 168, 56, 0.24) 42%, rgba(4, 93, 67, 0) 76%),
-                linear-gradient(135deg, #034E38 0%, #05694B 52%, #024430 100%)
-              `,
-            }}
-          >
-            <HeroPatternOverlay />
+          <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:px-14">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-10 h-72 w-72 rounded-full border border-white/10"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
+              className="relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-[22px] px-6 py-14 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:min-h-[420px] lg:rounded-[28px] lg:px-16"
               style={{
-                background:
-                  "radial-gradient(circle at 50% 54%, rgba(255, 246, 41, 0.18) 0%, rgba(255, 246, 41, 0) 62%)",
+                backgroundColor: "#045D43",
+                backgroundImage: `
+                  radial-gradient(ellipse 56% 64% at 50% 52%, rgba(196, 214, 58, 0.44) 0%, rgba(105, 168, 56, 0.24) 42%, rgba(4, 93, 67, 0) 76%),
+                  linear-gradient(135deg, #034E38 0%, #05694B 52%, #024430 100%)
+                `,
               }}
-            />
-
-            <div className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center">
-              <p className="text-xs font-semibold tracking-wide text-[#D9E85C] sm:text-sm">
-                <Link to="/" className="transition-colors hover:text-[#eef58f]">
-                  Footer
-                </Link>
-                <span className="mx-2 text-[#D9E85C]/80">/</span>
-                <span>Legal</span>
-              </p>
-
-              <h1
-                className="mt-5 uppercase text-white text-[28px] sm:text-[36px] lg:text-[52px] leading-[34px] sm:leading-[44px] lg:leading-[62px]"
+            >
+              <HeroPatternOverlay />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -left-10 h-72 w-72 rounded-full border border-white/10"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
                 style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontWeight: 700,
-                  letterSpacing: "0%",
-                  textAlign: "center",
-                  textTransform: "uppercase",
-                  textDecoration: "underline",
-                  textDecorationStyle: "solid",
-                  textDecorationOffset: "0%",
-                  textDecorationThickness: "0%",
-                  textDecorationSkipInk: "auto",
+                  background:
+                    "radial-gradient(circle at 50% 54%, rgba(255, 246, 41, 0.18) 0%, rgba(255, 246, 41, 0) 62%)",
                 }}
-              >
-                <span className="inline-block border-b-2 border-white/90 pb-2">
-                  Privacy Policy &amp; Terms
-                </span>
-              </h1>
+              />
 
-              <p className="mt-5 max-w-[520px] text-sm leading-relaxed text-[#E2F1E8] sm:text-base">
-                Plain, readable legal pages. Final text comes from the
-                Ecohomely legal team.
-              </p>
+              <div className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center">
+                <p className="text-xs font-semibold tracking-wide text-[#D9E85C] sm:text-sm">
+                  <Link to="/" className="transition-colors hover:text-[#eef58f]">
+                    Footer
+                  </Link>
+                  <span className="mx-2 text-[#D9E85C]/80">/</span>
+                  <span>Legal</span>
+                </p>
 
-              <p className="mt-5 text-xs font-medium text-[#D7E8C6] sm:text-sm">
-                Last updated: 11/28/2026
-              </p>
+                <h1
+                  className="mt-5 uppercase text-white text-[28px] sm:text-[36px] lg:text-[52px] leading-[34px] sm:leading-[44px] lg:leading-[62px]"
+                  style={{
+                    fontFamily: "'Plus Jakarta Sans', sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0%",
+                    textAlign: "center",
+                    textTransform: "uppercase",
+                    textDecoration: "underline",
+                    textDecorationStyle: "solid",
+                    textDecorationOffset: "0%",
+                    textDecorationThickness: "0%",
+                    textDecorationSkipInk: "auto",
+                  }}
+                >
+                  <span className="inline-block border-b-2 border-white/90 pb-2">
+                    Privacy Policy &amp; Terms
+                  </span>
+                </h1>
+
+                <p className="mt-5 max-w-[520px] text-sm leading-relaxed text-[#E2F1E8] sm:text-base">
+                  Plain, readable legal pages. Final text comes from the
+                  Ecohomely legal team.
+                </p>
+
+                <p className="mt-5 text-xs font-medium text-[#D7E8C6] sm:text-sm">
+                  Last updated: 11/28/2026
+                </p>
+              </div>
             </div>
           </div>
-        </div>
         </section>
       </SectionFrame>
 
       {/* Main legal content */}
       <SectionFrame>
         <main className="w-full bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Sidebar / mobile tabs */}
-            <aside className="lg:col-span-4">
-              <div className="lg:sticky lg:top-24">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
-                  Legal documents
-                </p>
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+              {/* Sidebar / mobile tabs */}
+              <aside className="lg:col-span-4">
+                <div className="lg:sticky lg:top-24">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
+                    Legal documents
+                  </p>
 
-                {/* Mobile: horizontal scrollable pills */}
-                <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
-                  <NavPill
-                    active={activeTab === "privacy"}
-                    onClick={() => {
-                      setActiveTab("privacy");
-                      setActiveSection(privacySections[0].id);
-                    }}
-                    className="lg:w-full"
-                  >
-                    Privacy Policy
-                  </NavPill>
-                  <NavPill
-                    active={activeTab === "terms"}
-                    onClick={() => setActiveTab("terms")}
-                    className="lg:w-full"
-                  >
-                    Terms of Service
-                  </NavPill>
+                  {/* Mobile: horizontal scrollable pills */}
+                  <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
+                    <NavPill
+                      active={isPrivacyActive}
+                      onClick={() => {
+                        setActiveTab("privacy");
+                        setActiveSection(null);
+                      }}
+                      className="lg:w-full"
+                    >
+                      Privacy Policy
+                    </NavPill>
+                    <NavPill
+                      active={isTermsActive}
+                      onClick={() => {
+                        setActiveTab("terms");
+                        setActiveSection(null);
+                      }}
+                      className="lg:w-full"
+                    >
+                      Terms of Service
+                    </NavPill>
 
-                  {/* Sub-items: visible as pills on mobile only when privacy tab active */}
-                  {activeTab === "privacy" &&
-                    privacySections.map((item) => (
-                      <NavPill
-                        key={item.id}
-                        active={activeSection === item.id}
-                        subtle
-                        onClick={() => scrollToSection(item.id)}
-                        className="lg:hidden"
-                      >
-                        {item.navLabel}
-                      </NavPill>
-                    ))}
-                </div>
-
-                {/* Desktop sub-items */}
-                {activeTab === "privacy" && (
-                  <div className="mt-2 hidden space-y-2 lg:block">
-                    {privacySections.map((item) => (
-                      <NavPill
-                        key={item.id}
-                        active={activeSection === item.id}
-                        subtle
-                        onClick={() => scrollToSection(item.id)}
-                        className="w-full"
-                      >
-                        {item.navLabel}
-                      </NavPill>
-                    ))}
+                    {/* Sub-items: visible as pills on mobile only when privacy tab active */}
+                    {activeTab === "privacy" &&
+                      privacySections.map((item) => (
+                        <NavPill
+                          key={item.id}
+                          active={activeSection === item.id}
+                          subtle
+                          onClick={() => scrollToSection(item.id)}
+                          className="lg:hidden"
+                        >
+                          {item.navLabel}
+                        </NavPill>
+                      ))}
                   </div>
+
+                  {/* Desktop sub-items */}
+                  {activeTab === "privacy" && (
+                    <div className="mt-2 hidden space-y-2 lg:block">
+                      {privacySections.map((item) => (
+                        <NavPill
+                          key={item.id}
+                          active={activeSection === item.id}
+                          subtle
+                          onClick={() => scrollToSection(item.id)}
+                          className="w-full"
+                        >
+                          {item.navLabel}
+                        </NavPill>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </aside>
+
+              {/* Document body */}
+              <div className="min-w-0 lg:col-span-8">
+                {activeTab === "privacy" ? (
+                  <article aria-labelledby="privacy-policy-title">
+                    <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#11693E]">
+                      Legal
+                    </p>
+                    <h2
+                      id="privacy-policy-title"
+                      className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl"
+                    >
+                      Privacy Policy
+                    </h2>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-[15px]">
+                      This page explains how Ecohomely collects, uses, and
+                      protects your information when you use our website and app
+                      to book trusted home services.
+                    </p>
+
+                    <div className="mt-10 space-y-10">
+                      {privacySections.map((item, index) => (
+                        <section
+                          key={item.id}
+                          id={item.id}
+                          className="scroll-mt-28 border-b border-gray-100 pb-10 last:border-b-0 last:pb-0"
+                        >
+                          <div className="flex items-start gap-4">
+                            <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEF7F2] text-xs font-semibold text-[#11693E]">
+                              {index + 1}
+                            </span>
+                            <div>
+                              <h3 className="text-base font-semibold text-gray-900 sm:text-lg">
+                                {item.title}
+                              </h3>
+                              <p className="mt-3 text-sm leading-7 text-gray-600 sm:text-[15px]">
+                                {item.id === "contact-questions" ? (
+                                  <>
+                                    Questions about privacy? Email{" "}
+                                    <a
+                                      href="mailto:privacy@ecohomely.com"
+                                      className="font-medium text-[#11693E] underline decoration-[#11693E]/30 underline-offset-4 hover:decoration-[#11693E]"
+                                    >
+                                      privacy@ecohomely.com
+                                    </a>{" "}
+                                    or write to Ecohomely Legal Team,
+                                    Visakhapatnam, Andhra Pradesh 530048.
+                                  </>
+                                ) : (
+                                  item.body
+                                )}
+                              </p>
+                            </div>
+                          </div>
+                        </section>
+                      ))}
+                    </div>
+                  </article>
+                ) : (
+                  <article aria-labelledby="terms-title">
+                    <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#11693E]">
+                      Legal
+                    </p>
+                    <h2
+                      id="terms-title"
+                      className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl"
+                    >
+                      Terms of Service
+                    </h2>
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-[15px]">
+                      These terms outline the basic rules for using Ecohomely.
+                      The full legal version will be provided by the Ecohomely
+                      legal team.
+                    </p>
+
+                    <div className="mt-10 space-y-10">
+                      {termsSections.map((item, index) => (
+                        <section
+                          key={item.id}
+                          className="border-b border-gray-100 pb-10 last:border-b-0 last:pb-0"
+                        >
+                          <div className="flex items-start gap-4">
+                            <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEF7F2] text-xs font-semibold text-[#11693E]">
+                              {index + 1}
+                            </span>
+                            <div>
+                              <h3 className="text-base font-semibold text-gray-900 sm:text-lg">
+                                {item.title}
+                              </h3>
+                              <p className="mt-3 text-sm leading-7 text-gray-600 sm:text-[15px]">
+                                {item.id === "terms-contact" ? (
+                                  <>
+                                    For questions about these terms, contact{" "}
+                                    <a
+                                      href="mailto:support@ecohomely.com"
+                                      className="font-medium text-[#11693E] underline decoration-[#11693E]/30 underline-offset-4 hover:decoration-[#11693E]"
+                                    >
+                                      support@ecohomely.com
+                                    </a>{" "}
+                                    or write to Ecohomely Legal Team,
+                                    Visakhapatnam, Andhra Pradesh 530048.
+                                  </>
+                                ) : (
+                                  item.body
+                                )}
+                              </p>
+                            </div>
+                          </div>
+                        </section>
+                      ))}
+                    </div>
+                  </article>
                 )}
               </div>
-            </aside>
-
-            {/* Document body */}
-            <div className="min-w-0 lg:col-span-8">
-              {activeTab === "privacy" ? (
-                <article aria-labelledby="privacy-policy-title">
-                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#11693E]">
-                    Legal
-                  </p>
-                  <h2
-                    id="privacy-policy-title"
-                    className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl"
-                  >
-                    Privacy Policy
-                  </h2>
-                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-[15px]">
-                    This page explains how Ecohomely collects, uses, and protects
-                    your information when you use our website and app to book
-                    trusted home services.
-                  </p>
-
-                  <div className="mt-10 space-y-10">
-                    {privacySections.map((item, index) => (
-                      <section
-                        key={item.id}
-                        id={item.id}
-                        className="scroll-mt-28 border-b border-gray-100 pb-10 last:border-b-0 last:pb-0"
-                      >
-                        <div className="flex items-start gap-4">
-                          <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEF7F2] text-xs font-semibold text-[#11693E]">
-                            {index + 1}
-                          </span>
-                          <div>
-                            <h3 className="text-base font-semibold text-gray-900 sm:text-lg">
-                              {item.title}
-                            </h3>
-                            <p className="mt-3 text-sm leading-7 text-gray-600 sm:text-[15px]">
-                              {item.id === "contact-questions" ? (
-                                <>
-                                  Questions about privacy? Email{" "}
-                                  <a
-                                    href="mailto:privacy@ecohomely.com"
-                                    className="font-medium text-[#11693E] underline decoration-[#11693E]/30 underline-offset-4 hover:decoration-[#11693E]"
-                                  >
-                                    privacy@ecohomely.com
-                                  </a>{" "}
-                                  or write to Ecohomely Legal Team, Visakhapatnam,
-                                  Andhra Pradesh 530048.
-                                </>
-                              ) : (
-                                item.body
-                              )}
-                            </p>
-                          </div>
-                        </div>
-                      </section>
-                    ))}
-                  </div>
-                </article>
-              ) : (
-                <article aria-labelledby="terms-title">
-                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#11693E]">
-                    Legal
-                  </p>
-                  <h2
-                    id="terms-title"
-                    className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl"
-                  >
-                    Terms of Service
-                  </h2>
-                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-[15px]">
-                    These terms outline the basic rules for using Ecohomely. The
-                    full legal version will be provided by the Ecohomely legal team.
-                  </p>
-
-                  <div className="mt-10 space-y-10">
-                    {termsSections.map((item, index) => (
-                      <section
-                        key={item.id}
-                        className="border-b border-gray-100 pb-10 last:border-b-0 last:pb-0"
-                      >
-                        <div className="flex items-start gap-4">
-                          <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEF7F2] text-xs font-semibold text-[#11693E]">
-                            {index + 1}
-                          </span>
-                          <div>
-                            <h3 className="text-base font-semibold text-gray-900 sm:text-lg">
-                              {item.title}
-                            </h3>
-                            <p className="mt-3 text-sm leading-7 text-gray-600 sm:text-[15px]">
-                              {item.id === "terms-contact" ? (
-                                <>
-                                  For questions about these terms, contact{" "}
-                                  <a
-                                    href="mailto:support@ecohomely.com"
-                                    className="font-medium text-[#11693E] underline decoration-[#11693E]/30 underline-offset-4 hover:decoration-[#11693E]"
-                                  >
-                                    support@ecohomely.com
-                                  </a>{" "}
-                                  or write to Ecohomely Legal Team, Visakhapatnam,
-                                  Andhra Pradesh 530048.
-                                </>
-                              ) : (
-                                item.body
-                              )}
-                            </p>
-                          </div>
-                        </div>
-                      </section>
-                    ))}
-                  </div>
-                </article>
-              )}
             </div>
           </div>
-        </div>
         </main>
       </SectionFrame>
 
