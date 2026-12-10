@@ -427,7 +427,7 @@ export default function BlogDetailsPage() {
       <SectionFrame>
         <YourNeedsYourChoiceBanner flush />
       </SectionFrame>
-      <Footer showTopBadge={false} />
+      <Footer showTopBadge={false} className="mt-8 lg:mt-12" />
     </div>
   );
 }

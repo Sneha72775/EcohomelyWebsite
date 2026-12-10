@@ -850,7 +850,7 @@ export default function InstantServicesPage({
         <YourNeedsYourChoiceBanner flush />
       </SectionFrame>
 
-      <Footer />
+      <Footer className="mt-8 lg:mt-12" />
     </div>
   );
 }

@@ -167,7 +167,7 @@ const linkClass =
 /* Footer                                                              */
 /* ------------------------------------------------------------------ */
 
-export default function Footer({ showTopBadge }) {
+export default function Footer({ showTopBadge, className = "" }) {
   const { pathname } = useLocation();
   const shouldShowTopBadge = showTopBadge ?? pathname === "/";
   const lockupRef = useRef(null);
@@ -202,7 +202,7 @@ export default function Footer({ showTopBadge }) {
   }, []);
 
   return (
-    <footer className="relative w-full overflow-x-clip bg-[#036246] pb-5 pt-8 text-white lg:h-[636px] lg:pb-8 lg:pt-10">
+    <footer className={`relative w-full overflow-x-clip bg-[#036246] pb-5 pt-8 text-white lg:h-[636px] lg:pb-8 lg:pt-10 ${className}`}>
       {/* Overlapping scroll-to-top badge */}
       {shouldShowTopBadge && (
         <button

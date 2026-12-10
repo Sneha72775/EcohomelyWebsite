@@ -295,7 +295,7 @@ export default function ComingSoonPage() {
         </SectionFrame>
       </main>
 
-      <Footer showTopBadge={false} />
+      <Footer showTopBadge={false} className="mt-8 lg:mt-12" />
     </div>
   );
 }
