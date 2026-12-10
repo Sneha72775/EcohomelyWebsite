@@ -1,207 +1,162 @@
-import { useEffect, useId, useRef } from "react";
-import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { useEffect } from "react";
 
 /* ------------------------------------------------------------------ */
-/* Store icons (kept local so the popup has no extra dependencies)     */
+/* OpenAppPopup                                                        */
+/* "Open Ecohomely App" store-choice popup (Figma: Popup_Customer /    */
+/* Popup_Professional). Blurs the page behind it and shows a frosted   */
+/* glass card with a role chip, title, and two store buttons.          */
+/*                                                                     */
+/* Usage:                                                              */
+/*   const [popup, setPopup] = useState(null); // "Customer" | ...     */
+/*   <button onClick={() => setPopup("Customer")}>Download App</button>*/
+/*   <OpenAppPopup                                                     */
+/*     open={!!popup}                                                  */
+/*     audience={popup}                                                */
+/*     onClose={() => setPopup(null)}                                  */
+/*   />                                                                */
 /* ------------------------------------------------------------------ */
 
-function GooglePlayIcon({ className = "h-5 w-5" }) {
+function ArrowCircle({ className = "" }) {
   return (
-    <svg
-      className={`shrink-0 ${className}`}
-      viewBox="0 0 24 24"
+    <span
       aria-hidden="true"
+      className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${className}`}
     >
-      <path
-        fill="#4285F4"
-        d="M3.61 1.814 13.793 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.55.23-1.05.61-1.436z"
-      />
-      <path
-        fill="#34A853"
-        d="m14.854 13.058 2.927 2.927-11.66 6.647 8.733-9.574z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M18.889 12l-2.898 1.652-3.17-3.17 3.17-3.17 2.898 1.652c.83.473.83 2.563 0 3.036z"
-      />
-      <path
-        fill="#EA4335"
-        d="m6.121 1.565 11.66 6.647-2.927 2.927-8.733-9.574z"
-      />
-    </svg>
+      <svg
+        viewBox="0 0 24 24"
+        className="h-3.5 w-3.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </span>
   );
 }
 
-function AppleIcon({ className = "h-5 w-5" }) {
-  return (
-    <svg
-      className={`shrink-0 ${className}`}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M16.37 1.43c0 1.14-.49 2.2-1.27 3.01-.79.82-2.09 1.45-3.15 1.36-.14-1.1.43-2.26 1.2-3.05.86-.9 2.25-1.55 3.22-1.32Zm3.98 15.4c-.55 1.27-.82 1.84-1.53 2.96-.99 1.56-2.39 3.5-4.12 3.51-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33C-.72 15.13-.51 9.3 1.55 6.85c1.01-1.2 2.62-1.94 4.13-1.94 1.54 0 2.5.87 3.78.87 1.24 0 2-.87 3.78-.87 1.34 0 2.75.73 3.76 1.99-3.3 1.81-2.77 6.52.35 7.93Z" />
-    </svg>
-  );
-}
+const STORE_LINKS = {
+  Customer: {
+    play: "https://play.google.com/store/apps/details?id=com.ecohomely.customer",
+    appStore: "https://apps.apple.com/app/ecohomely-customer",
+  },
+  Professional: {
+    play: "https://play.google.com/store/apps/details?id=com.ecohomely.professional",
+    appStore: "https://apps.apple.com/app/ecohomely-professional",
+  },
+};
 
-/* ------------------------------------------------------------------ */
-/* Popup                                                               */
-/* ------------------------------------------------------------------ */
-
-const FOCUSABLE_SELECTOR =
-  'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-export default function Popup_Customer({
-  isOpen = false,
+export default function OpenAppPopup({
+  open,
   onClose,
-  onGooglePlayClick,
-  onAppStoreClick,
-  roleLabel = "Customer",
-  title = "Open Ecohomely App",
-  description = "We couldn’t detect your device or app. Choose your app store below to open Ecohomely.",
-  googlePlayLabel = "Open in Google Play",
-  appStoreLabel = "Open in App Store",
+  audience = "Customer",
+  playStoreUrl,
+  appStoreUrl,
 }) {
-  const cardRef = useRef(null);
-  const titleId = useId();
-  const descriptionId = useId();
+  const links = STORE_LINKS[audience] ?? STORE_LINKS.Customer;
+  const playHref = playStoreUrl ?? links.play;
+  const appStoreHref = appStoreUrl ?? links.appStore;
 
-  // Keep the latest onClose without re-running the dialog effect on every
-  // parent render (which would steal focus back to the card).
-  const onCloseRef = useRef(onClose);
+  // Close on Escape and lock page scroll while open
   useEffect(() => {
-    onCloseRef.current = onClose;
-  }, [onClose]);
+    if (!open) return undefined;
 
-  /* Escape to close + focus trap + scroll lock + focus restore */
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    const previousActiveElement = document.activeElement;
-    const card = cardRef.current;
-
-    // Move focus into the dialog so screen readers announce it first.
-    card?.focus({ preventScroll: true });
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onCloseRef.current?.();
-        return;
-      }
-
-      if (event.key !== "Tab" || !card) return;
-
-      const focusable = Array.from(
-        card.querySelectorAll(FOCUSABLE_SELECTOR),
-      ).filter((element) => element.offsetParent !== null);
-
-      if (focusable.length === 0) {
-        event.preventDefault();
-        card.focus({ preventScroll: true });
-        return;
-      }
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      const active = document.activeElement;
-
-      if (!card.contains(active)) {
-        event.preventDefault();
-        (event.shiftKey ? last : first).focus();
-      } else if (event.shiftKey && (active === first || active === card)) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && active === last) {
-        event.preventDefault();
-        first.focus();
-      }
+    const handleKey = (event) => {
+      if (event.key === "Escape") onClose?.();
     };
-
-    document.addEventListener("keydown", handleKeyDown);
-
     const previousOverflow = document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKey);
 
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
-      if (previousActiveElement instanceof HTMLElement) {
-        previousActiveElement.focus({ preventScroll: true });
-      }
+      document.removeEventListener("keydown", handleKey);
     };
-  }, [isOpen]);
+  }, [open, onClose]);
 
-  if (!isOpen) return null;
+  if (!open) return null;
 
-  const handleBackdropMouseDown = (event) => {
-    if (event.target === event.currentTarget) onClose?.();
-  };
-
-  return createPortal(
+  return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-[#052E22]/55 p-4 backdrop-blur-[6px] sm:p-6"
-      onMouseDown={handleBackdropMouseDown}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      role="presentation"
     >
+      {/* Blurred, slightly dimmed page behind the popup */}
       <div
-        ref={cardRef}
+        aria-hidden="true"
+        onClick={onClose}
+        className="absolute inset-0 bg-[#1F2A24]/25 backdrop-blur-[10px]"
+      />
+
+      {/* Frosted glass card */}
+      <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={descriptionId}
-        tabIndex={-1}
-        className="relative w-full max-w-[560px] rounded-[24px] bg-white px-6 py-8 shadow-[0_28px_80px_-24px_rgba(3,36,27,0.55)] outline-none sm:px-10 sm:py-10"
+        aria-labelledby="open-app-title"
+        className="relative w-full max-w-[614px] overflow-hidden rounded-[24px] border border-white/60 bg-[linear-gradient(135deg,rgba(255,255,255,0.78)_0%,rgba(236,244,240,0.72)_55%,rgba(224,236,230,0.7)_100%)] px-6 pb-8 pt-7 text-center shadow-[0_24px_60px_rgba(17,24,39,0.22)] backdrop-blur-xl sm:px-10 sm:pb-10 sm:pt-8"
       >
+        {/* Close button */}
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close dialog"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-[#6B7280] transition hover:bg-[#F3F4F6] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#036246] focus-visible:ring-offset-2 sm:right-5 sm:top-5"
+          aria-label="Close"
+          className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-white text-[#374151] shadow-sm transition hover:bg-[#F3F4F6] hover:text-[#111827] sm:right-5 sm:top-5"
         >
-          <X className="h-5 w-5" aria-hidden="true" />
+          <svg
+            viewBox="0 0 24 24"
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
         </button>
 
-        <span className="font-jakarta inline-flex items-center rounded-full bg-[#E6F4EC] px-3 py-1 text-xs font-semibold tracking-wide text-[#036246] ring-1 ring-inset ring-[#036246]/10">
-          {roleLabel}
+        {/* Audience chip */}
+        <span className="inline-flex items-center rounded-full border border-[#D1D5DB] bg-white/70 px-4 py-1 text-[13px] font-medium text-[#374151]">
+          {audience}
         </span>
 
         <h2
-          id={titleId}
-          className="font-jakarta mt-4 text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#111827] sm:text-[30px]"
+          id="open-app-title"
+          className="font-jakarta mt-4 text-[30px] font-semibold leading-tight tracking-[-0.02em] text-[#111827] sm:text-[40px]"
         >
-          {title}
+          Open Ecohomely App
         </h2>
 
-        <p
-          id={descriptionId}
-          className="font-jakarta mt-3 max-w-[420px] text-sm leading-relaxed text-[#4B5563] sm:text-[15px]"
-        >
-          {description}
+        <p className="mt-2 text-[14px] text-[#4B5563] sm:text-[16px]">
+          We couldn&rsquo;t detect your device. Choose your store:
         </p>
 
-        <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <button
-            type="button"
-            onClick={onGooglePlayClick}
-            className="font-jakarta flex h-12 items-center justify-center gap-2.5 rounded-xl bg-[#191919] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#036246] focus-visible:ring-offset-2"
+        {/* Store buttons */}
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-7 sm:flex-row sm:gap-4">
+          <a
+            href={playHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[56px] w-full items-center justify-center gap-3 rounded-full bg-[#111111] pl-6 pr-3 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:bg-black sm:w-auto"
           >
-            <GooglePlayIcon className="h-5 w-5" />
-            <span>{googlePlayLabel}</span>
-          </button>
+            <span>Open in Google Play</span>
+            <ArrowCircle className="bg-white text-[#111111]" />
+          </a>
 
-          <button
-            type="button"
-            onClick={onAppStoreClick}
-            className="font-jakarta flex h-12 items-center justify-center gap-2.5 rounded-xl bg-[#F5B800] px-4 text-sm font-semibold text-[#111827] shadow-sm transition hover:bg-[#E0A800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#036246] focus-visible:ring-offset-2"
+          <a
+            href={appStoreHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[56px] w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(180deg,#FDD835_0%,#FBC02D_100%)] pl-6 pr-3 text-[15px] font-semibold text-[#111827] shadow-[0_8px_20px_rgba(251,192,45,0.35)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto"
           >
-            <AppleIcon className="h-5 w-5" />
-            <span>{appStoreLabel}</span>
-          </button>
+            <span>Open in App Store</span>
+            <ArrowCircle className="bg-[#111827] text-white" />
+          </a>
         </div>
       </div>
-    </div>,
-    document.body,
+    </div>
   );
 }
