@@ -302,21 +302,21 @@ export default function Hero({
               />
 
               {/* Screen-locked overlay positioned relative to hand.png */}
-              <div className="absolute top-[11.5%] left-[44.7%] z-10 flex w-[47%] -translate-x-1/2 flex-col items-center">
-                <p className="w-full text-center text-[10px] font-bold leading-tight text-[#111827] sm:text-[10.5px]">
+              <div className="absolute top-[10%] left-[44.7%] z-10 flex w-[47%] -translate-x-1/2 flex-col items-center">
+                <p className="w-full text-center text-[10px] font-bold leading-tight text-[#111827] sm:text-[10.5px] lg:text-[10px]">
                   Download the App Now!
                 </p>
-                <p className="mt-0.5 mb-1.5 w-full text-center text-[7px] leading-[1.2] text-[#374151]">
+                <p className="mt-0.5 mb-1 w-full text-center text-[7px] leading-[1.2] text-[#374151]">
                   Scan the QR code with your phone camera free to download.
                 </p>
 
                 {/* Customer App Badge */}
-                <span className="font-jakarta mb-1.5 inline-block rounded bg-[#FACC15] px-2.5 py-0.5 text-center text-[13.5px] font-semibold leading-none text-[#111827]">
+                <span className="font-jakarta mb-1 inline-block rounded bg-[#FACC15] px-2.5 py-0.5 text-center text-[13.5px] font-semibold leading-none text-[#111827]">
                   Customer App
                 </span>
 
                 {/* QR Scanner Container */}
-                <div className="mb-2 aspect-square w-[92%] max-w-[146px] overflow-hidden rounded-[12px] bg-white p-1 [&_img]:h-full [&_img]:w-full [&_svg]:h-full [&_svg]:w-full">
+                <div className="mb-1.5 aspect-square w-[90%] max-w-[146px] overflow-hidden rounded-[12px] bg-white p-1 [&_img]:h-full [&_img]:w-full [&_svg]:h-full [&_svg]:w-full">
                   {qrCodeElement ?? (
                     <img
                       src={qrCodeImg}
@@ -331,7 +331,7 @@ export default function Hero({
                   <a
                     href={appStoreUrl}
                     aria-label="Download on the App Store"
-                    className="flex h-[42px] w-full items-center gap-2 rounded-[7.71px] border-[0.58px] border-white/20 bg-[#090D16] px-2.5 text-left text-white transition-colors hover:bg-[#181E2C]"
+                    className="flex h-[41px] w-full items-center gap-2 rounded-[7.71px] border-[0.58px] border-white/20 bg-[#090D16] px-2.5 text-left text-white transition-colors hover:bg-[#181E2C]"
                   >
                     <AppStoreIcon className="h-5 w-5" />
                     <span className="leading-none">
@@ -347,7 +347,7 @@ export default function Hero({
                   <a
                     href={playStoreUrl}
                     aria-label="Get it on Google Play"
-                    className="flex h-[40px] w-full items-center gap-2 rounded-[7.71px] border-[0.58px] border-white/20 bg-[#090D16] px-2.5 text-left text-white transition-colors hover:bg-[#181E2C]"
+                    className="flex h-[39px] w-full items-center gap-2 rounded-[7.71px] border-[0.58px] border-white/20 bg-[#090D16] px-2.5 text-left text-white transition-colors hover:bg-[#181E2C]"
                   >
                     <GooglePlayIcon className="h-5 w-5" />
                     <span className="leading-none">
