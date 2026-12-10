@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import SectionFrame from "../components/SectionFrame";
 import HeroPatternOverlay from "../components/HeroPatternOverlay.jsx";
 import ecohomelyIcon from "../assets/Eco.png";
 import liveTrackingIcon from "../assets/deliverytracking.svg";
@@ -216,12 +217,13 @@ export default function InstantServicesPage({
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111827]">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#111827]">
       <Navbar onDownloadClick={onDownloadClick} activeLabel="Services" />
 
-      {/* 1. Breadcrumb + Green Hero Banner (same background as other pages) */}
-      <section className="mx-auto max-w-[1192px] px-4 pt-5 sm:px-6 lg:px-0">
-        <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#064e36] via-[#036246] to-[#138a4b] px-6 py-10 text-center text-white shadow-sm sm:px-10 sm:py-14 lg:rounded-[28px] lg:px-12 lg:py-16">
+      <SectionFrame hero>
+        {/* 1. Breadcrumb + Green Hero Banner (same background as other pages) */}
+      <section className="mx-auto w-full max-w-[1440px] px-4 pt-5 sm:px-8 lg:px-14">
+        <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#064e36] via-[#036246] to-[#138a4b] px-6 py-10 text-center text-white shadow-sm sm:px-10 sm:py-14 lg:flex lg:h-full lg:flex-col lg:justify-center lg:rounded-[28px] lg:px-12 lg:py-16">
           <HeroPatternOverlay />
 
           <div
@@ -337,8 +339,10 @@ export default function InstantServicesPage({
           </div>
         </div>
       </section>
+      </SectionFrame>
 
-      {/* 2. How Instant Work — Six Steps + Comparison Cards */}
+      <SectionFrame>
+        {/* 2. How Instant Work — Six Steps + Comparison Cards */}
       <section
         id="how-it-works"
         className="mx-auto max-w-[1192px] px-4 py-14 sm:px-6 lg:px-0"
@@ -427,8 +431,10 @@ export default function InstantServicesPage({
           </div>
         </div>
       </section>
+      </SectionFrame>
 
-    {/* 3. Safety Section + 50% Half Upfront Banner */}
+      <SectionFrame>
+        {/* 3. Safety Section + 50% Half Upfront Banner */}
     {/* 3. Safety Section + 50% Half Upfront Banner */}
       <section
         id="safety"
@@ -535,7 +541,10 @@ export default function InstantServicesPage({
           </div>
         </div>
       </section>
-      {/* 4. What Can Be Instant? */}
+      </SectionFrame>
+
+      <SectionFrame>
+        {/* 4. What Can Be Instant? */}
       <section
         id="services"
         className="mx-auto max-w-[1192px] px-4 py-12 sm:px-6 lg:px-0"
@@ -665,8 +674,10 @@ export default function InstantServicesPage({
           </div>
         </div>
       </section>
+      </SectionFrame>
 
-      {/* 5. For Professionals Banner (phones + carousel) */}
+      <SectionFrame>
+        {/* 5. For Professionals Banner (phones + carousel) */}
       <section className="mx-auto max-w-[1192px] px-4 py-12 sm:px-6 lg:px-0">
         <div className="relative overflow-hidden rounded-[16px] border border-[#E5E7EB] bg-[#DCE8E2] px-6 pb-0 pt-8 text-[#111827] sm:px-10 lg:px-12 lg:pt-10">
           <img
@@ -735,8 +746,10 @@ export default function InstantServicesPage({
           </div>
         </div>
       </section>
+      </SectionFrame>
 
-      {/* 6. FAQ Accordion (circular image cluster like GotSomeQuestions) */}
+      <SectionFrame>
+        {/* 6. FAQ Accordion (circular image cluster like GotSomeQuestions) */}
       <section
         id="faq"
         className="mx-auto max-w-[1192px] px-4 py-12 sm:px-6 lg:px-0"
@@ -831,8 +844,12 @@ export default function InstantServicesPage({
           })}
         </div>
       </section>
+      </SectionFrame>
 
-      <YourNeedsYourChoiceBanner />
+      <SectionFrame>
+        <YourNeedsYourChoiceBanner flush />
+      </SectionFrame>
+
       <Footer />
     </div>
   );

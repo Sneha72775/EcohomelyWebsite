@@ -15,7 +15,7 @@ import YourNeedsYourChoiceBanner from "../YourNeedsYourChoiceBanner";
 export default function AppDownloadBanner(props) {
   return (
     <SectionFrame>
-      <YourNeedsYourChoiceBanner {...props} />
+      <YourNeedsYourChoiceBanner flush {...props} />
     </SectionFrame>
   );
 }

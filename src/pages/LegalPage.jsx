@@ -150,11 +150,11 @@ export default function LegalPage() {
       <Navbar downloadHref="#your-needs" />
 
       {/* Legal hero */}
-      <SectionFrame>
+      <SectionFrame hero>
         <section className="w-full bg-white">
-          <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:px-14">
+          <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:flex lg:h-full lg:flex-col lg:px-14">
             <div
-              className="relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-[22px] px-6 py-14 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:min-h-[420px] lg:rounded-[28px] lg:px-16"
+              className="relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-[22px] px-6 py-14 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:h-full lg:rounded-[28px] lg:px-16"
               style={{
                 backgroundColor: "#045D43",
                 backgroundImage: `
@@ -412,16 +412,10 @@ export default function LegalPage() {
       </SectionFrame>
 
       <SectionFrame>
-        <YourNeedsYourChoiceBanner />
+        <YourNeedsYourChoiceBanner flush />
       </SectionFrame>
 
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#036246]"
-        showInnerBorder={false}
-      >
-        <Footer showTopBadge={false} />
-      </SectionFrame>
+      <Footer showTopBadge={false} />
     </div>
   );
 }

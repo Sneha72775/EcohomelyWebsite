@@ -70,11 +70,11 @@ export default function ComingSoonPage() {
 
       <main>
         {/* ================= HERO BANNER ================= */}
-        <SectionFrame innerClassName="bg-[#F7F8F6]">
+        <SectionFrame hero innerClassName="bg-[#F7F8F6]">
           <section className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:px-14">
-            <div className="w-full">
+            <div className="h-full w-full">
               <div
-                className="relative flex flex-col items-center justify-center overflow-hidden rounded-[22px] lg:rounded-[28px] px-6 py-14 text-center text-white shadow-sm sm:px-10 sm:py-20"
+                className="relative flex flex-col items-center justify-center overflow-hidden rounded-[22px] lg:rounded-[28px] px-6 py-14 text-center text-white shadow-sm sm:px-10 sm:py-20 lg:h-full"
                 style={{
                   backgroundColor: "#045D43",
                   backgroundImage: `
@@ -291,17 +291,11 @@ export default function ComingSoonPage() {
             APP BANNER — framed green panel (reused component)
         ============================================================ */}
         <SectionFrame>
-          <YourNeedsYourChoiceBanner />
+          <YourNeedsYourChoiceBanner flush />
         </SectionFrame>
       </main>
 
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#036246]"
-        showInnerBorder={false}
-      >
-        <Footer showTopBadge={false} />
-      </SectionFrame>
+      <Footer showTopBadge={false} />
     </div>
   );
 }

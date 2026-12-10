@@ -1,6 +1,6 @@
 import Navbar from "../components/Navbar.jsx";
 import SectionFrame from "../components/SectionFrame.jsx";
-import AboutHero from "../components/about/AboutHero.jsx";
+import AboutHero, { AboutGallery } from "../components/about/AboutHero.jsx";
 import AboutStorySection from "../components/about/AboutStorySection.jsx";
 import AboutImpactSection from "../components/about/AboutImpactSection.jsx";
 import AboutValuesSection from "../components/about/AboutValuesSection.jsx";
@@ -14,8 +14,11 @@ export default function AboutUs() {
       <Navbar activeHref="/about" downloadHref="#your-needs" />
 
       <main>
-        <SectionFrame>
+        <SectionFrame hero>
           <AboutHero />
+        </SectionFrame>
+        <SectionFrame>
+          <AboutGallery />
         </SectionFrame>
         <SectionFrame>
           <AboutStorySection />
@@ -30,17 +33,11 @@ export default function AboutUs() {
           <GotSomeQuestions />
         </SectionFrame>
         <SectionFrame>
-          <YourNeedsYourChoiceBanner />
+          <YourNeedsYourChoiceBanner flush />
         </SectionFrame>
       </main>
 
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#036246]"
-        showInnerBorder={false}
-      >
-        <Footer showTopBadge={false} />
-      </SectionFrame>
+      <Footer showTopBadge={false} />
     </div>
   );
 }

@@ -87,6 +87,88 @@ function GooglePlayIcon({ className = "h-5 w-5" }) {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Section frame (same as How it Works):                               */
+/* white tiles with 10px rounded corners, 6px light-grey gutters,      */
+/* 7px circles at the top corners only (start of the component).      */
+/* Content tile: 1367px wide,                                          */
+/* at least 636px tall on large screens.                               */
+/* ------------------------------------------------------------------ */
+
+const GUTTER = 6; // px between tiles
+const HALF = GUTTER / 2;
+
+/* 7 x 7 circle where two gutters cross */
+function CornerCircle({ style }) {
+  return (
+    <span
+      aria-hidden="true"
+      style={style}
+      className="pointer-events-none absolute z-[3] box-border h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-[#E8F0EE] shadow-[0_0_0_1.5px_#C8DCD6,0_0_4px_2px_rgba(200,220,214,0.45)]"
+    />
+  );
+}
+
+/* Green glow inside the gutters around one corner of the content tile.
+   x: "left" | "right", y: "top" | "bottom" */
+function CornerGlow({ x, y }) {
+  const xEdge = x === "left" ? { left: -HALF } : { left: `calc(100% + ${HALF}px)` };
+  const yEdge = y === "top" ? { top: -HALF } : { top: `calc(100% + ${HALF}px)` };
+
+  return (
+    <>
+      {/* horizontal glow along the gutter, centered on the corner */}
+      <span
+        aria-hidden="true"
+        style={{ ...xEdge, ...yEdge, height: GUTTER, width: 120 }}
+        className="pointer-events-none absolute z-[1] -translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(to_right,transparent,#F1F5F4_30%,#E4EEEB_50%,#F1F5F4_70%,transparent)]"
+      />
+      {/* vertical glow along the side gutter, fading away from the corner */}
+      <span
+        aria-hidden="true"
+        style={{
+          ...xEdge,
+          width: GUTTER,
+          height: 40,
+          ...(y === "top" ? { top: -HALF } : { top: `calc(100% + ${HALF}px - 40px)` }),
+        }}
+        className={`pointer-events-none absolute z-[1] -translate-x-1/2 ${
+          y === "top"
+            ? "bg-gradient-to-b from-[#DCE8E4] to-transparent"
+            : "bg-gradient-to-t from-[#DCE8E4] to-transparent"
+        }`}
+      />
+      <CornerCircle style={{ ...xEdge, ...yEdge }} />
+    </>
+  );
+}
+
+function HeroFrame({ children, innerClassName = "" }) {
+  const tile = "rounded-[10px] bg-white";
+
+  return (
+    <div
+      style={{ paddingTop: HALF, paddingBottom: HALF, columnGap: GUTTER }}
+      className="relative grid w-full grid-cols-[minmax(12px,1fr)_minmax(0,1339px)_minmax(12px,1fr)] overflow-x-clip bg-[#FBFBFB]"
+    >
+      {/* left margin tile */}
+      <div aria-hidden="true" className={tile} />
+
+      {/* content tile */}
+      <div className={`relative ${tile}`}>
+        {/* Circles only at the start (top corners) of the Hero */}
+        <CornerGlow x="left" y="top" />
+        <CornerGlow x="right" y="top" />
+
+        <div className={`relative z-[2] ${innerClassName}`}>{children}</div>
+      </div>
+
+      {/* right margin tile */}
+      <div aria-hidden="true" className={tile} />
+    </div>
+  );
+}
+
 export default function Hero({
   onDownloadClick,
   onExploreClick,
@@ -104,18 +186,15 @@ export default function Hero({
     "font-jakarta whitespace-nowrap text-[28px] font-extrabold uppercase leading-[1.05] tracking-[-0.03em] text-white sm:text-[42px] md:text-[50px] lg:text-[50px] xl:text-[68px] 2xl:text-[78px]";
 
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="w-full py-6 md:py-8"
-    >
+    <section aria-labelledby="hero-heading" className="w-full">
       <h1 id="hero-heading" className="sr-only">
         Ecohomely — your needs, your choice
       </h1>
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
+      <HeroFrame innerClassName="px-3 py-4 sm:px-5 sm:py-5 lg:flex lg:h-[508px] lg:items-stretch lg:px-6 lg:py-6">
+        <div className="grid w-full grid-cols-1 items-stretch gap-5 lg:h-full lg:grid-cols-12 lg:gap-4">
           {/* Left: main green hero banner */}
-          <div className="relative flex min-h-[460px] flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0c6832] via-[#15803d] to-[#1aa34a] p-5 text-white sm:p-8 lg:col-span-8 lg:min-h-[500px] lg:rounded-[28px] lg:p-10 xl:col-span-9 xl:px-[42px]">
+          <div className="relative flex min-h-[460px] flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0c6832] via-[#15803d] to-[#1aa34a] p-5 text-white sm:p-8 lg:col-span-8 lg:min-h-0 lg:rounded-[28px] lg:p-10 xl:col-span-9 xl:px-[42px]">
             <HeroPatternOverlay />
             <div
               aria-hidden="true"
@@ -215,7 +294,7 @@ export default function Hero({
             </h2>
 
             {/* Self-sizing phone wrapper so overlay percentages track the actual image bounds */}
-            <div className="relative mx-auto mt-auto w-full max-w-[360px]">
+            <div className="relative mx-auto mt-auto w-full max-w-[360px] lg:max-w-[250px] xl:max-w-[256px]">
               <img
                 src={handPhoneImg}
                 alt="Hand holding mobile phone"
@@ -285,7 +364,7 @@ export default function Hero({
             </div>
           </div>
         </div>
-      </div>
+      </HeroFrame>
     </section>
   );
 }

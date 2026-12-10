@@ -3,7 +3,7 @@ import {
   Mail,
   MapPin,
   Clock,
-  MessageSquare,
+  Bot,
   X,
   Send,
   CheckCircle2,
@@ -363,122 +363,124 @@ export default function ContactUs({ iconSrc = ecohomelyIcon }) {
                 </div>
               </div>
 
-              {/* Map + floating WhatsApp / Chat stack */}
+              {/* Map */}
               <div className="relative w-full">
                 <MapPreview />
-
-                <div className="absolute -right-2 bottom-2 z-20 flex flex-col items-end gap-2.5 sm:-right-5">
-                  {/* Live chat popover */}
-                  {chatOpen && (
-                    <div className="mb-2 w-[300px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[16px] border border-[#E5E7EB] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.16)] sm:w-[320px]">
-                      <div className="flex items-center gap-2.5 bg-[#036246] px-3.5 py-3 text-white">
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/15">
-                          {!iconFailed && iconSrc ? (
-                            <img
-                              src={iconSrc}
-                              alt=""
-                              aria-hidden="true"
-                              onError={() => setIconFailed(true)}
-                              className="site-logo object-contain brightness-0 invert"
-                            />
-                          ) : (
-                            <span className="text-[11px] font-black">e</span>
-                          )}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[12.5px] font-bold leading-tight">
-                            Ecohomely Support
-                          </p>
-                          <p className="text-[10px] leading-tight text-white/80">
-                            Online • Replies in minutes
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setChatOpen(false)}
-                          aria-label="Close live chat"
-                          className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
-                        >
-                          <X className="h-4 w-4" />
-                        </button>
-                      </div>
-
-                      <div
-                        ref={threadRef}
-                        className="flex max-h-[210px] min-h-[160px] flex-col gap-2.5 overflow-y-auto bg-[#F8FAFC] p-3.5 text-[12.5px]"
-                      >
-                        {chatMessages.map((message) => (
-                          <div
-                            key={message.id}
-                            className={
-                              message.from === "user"
-                                ? "max-w-[85%] self-end rounded-[12px] rounded-tr-[4px] bg-[#036246] px-3 py-2 text-white"
-                                : "max-w-[85%] self-start rounded-[12px] rounded-tl-[4px] border border-[#E5E7EB] bg-white px-3 py-2 text-[#374151] shadow-sm"
-                            }
-                          >
-                            {message.text}
-                          </div>
-                        ))}
-                      </div>
-
-                      <form
-                        onSubmit={handleChatSend}
-                        className="flex items-center gap-2 border-t border-[#E5E7EB] bg-white p-2.5"
-                      >
-                        <input
-                          type="text"
-                          value={chatInput}
-                          onChange={(event) => setChatInput(event.target.value)}
-                          placeholder="Type a message..."
-                          aria-label="Chat message"
-                          className="h-9 min-w-0 flex-1 rounded-[8px] border border-[#E5E7EB] bg-[#FAFAFA] px-2.5 text-[12.5px] text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#036246] focus:bg-white focus:outline-none"
-                        />
-                        <button
-                          type="submit"
-                          aria-label="Send chat message"
-                          className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] bg-[#036246] text-white transition hover:bg-[#024F38]"
-                        >
-                          <Send className="h-4 w-4" />
-                        </button>
-                      </form>
-                    </div>
-                  )}
-
-                  {/* WhatsApp */}
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] shadow-md">
-                      WhatsApp
-                    </span>
-                    <a
-                      href="https://wa.me/919999999999"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Chat on WhatsApp"
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#1EBE5D]"
-                    >
-                      <WhatsAppIcon className="h-5 w-5" />
-                    </a>
-                  </div>
-
-                  {/* Chat with us */}
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] shadow-md">
-                      Chat with us
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setChatOpen((open) => !open)}
-                      aria-label="Open live chat"
-                      aria-expanded={chatOpen}
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5C518] text-[#111827] shadow-lg transition hover:scale-105 hover:bg-[#E5B817]"
-                    >
-                      <MessageSquare className="h-5 w-5" />
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Floating WhatsApp / Chat with Eco buttons: fixed to the bottom-right
+          of the screen, so they stay visible while the page scrolls. */}
+      <div className="fixed bottom-24 right-4 z-[60] flex flex-col items-end gap-3 sm:right-8 lg:bottom-28">
+        {/* Live chat popover */}
+        {chatOpen && (
+          <div className="mb-2 w-[300px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[16px] border border-[#E5E7EB] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.16)] sm:w-[320px]">
+            <div className="flex items-center gap-2.5 bg-[#036246] px-3.5 py-3 text-white">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/15">
+                {!iconFailed && iconSrc ? (
+                  <img
+                    src={iconSrc}
+                    alt=""
+                    aria-hidden="true"
+                    onError={() => setIconFailed(true)}
+                    className="site-logo object-contain brightness-0 invert"
+                  />
+                ) : (
+                  <span className="text-[11px] font-black">e</span>
+                )}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[12.5px] font-bold leading-tight">
+                  Ecohomely Support
+                </p>
+                <p className="text-[10px] leading-tight text-white/80">
+                  Online • Replies in minutes
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setChatOpen(false)}
+                aria-label="Close live chat"
+                className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div
+              ref={threadRef}
+              className="flex max-h-[210px] min-h-[160px] flex-col gap-2.5 overflow-y-auto bg-[#F8FAFC] p-3.5 text-[12.5px]"
+            >
+              {chatMessages.map((message) => (
+                <div
+                  key={message.id}
+                  className={
+                    message.from === "user"
+                      ? "max-w-[85%] self-end rounded-[12px] rounded-tr-[4px] bg-[#036246] px-3 py-2 text-white"
+                      : "max-w-[85%] self-start rounded-[12px] rounded-tl-[4px] border border-[#E5E7EB] bg-white px-3 py-2 text-[#374151] shadow-sm"
+                  }
+                >
+                  {message.text}
+                </div>
+              ))}
+            </div>
+
+            <form
+              onSubmit={handleChatSend}
+              className="flex items-center gap-2 border-t border-[#E5E7EB] bg-white p-2.5"
+            >
+              <input
+                type="text"
+                value={chatInput}
+                onChange={(event) => setChatInput(event.target.value)}
+                placeholder="Type a message..."
+                aria-label="Chat message"
+                className="h-9 min-w-0 flex-1 rounded-[8px] border border-[#E5E7EB] bg-[#FAFAFA] px-2.5 text-[12.5px] text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#036246] focus:bg-white focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Send chat message"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] bg-[#036246] text-white transition hover:bg-[#024F38]"
+              >
+                <Send className="h-4 w-4" />
+              </button>
+            </form>
+          </div>
+        )}
+
+        {/* WhatsApp */}
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] shadow-md">
+            WhatsApp
+          </span>
+          <a
+            href="https://wa.me/919999999999"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#1EBE5D]"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+          </a>
+        </div>
+
+        {/* Chat with Eco */}
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] shadow-md">
+            Chat with Eco
+          </span>
+          <button
+            type="button"
+            onClick={() => setChatOpen((open) => !open)}
+            aria-label="Open live chat"
+            aria-expanded={chatOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5C518] text-[#111827] shadow-lg transition hover:scale-105 hover:bg-[#E5B817]"
+          >
+            <Bot className="h-5 w-5" />
+          </button>
         </div>
       </div>
     </section>

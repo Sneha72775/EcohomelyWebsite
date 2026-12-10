@@ -166,7 +166,7 @@ export default function HowItWorksProfessionalsPage({
     <div className="min-h-screen bg-[#FAFAFA] text-[#111827] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#036246] selection:text-white">
       <Navbar activeHref="/how-it-works-customer" />
 
-      <SectionFrame>
+      <SectionFrame hero>
         <HowItWorksHero
           headingLines={['SIMPLE, FROM START TO DONE']}
           audience={audience}
@@ -366,15 +366,9 @@ export default function HowItWorksProfessionalsPage({
         <HowItWorksFaqSection />
       </SectionFrame>
       <SectionFrame>
-        <YourNeedsYourChoiceBanner />
+        <YourNeedsYourChoiceBanner flush />
       </SectionFrame>
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#036246]"
-        showInnerBorder={false}
-      >
-        <Footer showTopBadge={false} />
-      </SectionFrame>
+      <Footer showTopBadge={false} />
     </div>
   );
 }

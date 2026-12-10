@@ -1,5 +1,4 @@
 import Navbar from "../components/Navbar";
-import SectionFrame from "../components/SectionFrame";
 import Footer from "../components/Footer";
 import DisclaimerHero from "../components/disclaimer/DisclaimerHero";
 import DisclaimerContent from "../components/disclaimer/DisclaimerContent";
@@ -18,13 +17,7 @@ export default function DisclaimerPage() {
         playStoreUrl="#"
       />
 
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#064e3b]"
-        showInnerBorder={false}
-      >
-        <Footer showTopBadge={false} />
-      </SectionFrame>
+      <Footer showTopBadge={false} />
     </div>
   );
 }

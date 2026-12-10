@@ -160,7 +160,7 @@ export default function HowItWorksCustomerPage({
     <div className="min-h-screen bg-[#FAFAFA] text-[#111827] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#036246] selection:text-white">
       <Navbar />
 
-      <SectionFrame>
+      <SectionFrame hero>
         <HowItWorksHero
           headingLines={['BOOK A PROFESSIONAL YOU', 'CAN TRUST.']}
           audience={audience}
@@ -472,15 +472,9 @@ export default function HowItWorksCustomerPage({
         <HowItWorksFaqSection />
       </SectionFrame>
       <SectionFrame>
-        <YourNeedsYourChoiceBanner />
+        <YourNeedsYourChoiceBanner flush />
       </SectionFrame>
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#036246]"
-        showInnerBorder={false}
-      >
-        <Footer showTopBadge={false} />
-      </SectionFrame>
+      <Footer showTopBadge={false} />
     </div>
   );
 }

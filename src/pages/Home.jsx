@@ -1,5 +1,5 @@
 import Navbar from "../components/Navbar.jsx";
-import SectionFrame from "../components/SectionFrame.jsx";
+import TileSection from "../components/TileSection.jsx";
 import Hero from "../components/Hero.jsx";
 import HowItWorks from "../components/HowItWorks.jsx";
 import PopularServices from "../components/PopularServices.jsx";
@@ -19,48 +19,36 @@ export default function Home() {
       <Navbar activeHref="/" downloadHref="#download-app" />
 
       <main>
-        <SectionFrame>
-          <Hero />
-        </SectionFrame>
-        <SectionFrame>
-          <HowItWorks />
-        </SectionFrame>
-        <SectionFrame>
-          <PopularServices />
-        </SectionFrame>
-        <SectionFrame>
+        <Hero />
+        <HowItWorks />
+        <PopularServices />
+        <TileSection>
           <WhyEcohomely />
-        </SectionFrame>
-        <SectionFrame>
+        </TileSection>
+        <TileSection>
           <TheEcohomelyApp />
-        </SectionFrame>
-        <SectionFrame>
+        </TileSection>
+        <TileSection>
           <ForProfessionals />
-        </SectionFrame>
-        <SectionFrame innerClassName="bg-[#F7F8F7]">
+        </TileSection>
+        <TileSection>
           <LaunchingSoon />
-        </SectionFrame>
-        <SectionFrame>
+        </TileSection>
+        <TileSection>
           <WhatOurCustomersSay />
-        </SectionFrame>
-        <SectionFrame>
+        </TileSection>
+        <TileSection>
           <GotSomeQuestions />
-        </SectionFrame>
-        <SectionFrame>
-          <YourNeedsYourChoiceBanner />
-        </SectionFrame>
-        <SectionFrame>
+        </TileSection>
+        <TileSection>
+          <YourNeedsYourChoiceBanner flush />
+        </TileSection>
+        <TileSection>
           <ContactUs />
-        </SectionFrame>
+        </TileSection>
       </main>
 
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#036246]"
-        showInnerBorder={false}
-      >
-        <Footer />
-      </SectionFrame>
+      <Footer />
     </div>
   );
 }

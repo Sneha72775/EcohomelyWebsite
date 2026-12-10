@@ -344,7 +344,7 @@ export default function Services() {
       <Navbar activeHref="/services" downloadHref="#your-needs" />
 
       <main>
-        <SectionFrame>
+        <SectionFrame hero>
           <ServicesHero
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -428,17 +428,11 @@ export default function Services() {
           <ServicesComingSoon onViewInstantServices={() => navigate("/instant-services")} />
         </SectionFrame>
         <SectionFrame>
-          <YourNeedsYourChoiceBanner />
+          <YourNeedsYourChoiceBanner flush />
         </SectionFrame>
       </main>
 
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#036246]"
-        showInnerBorder={false}
-      >
-        <Footer showTopBadge={false} />
-      </SectionFrame>
+      <Footer showTopBadge={false} />
     </div>
   );
 }

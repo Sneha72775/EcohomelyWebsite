@@ -452,10 +452,10 @@ export default function SupportAndFaqPage() {
       <Navbar activeHref="/support" downloadHref="#your-needs" />
 
       {/* ================= HERO BANNER ================= */}
-      <SectionFrame>
+      <SectionFrame hero>
         <section className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:px-14">
           <div
-            className="relative overflow-hidden rounded-[22px] lg:rounded-[28px] px-6 sm:px-10 py-14 sm:py-20 flex flex-col items-center justify-center text-center text-white shadow-sm"
+            className="relative overflow-hidden rounded-[22px] lg:rounded-[28px] px-6 sm:px-10 py-14 sm:py-20 flex flex-col items-center justify-center text-center text-white shadow-sm lg:h-full"
             style={{
               backgroundColor: '#045D43',
               backgroundImage: `
@@ -554,15 +554,9 @@ export default function SupportAndFaqPage() {
 
       {/* ================= DOWNLOAD BANNER & FOOTER ================= */}
       <SectionFrame>
-        <YourNeedsYourChoiceBanner />
+        <YourNeedsYourChoiceBanner flush />
       </SectionFrame>
-      <SectionFrame
-        className="border-b-0"
-        innerClassName="bg-[#036246]"
-        showInnerBorder={false}
-      >
-        <Footer showTopBadge={false} />
-      </SectionFrame>
+      <Footer showTopBadge={false} />
     </div>
   );
 }

@@ -50,6 +50,38 @@ function LogoFallback() {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Navbar frame (same system as Hero / How it Works):                  */
+/* white tiles with 10px rounded corners, 6px light-grey gutters,      */
+/* No circles: those sit at the top corners of the Hero.              */
+/* Nav tile: 1367px wide (same column as the Hero), 80px tall.         */
+/* No top gutter: the navbar sits at the very top of the page. Its     */
+/* 3px bottom gutter + the Hero's 3px top gutter make one 6px gutter.  */
+/* ------------------------------------------------------------------ */
+
+const GUTTER = 6; // px between tiles
+const HALF = GUTTER / 2;
+
+function NavFrame({ children }) {
+  const tile = "rounded-b-[10px] bg-white";
+
+  return (
+    <div
+      style={{ paddingBottom: HALF, columnGap: GUTTER }}
+      className="relative grid w-full grid-cols-[minmax(12px,1fr)_minmax(0,1367px)_minmax(12px,1fr)] overflow-x-clip bg-[#FBFBFB]"
+    >
+      <div aria-hidden="true" className={tile} />
+
+      <div className={`relative ${tile}`}>
+        {/* No circles here: the Hero draws them at its top corners. */}
+        <div className="relative z-[2]">{children}</div>
+      </div>
+
+      <div aria-hidden="true" className={tile} />
+    </div>
+  );
+}
+
 function Navbar({
   logoSrc = defaultLogo,
   homeHref = "/",
@@ -90,11 +122,11 @@ function Navbar({
   };
 
   return (
-    <header id="top" className="w-full border-b border-[#E5E7EB] bg-[#FAFAFA]">
-      <div className="mx-auto w-full max-w-[1440px] border-x border-[#E5E7EB] bg-white">
+    <header id="top" className="w-full">
+      <NavFrame>
         <nav
           aria-label="Main navigation"
-          className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:h-24 sm:px-8 lg:px-14"
+          className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-6"
         >
           {/* Left: brand logo */}
           <Link
@@ -167,7 +199,7 @@ function Navbar({
             <a
               href={downloadHref}
               onClick={handleDownloadClick}
-              className="hidden min-h-[58px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024e38] hover:shadow-lg active:translate-y-0 active:shadow-md sm:inline-flex"
+              className="hidden min-h-[52px] w-[181px] shrink-0 cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-[12px] bg-[#036246] px-4 py-[15px] text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024e38] hover:shadow-lg active:translate-y-0 active:shadow-md sm:inline-flex"
             >
               <span>{downloadLabel}</span>
               <ArrowIcon className="h-4 w-4" />
@@ -267,7 +299,7 @@ function Navbar({
             </div>
           </div>
         )}
-      </div>
+      </NavFrame>
     </header>
   );
 }

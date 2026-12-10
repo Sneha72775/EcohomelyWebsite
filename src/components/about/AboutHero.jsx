@@ -64,10 +64,10 @@ function ArrowCircle() {
 export default function AboutHero() {
   return (
     <section aria-labelledby="about-hero-heading" className="w-full bg-white py-6 md:py-8">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:flex lg:h-full lg:flex-col lg:px-14">
         {/* Green Hero Banner */}
         <div
-          className="relative overflow-hidden rounded-[22px] px-6 py-14 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:rounded-[28px] lg:py-20"
+          className="relative overflow-hidden rounded-[22px] px-6 py-14 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:flex lg:h-full lg:flex-col lg:justify-center lg:rounded-[28px] lg:py-20"
           style={{
             backgroundColor: "#045D43",
             backgroundImage: `
@@ -139,8 +139,16 @@ export default function AboutHero() {
           </div>
         </div>
 
-        {/* 6-Photo Service Gallery Strip */}
-        <div className="mt-8 grid grid-cols-2 items-center gap-3 sm:grid-cols-3 lg:mt-10 lg:flex lg:items-center lg:justify-between lg:gap-4">
+      </div>
+    </section>
+  );
+}
+
+export function AboutGallery() {
+  return (
+    <section className="w-full bg-white py-6 md:py-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+        <div className="grid grid-cols-2 items-center gap-3 sm:grid-cols-3 lg:flex lg:items-center lg:justify-between lg:gap-4">
           {galleryCards.map((card) => (
             <div
               key={card.alt}

@@ -32,8 +32,8 @@ export default function ServicesHero({
       aria-labelledby="services-hero-heading"
       className="w-full bg-white py-6 md:py-8"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-        <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#064e36] via-[#036246] to-[#138a4b] px-6 py-12 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:rounded-[28px] lg:py-16">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:flex lg:h-full lg:flex-col lg:px-14">
+        <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#064e36] via-[#036246] to-[#138a4b] px-6 py-12 text-center text-white shadow-sm sm:px-12 sm:py-16 lg:flex lg:h-full lg:flex-col lg:justify-center lg:rounded-[28px] lg:py-16">
           <HeroPatternOverlay />
 
           {/* Subtle top-left depth */}

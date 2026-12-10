@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import ecohomelyIcon from "../assets/Eco.png";
@@ -61,7 +61,7 @@ function EcoWordmark({ className = "" }) {
     return (
       <h2
         style={{ fontFamily: "'Inter', sans-serif" }}
-        className={`m-0 flex items-center justify-center whitespace-nowrap text-[48px] font-bold leading-none tracking-[-0.02em] text-white sm:text-[84px] md:text-[116px] lg:text-[152px] xl:text-[187.68px] ${className}`}
+        className={`m-0 flex items-center justify-center whitespace-nowrap text-[48px] font-bold leading-none tracking-[-0.02em] text-white sm:text-[84px] md:text-[116px] lg:text-[168px] xl:text-[200px] ${className}`}
       >
         Ecohomely
       </h2>
@@ -74,7 +74,7 @@ function EcoWordmark({ className = "" }) {
         src={ecohomelyWordmark}
         alt="Ecohomely"
         onError={() => setFailed(true)}
-        className="h-[46px] w-auto max-w-full object-contain brightness-0 invert sm:h-[78px] md:h-[108px] lg:h-[142px] xl:h-[168px]"
+        className="h-[46px] w-auto max-w-full object-contain brightness-0 invert sm:h-[78px] md:h-[108px] lg:h-[158px] xl:h-[186px]"
       />
     </h2>
   );
@@ -170,9 +170,39 @@ const linkClass =
 export default function Footer({ showTopBadge }) {
   const { pathname } = useLocation();
   const shouldShowTopBadge = showTopBadge ?? pathname === "/";
+  const lockupRef = useRef(null);
+
+  // The "e" mark is sized to the wordmark's capital E. If the viewport is too
+  // narrow for the full lockup, scale the pair together so they keep matching.
+  useEffect(() => {
+    const lockup = lockupRef.current;
+    if (!lockup) return undefined;
+
+    const update = () => {
+      const parent = lockup.parentElement;
+      if (!parent) return;
+      const available = parent.clientWidth;
+      // offsetWidth ignores transforms, so this stays the natural size.
+      const natural = lockup.offsetWidth;
+      const scale = natural > available ? available / natural : 1;
+      lockup.style.transform = scale < 0.999 ? `scale(${scale})` : "";
+    };
+
+    update();
+
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", update);
+      return () => window.removeEventListener("resize", update);
+    }
+
+    const observer = new ResizeObserver(update);
+    if (lockup.parentElement) observer.observe(lockup.parentElement);
+    observer.observe(lockup);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <footer className="relative w-full overflow-x-clip bg-[#036246] pb-5 pt-8 text-white lg:pb-6 lg:pt-10">
+    <footer className="relative w-full overflow-x-clip bg-[#036246] pb-5 pt-8 text-white lg:h-[636px] lg:pb-8 lg:pt-10">
       {/* Overlapping scroll-to-top badge */}
       {shouldShowTopBadge && (
         <button
@@ -189,7 +219,7 @@ export default function Footer({ showTopBadge }) {
         </button>
       )}
 
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 sm:px-12 lg:px-20 xl:px-28">
+      <div className="relative mx-auto flex h-full w-full max-w-[1440px] flex-col justify-between px-6 sm:px-12 lg:px-20 xl:px-28">
         {/* Top navigation + social grid */}
         <div className="mx-auto grid w-full max-w-[1160px] grid-cols-2 gap-5 sm:grid-cols-4 lg:gap-8">
           <div>
@@ -250,20 +280,25 @@ export default function Footer({ showTopBadge }) {
           </div>
         </div>
 
-        {/* Center brand lockup: logo1 + ecohomely asset heading with bottom blur & shadow */}
-        <div className="relative mx-auto my-6 flex w-full max-w-[1240px] select-none flex-row items-center justify-center gap-2 sm:gap-3 lg:my-8 lg:gap-4">
+        {/* Center brand lockup: "e" mark sitting beside the ecohomely wordmark */}
+        <div className="relative mx-auto my-6 flex w-full max-w-[1240px] select-none items-center justify-center sm:my-8 lg:my-0">
           {/* Bottom-aligned ambient blur */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-10 -bottom-4 z-0 h-12 rounded-full bg-white/45 blur-[36px] sm:-bottom-5 sm:h-16 sm:blur-[48px]"
           />
 
-          <EcoMark
-            src={logo1}
-            className="relative z-10 h-[46px] w-auto shrink-0 text-white sm:h-[78px] md:h-[108px] lg:h-[142px] xl:h-[168px]"
-          />
+          <div
+            ref={lockupRef}
+            className="relative inline-flex shrink-0 origin-center items-start justify-center gap-2 sm:gap-3 lg:gap-4 xl:gap-5"
+          >
+            <EcoMark
+              src={logo1}
+              className="relative z-10 h-[36px] w-auto shrink-0 text-white sm:h-[61px] md:h-[84px] lg:h-[123px] xl:h-[145px]"
+            />
 
-          <EcoWordmark className="relative z-10 [filter:drop-shadow(0_14px_10px_rgba(0,0,0,0.55))_drop-shadow(0_20px_16px_rgba(255,255,255,0.28))]" />
+            <EcoWordmark className="relative z-10 [filter:drop-shadow(0_14px_10px_rgba(0,0,0,0.55))_drop-shadow(0_20px_16px_rgba(255,255,255,0.28))]" />
+          </div>
         </div>
 
         {/* Bottom bar */}

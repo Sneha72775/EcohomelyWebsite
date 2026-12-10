@@ -4,10 +4,10 @@ import HeroPatternOverlay from "../HeroPatternOverlay";
 
 export default function DisclaimerHero() {
   return (
-    <SectionFrame>
+    <SectionFrame hero>
       <section className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-8 sm:py-5 lg:px-14">
         <div
-          className="relative flex flex-col items-center justify-center overflow-hidden rounded-[22px] px-6 py-14 text-center text-white shadow-sm sm:px-10 sm:py-20 lg:rounded-[28px]"
+          className="relative flex flex-col items-center justify-center overflow-hidden rounded-[22px] px-6 py-14 text-center text-white shadow-sm sm:px-10 sm:py-20 lg:rounded-[28px] lg:h-full"
           style={{
             backgroundColor: "#045D43",
             backgroundImage: `
